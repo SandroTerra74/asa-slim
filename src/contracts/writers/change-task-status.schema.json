@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "asa-slim.writer.change-task-status.v1",
+  "title": "Change task status command",
+  "type": "object",
+  "required": ["operation_id", "task_id", "status", "mode"],
+  "properties": {
+    "operation_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "task_id": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["PLANEJADO", "EM_ANDAMENTO", "PAUSADO", "CONCLUIDO", "CANCELADO"] },
+    "mode": { "const": "READ_ONLY_DRY_RUN" },
+    "observacao": { "type": ["string", "null"] },
+    "requested_by": { "type": "string" }
+  },
+  "additionalProperties": false
+}

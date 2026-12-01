@@ -13,6 +13,7 @@ const { RegisterTaskDryRun } = require('../writers/register-task-dry-run');
 const { RegisterTaskWriter } = require('../writers/register-task-writer');
 const { UpdateTaskDryRun } = require('../writers/update-task-dry-run');
 const { UpdateTaskWriter } = require('../writers/update-task-writer');
+const { ChangeTaskStatusDryRun } = require('../writers/change-task-status-dry-run');
 
 const port = Number(process.env.ASA_SLIM_PORT || 8788);
 const webIndex = path.resolve(__dirname, '../web/index.html');
@@ -34,6 +35,7 @@ let registerTaskDryRun;
 let registerTask;
 let updateTaskDryRun;
 let updateTask;
+let changeTaskStatusDryRun;
 
 function sendJson(response, status, body) {
   const payload = JSON.stringify(body);
@@ -177,6 +179,9 @@ async function handler(request, response) {
       const result = updateTask.execute(await readJson(request));
       return sendJson(response, 200, result);
     }
+    if (request.method === 'POST' && url.pathname === '/api/writers/change-task-status/dry-run') {
+      return sendJson(response, 200, changeTaskStatusDryRun.preview(await readJson(request)));
+    }
     return sendJson(response, 404, { error: 'NOT_FOUND' });
   } catch (error) {
     const clientErrors = ['OPERATION_PREVIOUSLY_FAILED', 'APONTAMENTO_NOT_FOUND', 'TASK_NOT_FOUND', 'TASK_PROJECT_MISMATCH', 'TASK_ID_ALREADY_EXISTS', 'NOTE_ALREADY_CONVERTED', 'NOTE_NOT_CONVERTIBLE'];
@@ -198,6 +203,7 @@ async function main() {
   registerTask = new RegisterTaskWriter({ store, repository: tasks });
   updateTaskDryRun = new UpdateTaskDryRun({ tasks });
   updateTask = new UpdateTaskWriter({ store, repository: tasks });
+  changeTaskStatusDryRun = new ChangeTaskStatusDryRun({ tasks });
   const server = http.createServer((request, response) => { handler(request, response); });
   server.listen(port, '127.0.0.1', () => {
     console.log(`ASA Core Slim listening on http://127.0.0.1:${port}`);
