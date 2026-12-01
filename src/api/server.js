@@ -23,6 +23,7 @@ const { ResumeTimeBlockDryRun } = require('../writers/resume-time-block-dry-run'
 const { ResumeTimeBlockWriter } = require('../writers/resume-time-block-writer');
 const { CloseTimeBlockDryRun } = require('../writers/close-time-block-dry-run');
 const { CloseTimeBlockWriter } = require('../writers/close-time-block-writer');
+const { SuspendTimeBlockDryRun } = require('../writers/suspend-time-block-dry-run');
 
 const port = Number(process.env.ASA_SLIM_PORT || 8788);
 const webIndex = path.resolve(__dirname, '../web/index.html');
@@ -54,6 +55,7 @@ let resumeTimeBlockDryRun;
 let resumeTimeBlock;
 let closeTimeBlockDryRun;
 let closeTimeBlock;
+let suspendTimeBlockDryRun;
 
 function sendJson(response, status, body) {
   const payload = JSON.stringify(body);
@@ -232,6 +234,9 @@ async function handler(request, response) {
       const result = closeTimeBlock.execute(await readJson(request));
       return sendJson(response, 200, result);
     }
+    if (request.method === 'POST' && url.pathname === '/api/writers/suspend-time-block/dry-run') {
+      return sendJson(response, 200, suspendTimeBlockDryRun.preview(await readJson(request)));
+    }
     return sendJson(response, 404, { error: 'NOT_FOUND' });
   } catch (error) {
     const clientErrors = ['OPERATION_PREVIOUSLY_FAILED', 'APONTAMENTO_NOT_FOUND', 'TASK_NOT_FOUND', 'TASK_PROJECT_MISMATCH', 'TASK_ID_ALREADY_EXISTS', 'TIME_BLOCK_ID_ALREADY_EXISTS', 'TIME_BLOCK_NOT_FOUND', 'TIME_BLOCK_NOT_ACTIVE', 'TIME_BLOCK_NOT_PAUSED', 'TIME_BLOCK_END_REQUIRED', 'TIME_BLOCK_DURATION_UNRESOLVED', 'TASK_STATUS_UNCHANGED', 'TASK_STATUS_TRANSITION_INVALID', 'NOTE_ALREADY_CONVERTED', 'NOTE_NOT_CONVERTIBLE'];
@@ -264,6 +269,7 @@ async function main() {
   resumeTimeBlock = new ResumeTimeBlockWriter({ store, repository: timeBlocks, tasks });
   closeTimeBlockDryRun = new CloseTimeBlockDryRun({ blocks: timeBlocks });
   closeTimeBlock = new CloseTimeBlockWriter({ store, repository: timeBlocks });
+  suspendTimeBlockDryRun = new SuspendTimeBlockDryRun({ blocks: timeBlocks });
   const server = http.createServer((request, response) => { handler(request, response); });
   server.listen(port, '127.0.0.1', () => {
     console.log(`ASA Core Slim listening on http://127.0.0.1:${port}`);

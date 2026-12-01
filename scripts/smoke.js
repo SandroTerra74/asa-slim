@@ -25,6 +25,7 @@ const { ResumeTimeBlockDryRun } = require('../src/writers/resume-time-block-dry-
 const { ResumeTimeBlockWriter } = require('../src/writers/resume-time-block-writer');
 const { CloseTimeBlockDryRun } = require('../src/writers/close-time-block-dry-run');
 const { CloseTimeBlockWriter } = require('../src/writers/close-time-block-writer');
+const { SuspendTimeBlockDryRun } = require('../src/writers/suspend-time-block-dry-run');
 
 async function main() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'asa-slim-smoke-'));
@@ -135,6 +136,10 @@ async function main() {
   const closed = closeWriter.execute(closeCommand);
   const closeReplay = closeWriter.execute(closeCommand);
   if (closed.status !== 'COMMITTED' || closeReplay.status !== 'REPLAY' || blocks.get(resumed.item.id).status !== 'CONCLUIDO' || blocks.get(resumed.item.id).duracao_horas !== 0.5 || tasks.get('20261201998').status !== 'EM_ANDAMENTO') throw new Error('CLOSE_TIME_BLOCK_WRITER_FAILED');
+  const suspendFixture = timeBlockWriter.execute({ operation_id: 'SMOKE-TIME-BLOCK-SUSPEND-FIXTURE-001', requested_by: 'smoke-test', payload: { task_id: '20261201998', projeto: 'asa_core_slim', inicio: '01/12/2026 16:00', status: 'EM_ANDAMENTO', observacao: 'Fixture de suspensão' } });
+  const suspendDryRun = new SuspendTimeBlockDryRun({ blocks });
+  const suspendPreview = suspendDryRun.preview({ operation_id: 'SMOKE-SUSPEND-TIME-BLOCK-DRY-RUN-001', block_id: suspendFixture.item.id, evento_em: '01/12/2026 16:45', mode: 'READ_ONLY_DRY_RUN', requested_by: 'smoke-test', motivo: 'Interrupção excepcional' });
+  if (suspendPreview.persisted !== false || suspendPreview.after.status !== 'SUSPENSO' || suspendPreview.after.duracao_horas !== 0.75 || blocks.get(suspendFixture.item.id).status !== 'EM_ANDAMENTO') throw new Error('SUSPEND_TIME_BLOCK_DRY_RUN_FAILED');
   const inactivator = new InactivateApontamentoWriter({ store, repository });
   const inactivateCommand = { operation_id: 'SMOKE-INACTIVATE-001', note_id: written.item.id, requested_by: 'smoke-test', motivo: 'Fixture concluída' };
   const inactivated = inactivator.execute(inactivateCommand);
