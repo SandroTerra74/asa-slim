@@ -209,6 +209,16 @@ class SqliteWasmStore {
     return value;
   }
 
+  updateTask(task) {
+    const statement = this.db.prepare(
+      `UPDATE tasks SET reconciliacao_status = ?, descricao = ?, status = ?, tipo = ?, tipo_fluxo = ?, continuidade = ?, fase = ?, gate = ?, wbs_id = ?, parent_task_id = ?, ticket_ref = ?, data_inclusao = ?, inicio = ?, fim = ?, observacao = ? WHERE id = ?`
+    );
+    statement.run([task.reconciliacao_status, task.descricao, task.status, task.tipo, task.tipo_fluxo, task.continuidade, task.fase, task.gate, task.wbs_id, task.parent_task_id, task.ticket_ref, task.data_inclusao, task.inicio, task.fim, task.observacao, task.id]);
+    statement.free();
+    this.persist();
+    return this.getTask(task.id);
+  }
+
   persist() {
     if (!this.db) throw new Error('STORE_NOT_OPEN');
     fs.writeFileSync(this.filePath, Buffer.from(this.db.export()));

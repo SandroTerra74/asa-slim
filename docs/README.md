@@ -40,6 +40,7 @@ Este diretório concentra a documentação oficial do projeto.
 - [Dry-run register-task](writers/register-task-dry-run.md)
 - [Writer register-task](writers/register-task.md)
 - [Dry-run update-task](writers/update-task-dry-run.md)
+- [Writer update-task](writers/update-task.md)
 
 ## Aceites
 

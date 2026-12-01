@@ -32,6 +32,15 @@ class TaskRepository {
   }
 
   get(id) { return this.store.getTask(String(id)); }
+
+  update(id, input) {
+    const current = this.get(id);
+    if (!current) throw new Error('TASK_NOT_FOUND');
+    const task = { ...current, ...input, id: current.id, id_origem: current.id_origem, projeto: current.projeto, origem: current.origem };
+    validateTask(task);
+    return this.store.updateTask(task);
+  }
+
   list() { return this.store.listTasks(); }
 }
 
