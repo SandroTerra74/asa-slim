@@ -10,6 +10,7 @@ const { ProjectionQueryService } = require('../src/projections/projection-query-
 const { RegisterApontamentoWriter } = require('../src/writers/register-apontamento-writer');
 const { UpdateApontamentoWriter } = require('../src/writers/update-apontamento-writer');
 const { InactivateApontamentoWriter } = require('../src/writers/inactivate-apontamento-writer');
+const { ConvertApontamentoWriter } = require('../src/writers/convert-apontamento-writer');
 
 async function main() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'asa-slim-smoke-'));
@@ -55,6 +56,13 @@ async function main() {
   const updated = updater.execute(updateCommand);
   const updateReplay = updater.execute(updateCommand);
   if (updated.status !== 'COMMITTED' || updateReplay.status !== 'REPLAY' || repository.get(written.item.id).titulo !== 'Smoke register writer atualizado') throw new Error('UPDATE_APONTAMENTO_WRITER_FAILED');
+  const conversionNote = writer.execute({ operation_id: 'SMOKE-REGISTER-CONVERT-001', requested_by: 'smoke-test', payload: { projeto: 'asa_core_slim', titulo: 'Smoke conversion writer', conteudo: 'Nota destinada à conversão', prioridade: 'P2' } });
+  const converter = new ConvertApontamentoWriter({ store, apontamentos: repository, tasks });
+  const convertCommand = { operation_id: 'SMOKE-CONVERT-001', note_id: conversionNote.item.id, inicio: '01/12/2026 13:00', confirm: true, requested_by: 'smoke-test' };
+  const converted = converter.execute(convertCommand);
+  const convertReplay = converter.execute(convertCommand);
+  const convertedItem = repository.get(conversionNote.item.id);
+  if (converted.status !== 'COMMITTED' || convertReplay.status !== 'REPLAY' || convertedItem.status !== 'CONVERTIDA_EM_TASK' || convertedItem.task_id !== converted.task.id || converted.task.status !== 'PLANEJADO') throw new Error('CONVERT_APONTAMENTO_WRITER_FAILED');
   const inactivator = new InactivateApontamentoWriter({ store, repository });
   const inactivateCommand = { operation_id: 'SMOKE-INACTIVATE-001', note_id: written.item.id, requested_by: 'smoke-test', motivo: 'Fixture concluída' };
   const inactivated = inactivator.execute(inactivateCommand);

@@ -62,6 +62,24 @@ class ApontamentoRepository {
     return this.store.inactivateApontamento(note);
   }
 
+  convert(id, taskId) {
+    const current = this.get(id);
+    if (!current) throw new Error('APONTAMENTO_NOT_FOUND');
+    if (current.status === 'CONVERTIDA_EM_TASK') throw new Error('NOTE_ALREADY_CONVERTED');
+    if (current.status === 'ARQUIVADA') throw new Error('NOTE_NOT_CONVERTIBLE');
+    const taskIds = [...new Set([...(current.task_ids || []), taskId])];
+    const note = {
+      ...current,
+      task_id: taskId,
+      task_ids: taskIds,
+      status: 'CONVERTIDA_EM_TASK',
+      convertida_em: new Date().toISOString(),
+      atualizado_em: new Date().toISOString()
+    };
+    validateApontamento(note);
+    return this.store.convertApontamento(note);
+  }
+
   list() {
     return this.store.listApontamentos();
   }

@@ -273,6 +273,16 @@ class SqliteWasmStore {
     return this.getApontamento(note.id);
   }
 
+  convertApontamento(note) {
+    const statement = this.db.prepare(
+      `UPDATE apontamentos SET task_id = ?, task_ids = ?, status = ?, atualizado_em = ?, convertida_em = ? WHERE id = ?`
+    );
+    statement.run([note.task_id, JSON.stringify(note.task_ids || []), note.status, note.atualizado_em, note.convertida_em, note.id]);
+    statement.free();
+    this.persist();
+    return this.getApontamento(note.id);
+  }
+
   rowToObject(columns, row) {
     const result = Object.fromEntries(columns.map((column, index) => [column, row[index]]));
     if (result.task_ids) result.task_ids = JSON.parse(result.task_ids);

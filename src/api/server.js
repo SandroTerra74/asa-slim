@@ -3,10 +3,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { SqliteWasmStore } = require('../storage/sqlite-wasm');
 const { ApontamentoRepository } = require('../objects/apontamento/apontamento-repository');
+const { TaskRepository } = require('../objects/task/task-repository');
 const { ProjectionQueryService } = require('../projections/projection-query-service');
 const { RegisterApontamentoWriter } = require('../writers/register-apontamento-writer');
 const { UpdateApontamentoWriter } = require('../writers/update-apontamento-writer');
 const { InactivateApontamentoWriter } = require('../writers/inactivate-apontamento-writer');
+const { ConvertApontamentoWriter } = require('../writers/convert-apontamento-writer');
 
 const port = Number(process.env.ASA_SLIM_PORT || 8788);
 const webIndex = path.resolve(__dirname, '../web/index.html');
@@ -16,12 +18,14 @@ const webReports = path.resolve(__dirname, '../web/reports.html');
 const webApontamentos = path.resolve(__dirname, '../web/apontamentos.html');
 const webApontamentoEditar = path.resolve(__dirname, '../web/apontamentos-editar.html');
 const webApontamentoInativar = path.resolve(__dirname, '../web/apontamentos-inativar.html');
+const webApontamentoConverter = path.resolve(__dirname, '../web/apontamentos-converter.html');
 const store = new SqliteWasmStore();
 let apontamentos;
 let projectionQuery;
 let registerApontamento;
 let updateApontamento;
 let inactivateApontamento;
+let convertApontamento;
 
 function sendJson(response, status, body) {
   const payload = JSON.stringify(body);
@@ -90,6 +94,12 @@ async function handler(request, response) {
       response.end(page);
       return;
     }
+    if (request.method === 'GET' && url.pathname === '/apontamentos/converter') {
+      const page = fs.readFileSync(webApontamentoConverter, 'utf8');
+      response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': Buffer.byteLength(page) });
+      response.end(page);
+      return;
+    }
     if (request.method === 'GET' && url.pathname === '/health') {
       return sendJson(response, 200, { status: 'ok', storage: 'sqlite-wasm' });
     }
@@ -141,9 +151,14 @@ async function handler(request, response) {
       const result = inactivateApontamento.execute(await readJson(request));
       return sendJson(response, 200, result);
     }
+    if (request.method === 'POST' && url.pathname === '/api/writers/convert-apontamento') {
+      const result = convertApontamento.execute(await readJson(request));
+      return sendJson(response, 200, result);
+    }
     return sendJson(response, 404, { error: 'NOT_FOUND' });
   } catch (error) {
-    const status = error.message === 'INVALID_JSON' || error.message.endsWith('_REQUIRED') || error.message.endsWith('_INVALID') || error.message === 'OPERATION_PREVIOUSLY_FAILED' || error.message === 'APONTAMENTO_NOT_FOUND' ? 400 : 500;
+    const clientErrors = ['OPERATION_PREVIOUSLY_FAILED', 'APONTAMENTO_NOT_FOUND', 'TASK_NOT_FOUND', 'TASK_PROJECT_MISMATCH', 'NOTE_ALREADY_CONVERTED', 'NOTE_NOT_CONVERTIBLE'];
+    const status = error.message === 'INVALID_JSON' || error.message.endsWith('_REQUIRED') || error.message.endsWith('_INVALID') || clientErrors.includes(error.message) ? 400 : 500;
     return sendJson(response, status, { error: error.message });
   }
 }
@@ -151,10 +166,12 @@ async function handler(request, response) {
 async function main() {
   await store.open();
   apontamentos = new ApontamentoRepository(store);
+  const tasks = new TaskRepository(store);
   projectionQuery = new ProjectionQueryService(store);
   registerApontamento = new RegisterApontamentoWriter({ store, repository: apontamentos });
   updateApontamento = new UpdateApontamentoWriter({ store, repository: apontamentos });
   inactivateApontamento = new InactivateApontamentoWriter({ store, repository: apontamentos });
+  convertApontamento = new ConvertApontamentoWriter({ store, apontamentos, tasks });
   const server = http.createServer((request, response) => { handler(request, response); });
   server.listen(port, '127.0.0.1', () => {
     console.log(`ASA Core Slim listening on http://127.0.0.1:${port}`);

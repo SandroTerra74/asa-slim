@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "asa-slim.writer.convert-apontamento.v1",
+  "title": "Convert apontamento command",
+  "type": "object",
+  "required": ["operation_id", "note_id", "inicio", "confirm"],
+  "properties": {
+    "operation_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "note_id": { "type": "string", "pattern": "^NOTE-[0-9]{8}-[0-9]{3}$" },
+    "inicio": { "type": "string", "minLength": 1 },
+    "confirm": { "const": true },
+    "task_id": { "type": ["string", "null"] },
+    "requested_by": { "type": "string" }
+  },
+  "additionalProperties": false
+}
