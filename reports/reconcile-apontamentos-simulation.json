@@ -1,0 +1,23 @@
+{
+  "schema": "asa-slim.reconcile-apontamentos-import.v1",
+  "mode": "READ_ONLY_COMPARISON",
+  "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\projects\\asa-wcc\\sandbox\\f2-organizer-apontamentos-planner\\fixtures\\register-apontamento-fixture-20261130\\registry\\project_notes.json",
+  "import_report": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\reports\\import-apontamentos-simulation.json",
+  "writes_to_asa_core": false,
+  "writes_to_slim_storage": false,
+  "generated_at": "2026-12-01T13:50:55.695Z",
+  "counts": {
+    "source": 4,
+    "imported": 4
+  },
+  "identifiers": {
+    "missing_in_import": [],
+    "extra_in_import": [],
+    "duplicate_source": [],
+    "duplicate_import": []
+  },
+  "project_counts": {
+    "core_governance": 4
+  },
+  "ready_for_next_gate": true
+}
