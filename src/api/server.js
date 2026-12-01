@@ -17,6 +17,7 @@ const { ChangeTaskStatusDryRun } = require('../writers/change-task-status-dry-ru
 const { ChangeTaskStatusWriter } = require('../writers/change-task-status-writer');
 const { RegisterTimeBlockDryRun } = require('../writers/register-time-block-dry-run');
 const { RegisterTimeBlockWriter } = require('../writers/register-time-block-writer');
+const { PauseTimeBlockDryRun } = require('../writers/pause-time-block-dry-run');
 
 const port = Number(process.env.ASA_SLIM_PORT || 8788);
 const webIndex = path.resolve(__dirname, '../web/index.html');
@@ -42,6 +43,7 @@ let changeTaskStatusDryRun;
 let changeTaskStatus;
 let registerTimeBlockDryRun;
 let registerTimeBlock;
+let pauseTimeBlockDryRun;
 
 function sendJson(response, status, body) {
   const payload = JSON.stringify(body);
@@ -199,9 +201,12 @@ async function handler(request, response) {
       const result = registerTimeBlock.execute(await readJson(request));
       return sendJson(response, result.status === 'COMMITTED' ? 201 : 200, result);
     }
+    if (request.method === 'POST' && url.pathname === '/api/writers/pause-time-block/dry-run') {
+      return sendJson(response, 200, pauseTimeBlockDryRun.preview(await readJson(request)));
+    }
     return sendJson(response, 404, { error: 'NOT_FOUND' });
   } catch (error) {
-    const clientErrors = ['OPERATION_PREVIOUSLY_FAILED', 'APONTAMENTO_NOT_FOUND', 'TASK_NOT_FOUND', 'TASK_PROJECT_MISMATCH', 'TASK_ID_ALREADY_EXISTS', 'TIME_BLOCK_ID_ALREADY_EXISTS', 'TASK_STATUS_UNCHANGED', 'TASK_STATUS_TRANSITION_INVALID', 'NOTE_ALREADY_CONVERTED', 'NOTE_NOT_CONVERTIBLE'];
+    const clientErrors = ['OPERATION_PREVIOUSLY_FAILED', 'APONTAMENTO_NOT_FOUND', 'TASK_NOT_FOUND', 'TASK_PROJECT_MISMATCH', 'TASK_ID_ALREADY_EXISTS', 'TIME_BLOCK_ID_ALREADY_EXISTS', 'TIME_BLOCK_NOT_FOUND', 'TIME_BLOCK_NOT_ACTIVE', 'TIME_BLOCK_DURATION_UNRESOLVED', 'TASK_STATUS_UNCHANGED', 'TASK_STATUS_TRANSITION_INVALID', 'NOTE_ALREADY_CONVERTED', 'NOTE_NOT_CONVERTIBLE'];
     const status = error.message === 'INVALID_JSON' || error.message.endsWith('_REQUIRED') || error.message.endsWith('_INVALID') || clientErrors.includes(error.message) ? 400 : 500;
     return sendJson(response, status, { error: error.message });
   }
@@ -225,6 +230,7 @@ async function main() {
   registerTimeBlockDryRun = new RegisterTimeBlockDryRun({ blocks: new (require('../objects/time-block/time-block-repository').TimeBlockRepository)(store), tasks });
   const timeBlocks = new (require('../objects/time-block/time-block-repository').TimeBlockRepository)(store);
   registerTimeBlock = new RegisterTimeBlockWriter({ store, repository: timeBlocks, tasks });
+  pauseTimeBlockDryRun = new PauseTimeBlockDryRun({ blocks: timeBlocks });
   const server = http.createServer((request, response) => { handler(request, response); });
   server.listen(port, '127.0.0.1', () => {
     console.log(`ASA Core Slim listening on http://127.0.0.1:${port}`);

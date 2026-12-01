@@ -19,6 +19,7 @@ const { ChangeTaskStatusDryRun } = require('../src/writers/change-task-status-dr
 const { ChangeTaskStatusWriter } = require('../src/writers/change-task-status-writer');
 const { RegisterTimeBlockDryRun } = require('../src/writers/register-time-block-dry-run');
 const { RegisterTimeBlockWriter } = require('../src/writers/register-time-block-writer');
+const { PauseTimeBlockDryRun } = require('../src/writers/pause-time-block-dry-run');
 
 async function main() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'asa-slim-smoke-'));
@@ -105,6 +106,9 @@ async function main() {
   const timeBlockWritten = timeBlockWriter.execute(timeBlockCommand);
   const timeBlockReplay = timeBlockWriter.execute(timeBlockCommand);
   if (timeBlockWritten.status !== 'COMMITTED' || timeBlockReplay.status !== 'REPLAY' || blocks.get(timeBlockWritten.item.id).status !== 'EM_ANDAMENTO' || tasks.get('20261201998').status !== 'EM_ANDAMENTO') throw new Error('REGISTER_TIME_BLOCK_WRITER_FAILED');
+  const pauseDryRun = new PauseTimeBlockDryRun({ blocks });
+  const pausePreview = pauseDryRun.preview({ operation_id: 'SMOKE-PAUSE-TIME-BLOCK-DRY-RUN-001', block_id: timeBlockWritten.item.id, evento_em: '01/12/2026 14:30', mode: 'READ_ONLY_DRY_RUN', requested_by: 'smoke-test', observacao: 'Pausa candidata' });
+  if (pausePreview.persisted !== false || pausePreview.after.status !== 'PAUSADO' || pausePreview.after.duracao_horas !== 0.5 || blocks.get(timeBlockWritten.item.id).status !== 'EM_ANDAMENTO') throw new Error('PAUSE_TIME_BLOCK_DRY_RUN_FAILED');
   const inactivator = new InactivateApontamentoWriter({ store, repository });
   const inactivateCommand = { operation_id: 'SMOKE-INACTIVATE-001', note_id: written.item.id, requested_by: 'smoke-test', motivo: 'Fixture concluída' };
   const inactivated = inactivator.execute(inactivateCommand);
