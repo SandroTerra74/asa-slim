@@ -53,6 +53,7 @@ Este diretório concentra a documentação oficial do projeto.
 - [Writer close-time-block](writers/close-time-block.md)
 - [Contrato e dry-run de suspend-time-block](writers/suspend-time-block-dry-run.md)
 - [Writer suspend-time-block](writers/suspend-time-block.md)
+- [Contrato e dry-run de save-session](writers/save-session-dry-run.md)
 
 ## Aceites
 
