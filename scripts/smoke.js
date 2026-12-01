@@ -17,6 +17,7 @@ const { UpdateTaskDryRun } = require('../src/writers/update-task-dry-run');
 const { UpdateTaskWriter } = require('../src/writers/update-task-writer');
 const { ChangeTaskStatusDryRun } = require('../src/writers/change-task-status-dry-run');
 const { ChangeTaskStatusWriter } = require('../src/writers/change-task-status-writer');
+const { RegisterTimeBlockDryRun } = require('../src/writers/register-time-block-dry-run');
 
 async function main() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'asa-slim-smoke-'));
@@ -94,6 +95,10 @@ async function main() {
   const statusChanged = statusWriter.execute(statusCommand);
   const statusReplay = statusWriter.execute(statusCommand);
   if (statusChanged.status !== 'COMMITTED' || statusReplay.status !== 'REPLAY' || tasks.get('20261201998').status !== 'EM_ANDAMENTO' || tasks.get('20261201998').observacao !== 'Início operacional') throw new Error('CHANGE_TASK_STATUS_WRITER_FAILED');
+  const timeBlockCountBeforeDryRun = blocks.list().length;
+  const timeBlockDryRun = new RegisterTimeBlockDryRun({ blocks, tasks });
+  const timeBlockPreview = timeBlockDryRun.preview({ operation_id: 'SMOKE-TIME-BLOCK-DRY-RUN-001', mode: 'READ_ONLY_DRY_RUN', requested_by: 'smoke-test', payload: { task_id: '20261201998', projeto: 'asa_core_slim', inicio: '01/12/2026 14:00', status: 'EM_ANDAMENTO', observacao: 'Bloco candidato' } });
+  if (timeBlockPreview.persisted !== false || timeBlockPreview.would_create !== true || !timeBlockPreview.block.id.startsWith('TT-') || blocks.list().length !== timeBlockCountBeforeDryRun) throw new Error('REGISTER_TIME_BLOCK_DRY_RUN_FAILED');
   const inactivator = new InactivateApontamentoWriter({ store, repository });
   const inactivateCommand = { operation_id: 'SMOKE-INACTIVATE-001', note_id: written.item.id, requested_by: 'smoke-test', motivo: 'Fixture concluída' };
   const inactivated = inactivator.execute(inactivateCommand);

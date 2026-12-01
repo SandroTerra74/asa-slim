@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "asa-slim.writer.register-time-block.v1",
+  "title": "Register time block command",
+  "type": "object",
+  "required": ["operation_id", "mode", "payload"],
+  "properties": {
+    "operation_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "mode": { "const": "READ_ONLY_DRY_RUN" },
+    "requested_by": { "type": "string" },
+    "payload": { "type": "object", "required": ["task_id", "projeto", "inicio"] }
+  },
+  "additionalProperties": false
+}
