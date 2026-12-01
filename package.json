@@ -11,6 +11,7 @@
     "persist:apontamentos": "node scripts/persist-apontamentos-import.js",
     "import:tasks": "node scripts/import-tasks.js",
     "reconcile:tasks": "node scripts/reconcile-tasks-import.js",
+    "persist:tasks": "node scripts/persist-tasks-import.js",
     "start": "node src/api/server.js"
   },
   "dependencies": {
