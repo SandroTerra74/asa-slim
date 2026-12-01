@@ -32,6 +32,14 @@ class TimeBlockRepository {
     return this.store.pauseTimeBlock(block);
   }
 
+  close(id, input) {
+    const current = this.get(id);
+    if (!current) throw new Error('TIME_BLOCK_NOT_FOUND');
+    const block = { ...current, ...input, id: current.id, task_id: current.task_id, projeto: current.projeto, status: 'CONCLUIDO' };
+    validateTimeBlock(block);
+    return this.store.closeTimeBlock(block);
+  }
+
   list() { return this.store.listTimeBlocks(); }
 }
 

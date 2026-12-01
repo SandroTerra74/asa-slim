@@ -16,6 +16,11 @@ function validateCloseTimeBlockCommand(command) {
   return { operation_id: operationId, block_id: blockId, evento_em: eventoEm, observacao: command.observacao ?? null, requested_by: command.requested_by || 'operator-local' };
 }
 
+function validateCloseTimeBlockWriteCommand(command) {
+  if (!command || typeof command !== 'object') throw new Error('CLOSE_TIME_BLOCK_INVALID');
+  return validateCloseTimeBlockCommand({ ...command, mode: 'READ_ONLY_DRY_RUN' });
+}
+
 function buildClosedBlock(current, eventoEm, observacao) {
   validateTimeBlock(current);
   if (current.status !== 'EM_ANDAMENTO') throw new Error('TIME_BLOCK_NOT_ACTIVE');
@@ -24,4 +29,4 @@ function buildClosedBlock(current, eventoEm, observacao) {
   return { ...current, status: 'CONCLUIDO', fim: eventoEm, duracao_horas: duracao, observacao: observacao ?? current.observacao };
 }
 
-module.exports = { validateCloseTimeBlockCommand, buildClosedBlock };
+module.exports = { validateCloseTimeBlockCommand, validateCloseTimeBlockWriteCommand, buildClosedBlock };

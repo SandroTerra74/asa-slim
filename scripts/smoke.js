@@ -24,6 +24,7 @@ const { PauseTimeBlockWriter } = require('../src/writers/pause-time-block-writer
 const { ResumeTimeBlockDryRun } = require('../src/writers/resume-time-block-dry-run');
 const { ResumeTimeBlockWriter } = require('../src/writers/resume-time-block-writer');
 const { CloseTimeBlockDryRun } = require('../src/writers/close-time-block-dry-run');
+const { CloseTimeBlockWriter } = require('../src/writers/close-time-block-writer');
 
 async function main() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'asa-slim-smoke-'));
@@ -129,6 +130,11 @@ async function main() {
   const closeDryRun = new CloseTimeBlockDryRun({ blocks });
   const closePreview = closeDryRun.preview({ operation_id: 'SMOKE-CLOSE-TIME-BLOCK-DRY-RUN-001', block_id: resumed.item.id, evento_em: '01/12/2026 15:30', mode: 'READ_ONLY_DRY_RUN', requested_by: 'smoke-test', observacao: 'Encerramento candidato' });
   if (closePreview.persisted !== false || closePreview.after.status !== 'CONCLUIDO' || closePreview.after.duracao_horas !== 0.5 || blocks.get(resumed.item.id).status !== 'EM_ANDAMENTO') throw new Error('CLOSE_TIME_BLOCK_DRY_RUN_FAILED');
+  const closeWriter = new CloseTimeBlockWriter({ store, repository: blocks });
+  const closeCommand = { operation_id: 'SMOKE-CLOSE-TIME-BLOCK-001', block_id: resumed.item.id, evento_em: '01/12/2026 15:30', requested_by: 'smoke-test', observacao: 'Encerramento persistido' };
+  const closed = closeWriter.execute(closeCommand);
+  const closeReplay = closeWriter.execute(closeCommand);
+  if (closed.status !== 'COMMITTED' || closeReplay.status !== 'REPLAY' || blocks.get(resumed.item.id).status !== 'CONCLUIDO' || blocks.get(resumed.item.id).duracao_horas !== 0.5 || tasks.get('20261201998').status !== 'EM_ANDAMENTO') throw new Error('CLOSE_TIME_BLOCK_WRITER_FAILED');
   const inactivator = new InactivateApontamentoWriter({ store, repository });
   const inactivateCommand = { operation_id: 'SMOKE-INACTIVATE-001', note_id: written.item.id, requested_by: 'smoke-test', motivo: 'Fixture concluída' };
   const inactivated = inactivator.execute(inactivateCommand);
