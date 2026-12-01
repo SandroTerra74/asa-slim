@@ -7,6 +7,7 @@ Este diretório concentra a documentação oficial do projeto.
 - [Arquitetura do ASA Core Slim](architecture/asa-slim-architecture.md)
 - [Estratégia de migração](architecture/migration-strategy.md)
 - [Inventário inicial do asa-core](inventory/asa-core-inventory-20261201.md)
+- [Matriz de dependências por objeto](inventory/object-dependency-matrix-20261201.md)
 
 ## Domínios
 
