@@ -29,3 +29,7 @@ Este diretório concentra a documentação oficial do projeto.
 ## Contratos
 
 - [Contrato do apontamento v1](contracts/apontamento-v1.md)
+
+## Aceites
+
+- [Aceite do piloto de apontamentos](acceptance/apontamento-piloto-20261201.md)
