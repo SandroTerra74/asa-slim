@@ -7,6 +7,7 @@ const { TaskRepository } = require('../src/objects/task/task-repository');
 const { TimeBlockRepository } = require('../src/objects/time-block/time-block-repository');
 const { SessionRepository } = require('../src/objects/session/session-repository');
 const { KanbanProjection } = require('../src/projections/kanban/kanban-query');
+const { DailyProjection } = require('../src/projections/daily/daily-query');
 
 async function main() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'asa-slim-smoke-'));
@@ -33,6 +34,8 @@ async function main() {
   if (sessions.getCurrent().id !== 'SESSION-CURRENT' || session.task_ativa !== task.id) throw new Error('SESSION_PERSISTENCE_FAILED');
   const projection = new KanbanProjection(store).query({ projeto: 'asa_core_slim', limit: 10 });
   if (projection.projection_id !== 'kanban' || projection.items.length !== 1 || projection.diagnostics.source_counts.tasks !== 1) throw new Error('KANBAN_PROJECTION_FAILED');
+  const daily = new DailyProjection(store).query({ date: '2026-12-01', projeto: 'asa_core_slim', limit: 10 });
+  if (daily.projection_id !== 'daily' || daily.summary.blocks !== 1 || daily.source_refs.indexOf('sessions') < 0) throw new Error('DAILY_PROJECTION_FAILED');
   if (items.length !== 1 || items[0].id !== created.id || items[0].conteudo !== 'Registro isolado; não pertence ao asa-core.') throw new Error('SMOKE_ASSERTION_FAILED');
   try { repository.create({ projeto: 'core_governance', titulo: '', conteudo: 'invalid' }); throw new Error('INVALID_PAYLOAD_ACCEPTED'); }
   catch (error) { if (error.message !== 'TITULO_REQUIRED') throw error; }
