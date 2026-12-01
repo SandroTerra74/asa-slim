@@ -1,17 +1,22 @@
 # Objeto: session
 
-## Inventário inicial — 01/12/2026
+Objeto de governanca que representa o estado operacional da sessao, sem
+assumir o estado temporal de uma task.
 
-A fonte observada é o singleton `asa-core/registry/session-state.json`. Ela
-mantém o ponteiro da sessão atual, não um histórico de sessões. O registro
-observado contém versão do schema, timestamp, estado operacional, resumo,
-pendências, `task_ativa`, referência a snapshot narrativo e indicação de
+## Inventario inicial — 01/12/2026
+
+A fonte observada e o singleton `asa-core/registry/session-state.json`. Ela
+mantem o ponteiro da sessao atual, nao um historico de sessoes. O registro
+observado contem versao do schema, timestamp, estado operacional, resumo,
+pendencias, `task_ativa`, referencia a snapshot narrativo e indicacao de
 encoding.
 
-Neste estágio, `session` será tratado como objeto de governança. Seu contrato
-não deve duplicar `task` nem `time-block`: `task_ativa` é apenas uma referência
-ao contexto corrente. Histórico, journal, pause/resume/close e reconciliação
-serão definidos depois do inventário das transições e fontes correlatas.
+## Contrato v1
 
-Objeto de governança que representa o estado operacional da sessão, sem assumir
-o estado temporal de uma task.
+O contrato em `src/contracts/session.js` representa somente o estado corrente
+com o ID fixo `SESSION-CURRENT`. A tabela `sessions` usa esse ID como chave
+primaria e armazena `pendencias` como JSON.
+
+O repositorio oferece `save` e `getCurrent`. Ainda nao ha importador de
+transicoes, historico, journal ou writers de pause/resume/close. Esses itens
+serao definidos apos o inventario das transicoes e fontes correlatas.

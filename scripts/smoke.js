@@ -5,6 +5,7 @@ const { SqliteWasmStore } = require('../src/storage/sqlite-wasm');
 const { ApontamentoRepository } = require('../src/objects/apontamento/apontamento-repository');
 const { TaskRepository } = require('../src/objects/task/task-repository');
 const { TimeBlockRepository } = require('../src/objects/time-block/time-block-repository');
+const { SessionRepository } = require('../src/objects/session/session-repository');
 
 async function main() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'asa-slim-smoke-'));
@@ -12,6 +13,7 @@ async function main() {
   const repository = new ApontamentoRepository(store);
   const tasks = new TaskRepository(store);
   const blocks = new TimeBlockRepository(store);
+  const sessions = new SessionRepository(store);
   const created = repository.create({
     projeto: 'core_governance',
     id_origem: 'NOTE-SMOKE-001',
@@ -26,6 +28,8 @@ async function main() {
   if (tasks.get(task.id).fase !== 'F0') throw new Error('TASK_PERSISTENCE_FAILED');
   const block = blocks.create({ id: 'TT-SMOKE-001', task_id: task.id, projeto: 'asa_core_slim', inicio: '01/12/2026 12:00', status: 'PAUSADO', duracao_horas: 0.5, origem: 'smoke-test' });
   if (blocks.get(block.id).status !== 'PAUSADO') throw new Error('TIME_BLOCK_PERSISTENCE_FAILED');
+  const session = sessions.save({ schema_version: '1.0.0', timestamp: '2026-12-01T16:47:01Z', estado: 'ATIVO', resumo: 'Smoke test de session', pendencias: [], task_ativa: task.id, snapshot: 'smoke-session.md', encoding: 'UTF-8-no-BOM', origem: 'smoke-test' });
+  if (sessions.getCurrent().id !== 'SESSION-CURRENT' || session.task_ativa !== task.id) throw new Error('SESSION_PERSISTENCE_FAILED');
   if (items.length !== 1 || items[0].id !== created.id || items[0].conteudo !== 'Registro isolado; não pertence ao asa-core.') throw new Error('SMOKE_ASSERTION_FAILED');
   try { repository.create({ projeto: 'core_governance', titulo: '', conteudo: 'invalid' }); throw new Error('INVALID_PAYLOAD_ACCEPTED'); }
   catch (error) { if (error.message !== 'TITULO_REQUIRED') throw error; }

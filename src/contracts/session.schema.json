@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "asa-slim.session.v1",
+  "title": "ASA Slim session",
+  "type": "object",
+  "required": ["id", "schema_version", "timestamp", "estado", "resumo", "pendencias", "task_ativa", "snapshot"],
+  "properties": {
+    "id": { "type": "string", "const": "SESSION-CURRENT" },
+    "id_origem": { "type": ["string", "null"] },
+    "schema_version": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "string", "minLength": 1 },
+    "estado": { "type": "string", "minLength": 1 },
+    "resumo": { "type": "string", "minLength": 1 },
+    "pendencias": { "type": "array", "items": { "type": "string" } },
+    "task_ativa": { "type": "string", "minLength": 1 },
+    "snapshot": { "type": "string", "minLength": 1 },
+    "encoding": { "type": ["string", "null"] },
+    "origem": { "type": "string", "minLength": 1 }
+  }
+}

@@ -75,6 +75,21 @@ class SqliteWasmStore {
         origem TEXT NOT NULL
       )
     `);
+    this.db.run(`
+      CREATE TABLE IF NOT EXISTS sessions (
+        id TEXT PRIMARY KEY,
+        id_origem TEXT,
+        schema_version TEXT NOT NULL,
+        timestamp TEXT NOT NULL,
+        estado TEXT NOT NULL,
+        resumo TEXT NOT NULL,
+        pendencias TEXT NOT NULL DEFAULT '[]',
+        task_ativa TEXT NOT NULL,
+        snapshot TEXT NOT NULL,
+        encoding TEXT,
+        origem TEXT NOT NULL
+      )
+    `);
     const columns = this.db.exec('PRAGMA table_info(apontamentos)')[0]?.values || [];
     if (!columns.some((row) => row[1] === 'id_origem')) this.db.run('ALTER TABLE apontamentos ADD COLUMN id_origem TEXT');
     const taskColumns = this.db.exec('PRAGMA table_info(tasks)')[0]?.values || [];
@@ -104,6 +119,26 @@ class SqliteWasmStore {
 
   getTimeBlock(id) {
     const statement = this.db.prepare('SELECT id, id_origem, task_id, projeto, tarefa, data, inicio, fim, status, duracao_horas, observacao, origem FROM time_blocks WHERE id = ?');
+    statement.bind([id]);
+    const value = statement.step() ? this.rowToObject(statement.getColumnNames(), statement.get()) : null;
+    statement.free();
+    return value;
+  }
+
+  saveSession(session) {
+    const statement = this.db.prepare(
+      `INSERT OR REPLACE INTO sessions
+       (id, id_origem, schema_version, timestamp, estado, resumo, pendencias, task_ativa, snapshot, encoding, origem)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    );
+    statement.run([session.id, session.id_origem, session.schema_version, session.timestamp, session.estado, session.resumo, JSON.stringify(session.pendencias || []), session.task_ativa, session.snapshot, session.encoding, session.origem]);
+    statement.free();
+    this.persist();
+    return this.getSession(session.id);
+  }
+
+  getSession(id) {
+    const statement = this.db.prepare('SELECT id, id_origem, schema_version, timestamp, estado, resumo, pendencias, task_ativa, snapshot, encoding, origem FROM sessions WHERE id = ?');
     statement.bind([id]);
     const value = statement.step() ? this.rowToObject(statement.getColumnNames(), statement.get()) : null;
     statement.free();
