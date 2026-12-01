@@ -49,3 +49,4 @@ Este diretório concentra a documentação oficial do projeto.
 - [Gate de integração das projeções](acceptance/projections-integration-gate-20261201.md)
 - [Gate dos writers de apontamento](acceptance/apontamento-writers-gate-20261201.md)
 - [Gate do register-task](acceptance/register-task-gate-20261201.md)
+- [Gate do update-task](acceptance/update-task-gate-20261201.md)
