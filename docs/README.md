@@ -52,3 +52,4 @@ Este diretório concentra a documentação oficial do projeto.
 - [Gate dos writers de apontamento](acceptance/apontamento-writers-gate-20261201.md)
 - [Gate do register-task](acceptance/register-task-gate-20261201.md)
 - [Gate do update-task](acceptance/update-task-gate-20261201.md)
+- [Gate do change-task-status](acceptance/change-task-status-gate-20261201.md)
