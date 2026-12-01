@@ -18,6 +18,7 @@
     "import:session": "node scripts/import-session-state.js",
     "dry-run:session": "node scripts/import-session-state.js",
     "persist:session": "node scripts/persist-session-state.js",
+    "inventory:projections": "node scripts/inventory-projections.js",
     "start": "node src/api/server.js"
   },
   "dependencies": {
