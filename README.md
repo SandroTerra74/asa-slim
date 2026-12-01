@@ -34,9 +34,7 @@ Os domínios definem fronteiras de responsabilidade. A migração ocorre por
 objetos completos, incluindo contratos, dependências, writers, journal,
 projeções e testes.
 
-A decisão arquitetural está documentada em
-`docs/architecture/asa-slim-architecture.md` e a migração em
-`docs/architecture/migration-strategy.md`.
+A documentação oficial está centralizada em [`docs/README.md`](docs/README.md).
 
 ## Executar
 

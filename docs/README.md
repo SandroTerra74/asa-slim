@@ -1,0 +1,23 @@
+# Documentação do ASA Core Slim
+
+Este diretório concentra a documentação oficial do projeto.
+
+## Arquitetura
+
+- [Arquitetura do ASA Core Slim](architecture/asa-slim-architecture.md)
+- [Estratégia de migração](architecture/migration-strategy.md)
+
+## Domínios
+
+- [Governança](domains/governance.md)
+- [Registro de trabalho](domains/work-records.md)
+- [Tempo](domains/time.md)
+- [Writers](domains/writers.md)
+- [Projeções](domains/projections.md)
+
+## Objetos migráveis
+
+- [Apontamento](objects/apontamento.md)
+- [Task](objects/task.md)
+- [Bloco temporal](objects/time-block.md)
+- [Sessão](objects/session.md)
