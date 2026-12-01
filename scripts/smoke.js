@@ -31,7 +31,7 @@ async function main() {
   const block = blocks.create({ id: 'TT-SMOKE-001', task_id: task.id, projeto: 'asa_core_slim', inicio: '01/12/2026 12:00', status: 'PAUSADO', duracao_horas: 0.5, origem: 'smoke-test' });
   if (blocks.get(block.id).status !== 'PAUSADO') throw new Error('TIME_BLOCK_PERSISTENCE_FAILED');
   const session = sessions.save({ schema_version: '1.0.0', timestamp: '2026-12-01T16:47:01Z', estado: 'ATIVO', resumo: 'Smoke test de session', pendencias: [], task_ativa: task.id, snapshot: 'smoke-session.md', encoding: 'UTF-8-no-BOM', origem: 'smoke-test' });
-  if (sessions.getCurrent().id !== 'SESSION-CURRENT' || session.task_ativa !== task.id) throw new Error('SESSION_PERSISTENCE_FAILED');
+  if (sessions.getCurrent().id !== 'SESSION-CURRENT' || !Array.isArray(sessions.getCurrent().pendencias) || session.task_ativa !== task.id) throw new Error('SESSION_PERSISTENCE_FAILED');
   const projection = new KanbanProjection(store).query({ projeto: 'asa_core_slim', limit: 10 });
   if (projection.projection_id !== 'kanban' || projection.items.length !== 1 || projection.diagnostics.source_counts.tasks !== 1) throw new Error('KANBAN_PROJECTION_FAILED');
   const daily = new DailyProjection(store).query({ date: '2026-12-01', projeto: 'asa_core_slim', limit: 10 });

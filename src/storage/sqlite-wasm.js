@@ -224,6 +224,7 @@ class SqliteWasmStore {
   rowToObject(columns, row) {
     const result = Object.fromEntries(columns.map((column, index) => [column, row[index]]));
     if (result.task_ids) result.task_ids = JSON.parse(result.task_ids);
+    if (result.pendencias) result.pendencias = JSON.parse(result.pendencias);
     return result;
   }
 
