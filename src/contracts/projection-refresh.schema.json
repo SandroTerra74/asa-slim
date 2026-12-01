@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "asa-slim.projection-refresh.v1",
+  "title": "ASA Slim read-only projection refresh",
+  "type": "object",
+  "required": ["operation", "persisted", "projection"],
+  "properties": {
+    "operation": { "const": "READ_ONLY_REFRESH" },
+    "persisted": { "const": false },
+    "projection": { "type": "object" }
+  }
+}

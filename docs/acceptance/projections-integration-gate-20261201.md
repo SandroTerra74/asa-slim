@@ -33,3 +33,10 @@ controles operacionais continuam separados.
 Com este gate aprovado, a próxima decisão é escolher se a evolução seguirá
 para writers de consulta/refresh ou para writers operacionais. Essa decisão
 deve ser registrada separadamente, sem misturar projeção com mutação.
+
+## Consulta e refresh
+
+O Slim adotou `ProjectionQueryService` como handler de consulta e refresh. A
+rota `GET /api/projections/refresh?projection_id=...` retorna
+`READ_ONLY_REFRESH` com `persisted: false`. Ela recompõe a visão sob demanda e
+não cria cache, journal ou alteração nos objetos de origem.

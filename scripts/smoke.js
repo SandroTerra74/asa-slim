@@ -6,10 +6,7 @@ const { ApontamentoRepository } = require('../src/objects/apontamento/apontament
 const { TaskRepository } = require('../src/objects/task/task-repository');
 const { TimeBlockRepository } = require('../src/objects/time-block/time-block-repository');
 const { SessionRepository } = require('../src/objects/session/session-repository');
-const { KanbanProjection } = require('../src/projections/kanban/kanban-query');
-const { DailyProjection } = require('../src/projections/daily/daily-query');
-const { KiViewerProjection } = require('../src/projections/ki-viewer/ki-viewer-query');
-const { ReportsProjection } = require('../src/projections/reports/reports-query');
+const { ProjectionQueryService } = require('../src/projections/projection-query-service');
 
 async function main() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'asa-slim-smoke-'));
@@ -34,14 +31,17 @@ async function main() {
   if (blocks.get(block.id).status !== 'PAUSADO') throw new Error('TIME_BLOCK_PERSISTENCE_FAILED');
   const session = sessions.save({ schema_version: '1.0.0', timestamp: '2026-12-01T16:47:01Z', estado: 'ATIVO', resumo: 'Smoke test de session', pendencias: [], task_ativa: task.id, snapshot: 'smoke-session.md', encoding: 'UTF-8-no-BOM', origem: 'smoke-test' });
   if (sessions.getCurrent().id !== 'SESSION-CURRENT' || !Array.isArray(sessions.getCurrent().pendencias) || session.task_ativa !== task.id) throw new Error('SESSION_PERSISTENCE_FAILED');
-  const projection = new KanbanProjection(store).query({ projeto: 'asa_core_slim', limit: 10 });
+  const projectionQuery = new ProjectionQueryService(store);
+  const projection = projectionQuery.query('kanban', { projeto: 'asa_core_slim', limit: 10 });
   if (projection.projection_id !== 'kanban' || projection.items.length !== 1 || projection.diagnostics.source_counts.tasks !== 1) throw new Error('KANBAN_PROJECTION_FAILED');
-  const daily = new DailyProjection(store).query({ date: '2026-12-01', projeto: 'asa_core_slim', limit: 10 });
+  const daily = projectionQuery.query('daily', { date: '2026-12-01', projeto: 'asa_core_slim', limit: 10 });
   if (daily.projection_id !== 'daily' || daily.summary.blocks !== 1 || daily.source_refs.indexOf('sessions') < 0) throw new Error('DAILY_PROJECTION_FAILED');
-  const kiViewer = new KiViewerProjection(store).query({ projeto: 'asa_core_slim', limit: 10 });
+  const kiViewer = projectionQuery.query('ki-viewer', { projeto: 'asa_core_slim', limit: 10 });
   if (kiViewer.projection_id !== 'ki-viewer' || !kiViewer.session || kiViewer.active_blocks.length !== 0) throw new Error('KI_VIEWER_PROJECTION_FAILED');
-  const reports = new ReportsProjection(store).query({ projeto: 'asa_core_slim', limit: 10 });
+  const reports = projectionQuery.query('reports', { projeto: 'asa_core_slim', limit: 10 });
   if (reports.projection_id !== 'reports' || reports.summary.total_blocks !== 1 || reports.items[0].projeto !== 'asa_core_slim') throw new Error('REPORTS_PROJECTION_FAILED');
+  const refreshed = projectionQuery.refresh('kanban', { projeto: 'asa_core_slim', limit: 10 });
+  if (refreshed.operation !== 'READ_ONLY_REFRESH' || refreshed.persisted !== false) throw new Error('PROJECTION_REFRESH_FAILED');
   if (items.length !== 1 || items[0].id !== created.id || items[0].conteudo !== 'Registro isolado; não pertence ao asa-core.') throw new Error('SMOKE_ASSERTION_FAILED');
   try { repository.create({ projeto: 'core_governance', titulo: '', conteudo: 'invalid' }); throw new Error('INVALID_PAYLOAD_ACCEPTED'); }
   catch (error) { if (error.message !== 'TITULO_REQUIRED') throw error; }

@@ -3,10 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { SqliteWasmStore } = require('../storage/sqlite-wasm');
 const { ApontamentoRepository } = require('../objects/apontamento/apontamento-repository');
-const { KanbanProjection } = require('../projections/kanban/kanban-query');
-const { DailyProjection } = require('../projections/daily/daily-query');
-const { KiViewerProjection } = require('../projections/ki-viewer/ki-viewer-query');
-const { ReportsProjection } = require('../projections/reports/reports-query');
+const { ProjectionQueryService } = require('../projections/projection-query-service');
 
 const port = Number(process.env.ASA_SLIM_PORT || 8788);
 const webIndex = path.resolve(__dirname, '../web/index.html');
@@ -15,10 +12,7 @@ const webKiViewer = path.resolve(__dirname, '../web/ki-viewer.html');
 const webReports = path.resolve(__dirname, '../web/reports.html');
 const store = new SqliteWasmStore();
 let apontamentos;
-let kanban;
-let daily;
-let kiViewer;
-let reports;
+let projectionQuery;
 
 function sendJson(response, status, body) {
   const payload = JSON.stringify(body);
@@ -82,22 +76,27 @@ async function handler(request, response) {
         status: url.searchParams.get('status') || null,
         limit: limitParam ? Number(limitParam) : 100
       };
-      return sendJson(response, 200, kanban.query(query));
+      return sendJson(response, 200, projectionQuery.query('kanban', query));
     }
     if (request.method === 'GET' && url.pathname === '/api/projections/daily') {
       const limitParam = url.searchParams.get('limit');
       const query = { date: url.searchParams.get('date') || undefined, projeto: url.searchParams.get('projeto') || null, limit: limitParam ? Number(limitParam) : 100 };
-      return sendJson(response, 200, daily.query(query));
+      return sendJson(response, 200, projectionQuery.query('daily', query));
     }
     if (request.method === 'GET' && url.pathname === '/api/projections/ki-viewer') {
       const limitParam = url.searchParams.get('limit');
       const query = { projeto: url.searchParams.get('projeto') || null, status: url.searchParams.get('status') || null, limit: limitParam ? Number(limitParam) : 100 };
-      return sendJson(response, 200, kiViewer.query(query));
+      return sendJson(response, 200, projectionQuery.query('ki-viewer', query));
     }
     if (request.method === 'GET' && url.pathname === '/api/projections/reports') {
       const limitParam = url.searchParams.get('limit');
       const query = { projeto: url.searchParams.get('projeto') || null, status: url.searchParams.get('status') || null, limit: limitParam ? Number(limitParam) : 100 };
-      return sendJson(response, 200, reports.query(query));
+      return sendJson(response, 200, projectionQuery.query('reports', query));
+    }
+    if (request.method === 'GET' && url.pathname === '/api/projections/refresh') {
+      const projectionId = url.searchParams.get('projection_id');
+      const query = { projeto: url.searchParams.get('projeto') || null, status: url.searchParams.get('status') || null, date: url.searchParams.get('date') || undefined, limit: url.searchParams.get('limit') ? Number(url.searchParams.get('limit')) : 100 };
+      return sendJson(response, 200, projectionQuery.refresh(projectionId, query));
     }
     if (request.method === 'POST' && url.pathname === '/api/apontamentos') {
       const input = await readJson(request);
@@ -113,10 +112,7 @@ async function handler(request, response) {
 async function main() {
   await store.open();
   apontamentos = new ApontamentoRepository(store);
-  kanban = new KanbanProjection(store);
-  daily = new DailyProjection(store);
-  kiViewer = new KiViewerProjection(store);
-  reports = new ReportsProjection(store);
+  projectionQuery = new ProjectionQueryService(store);
   const server = http.createServer((request, response) => { handler(request, response); });
   server.listen(port, '127.0.0.1', () => {
     console.log(`ASA Core Slim listening on http://127.0.0.1:${port}`);
