@@ -48,3 +48,10 @@ Fixture executada pelo backend:
 - apontamento criado: `NOTE-20261201-001`;
 - segunda execução: `REPLAY`;
 - nenhum duplicado criado.
+
+Aceite visual posterior:
+
+- formulário `/apontamentos` validado;
+- resposta `COMMITTED` recebida pelo navegador;
+- registro criado: `NOTE-20261201-002`;
+- origem confirmada como `writer:register-apontamento`.
