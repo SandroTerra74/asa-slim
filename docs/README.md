@@ -67,3 +67,4 @@ Este diretório concentra a documentação oficial do projeto.
 - [Gate do pause-time-block](acceptance/pause-time-block-gate-20261201.md)
 - [Gate do resume-time-block](acceptance/resume-time-block-gate-20261201.md)
 - [Gate do close-time-block](acceptance/close-time-block-gate-20261201.md)
+- [Gate dos writers de time-block](acceptance/time-block-writers-gate-20261201.md)
