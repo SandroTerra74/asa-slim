@@ -1,0 +1,60 @@
+const http = require('node:http');
+const { SqliteWasmStore } = require('../storage/sqlite-wasm');
+
+const port = Number(process.env.ASA_SLIM_PORT || 8788);
+const store = new SqliteWasmStore();
+
+function sendJson(response, status, body) {
+  const payload = JSON.stringify(body);
+  response.writeHead(status, {
+    'content-type': 'application/json; charset=utf-8',
+    'content-length': Buffer.byteLength(payload)
+  });
+  response.end(payload);
+}
+
+function readJson(request) {
+  return new Promise((resolve, reject) => {
+    let body = '';
+    request.setEncoding('utf8');
+    request.on('data', (chunk) => { body += chunk; });
+    request.on('end', () => {
+      try { resolve(body ? JSON.parse(body) : {}); }
+      catch (error) { reject(Object.assign(new Error('INVALID_JSON'), { cause: error })); }
+    });
+    request.on('error', reject);
+  });
+}
+
+async function handler(request, response) {
+  try {
+    const url = new URL(request.url, `http://${request.headers.host || 'localhost'}`);
+    if (request.method === 'GET' && url.pathname === '/health') {
+      return sendJson(response, 200, { status: 'ok', storage: 'sqlite-wasm' });
+    }
+    if (request.method === 'GET' && url.pathname === '/api/apontamentos') {
+      return sendJson(response, 200, { items: store.listApontamentos() });
+    }
+    if (request.method === 'POST' && url.pathname === '/api/apontamentos') {
+      const input = await readJson(request);
+      return sendJson(response, 201, { item: store.createApontamento(input) });
+    }
+    return sendJson(response, 404, { error: 'NOT_FOUND' });
+  } catch (error) {
+    const status = error.message === 'INVALID_JSON' || error.message.endsWith('_REQUIRED') ? 400 : 500;
+    return sendJson(response, status, { error: error.message });
+  }
+}
+
+async function main() {
+  await store.open();
+  const server = http.createServer((request, response) => { handler(request, response); });
+  server.listen(port, '127.0.0.1', () => {
+    console.log(`ASA Core Slim listening on http://127.0.0.1:${port}`);
+  });
+  const shutdown = () => { server.close(() => { store.close(); process.exit(0); }); };
+  process.on('SIGINT', shutdown);
+  process.on('SIGTERM', shutdown);
+}
+
+main().catch((error) => { console.error(error); process.exit(1); });

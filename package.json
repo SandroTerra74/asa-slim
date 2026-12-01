@@ -1,0 +1,14 @@
+{
+  "name": "asa-slim",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Protótipo isolado do ASA Core Slim com SQLite WASM",
+  "type": "commonjs",
+  "scripts": {
+    "smoke": "node scripts/smoke.js",
+    "start": "node src/api/server.js"
+  },
+  "dependencies": {
+    "sql.js": "^1.13.0"
+  }
+}
