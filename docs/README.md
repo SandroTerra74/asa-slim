@@ -55,6 +55,7 @@ Este diretório concentra a documentação oficial do projeto.
 - [Writer suspend-time-block](writers/suspend-time-block.md)
 - [Contrato e dry-run de save-session](writers/save-session-dry-run.md)
 - [Writer save-session](writers/save-session.md)
+- [Contrato e dry-run de reconcile-session](writers/reconcile-session-dry-run.md)
 
 ## Aceites
 

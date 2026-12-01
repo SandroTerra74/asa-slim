@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "asa-slim.writer.reconcile-session.v1",
+  "title": "Reconcile session command",
+  "type": "object",
+  "required": ["operation_id", "mode"],
+  "properties": {
+    "operation_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "mode": { "const": "READ_ONLY_DRY_RUN" },
+    "requested_by": { "type": "string" }
+  },
+  "additionalProperties": false
+}
