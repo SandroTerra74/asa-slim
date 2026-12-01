@@ -6,16 +6,19 @@ const { ApontamentoRepository } = require('../objects/apontamento/apontamento-re
 const { KanbanProjection } = require('../projections/kanban/kanban-query');
 const { DailyProjection } = require('../projections/daily/daily-query');
 const { KiViewerProjection } = require('../projections/ki-viewer/ki-viewer-query');
+const { ReportsProjection } = require('../projections/reports/reports-query');
 
 const port = Number(process.env.ASA_SLIM_PORT || 8788);
 const webIndex = path.resolve(__dirname, '../web/index.html');
 const webDaily = path.resolve(__dirname, '../web/daily.html');
 const webKiViewer = path.resolve(__dirname, '../web/ki-viewer.html');
+const webReports = path.resolve(__dirname, '../web/reports.html');
 const store = new SqliteWasmStore();
 let apontamentos;
 let kanban;
 let daily;
 let kiViewer;
+let reports;
 
 function sendJson(response, status, body) {
   const payload = JSON.stringify(body);
@@ -60,6 +63,12 @@ async function handler(request, response) {
       response.end(page);
       return;
     }
+    if (request.method === 'GET' && url.pathname === '/reports') {
+      const page = fs.readFileSync(webReports, 'utf8');
+      response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': Buffer.byteLength(page) });
+      response.end(page);
+      return;
+    }
     if (request.method === 'GET' && url.pathname === '/health') {
       return sendJson(response, 200, { status: 'ok', storage: 'sqlite-wasm' });
     }
@@ -85,6 +94,11 @@ async function handler(request, response) {
       const query = { projeto: url.searchParams.get('projeto') || null, status: url.searchParams.get('status') || null, limit: limitParam ? Number(limitParam) : 100 };
       return sendJson(response, 200, kiViewer.query(query));
     }
+    if (request.method === 'GET' && url.pathname === '/api/projections/reports') {
+      const limitParam = url.searchParams.get('limit');
+      const query = { projeto: url.searchParams.get('projeto') || null, status: url.searchParams.get('status') || null, limit: limitParam ? Number(limitParam) : 100 };
+      return sendJson(response, 200, reports.query(query));
+    }
     if (request.method === 'POST' && url.pathname === '/api/apontamentos') {
       const input = await readJson(request);
       return sendJson(response, 201, { item: apontamentos.create(input) });
@@ -102,6 +116,7 @@ async function main() {
   kanban = new KanbanProjection(store);
   daily = new DailyProjection(store);
   kiViewer = new KiViewerProjection(store);
+  reports = new ReportsProjection(store);
   const server = http.createServer((request, response) => { handler(request, response); });
   server.listen(port, '127.0.0.1', () => {
     console.log(`ASA Core Slim listening on http://127.0.0.1:${port}`);
