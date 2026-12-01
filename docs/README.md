@@ -29,6 +29,7 @@ Este diretório concentra a documentação oficial do projeto.
 ## Contratos
 
 - [Contrato do apontamento v1](contracts/apontamento-v1.md)
+- [Contrato da task v1](contracts/task-v1.md)
 
 ## Writers
 
