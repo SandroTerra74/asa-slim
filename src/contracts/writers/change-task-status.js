@@ -24,6 +24,11 @@ function validateChangeTaskStatusCommand(command) {
   return { operation_id: operationId, task_id: taskId, status, observacao: command.observacao ?? null, requested_by: command.requested_by || 'operator-local' };
 }
 
+function validateChangeTaskStatusWriteCommand(command) {
+  if (!command || typeof command !== 'object') throw new Error('CHANGE_TASK_STATUS_INVALID');
+  return validateChangeTaskStatusCommand({ ...command, mode: 'READ_ONLY_DRY_RUN' });
+}
+
 function buildStatusChange(current, status, observacao) {
   validateTask(current);
   if (current.status === status) throw new Error('TASK_STATUS_UNCHANGED');
@@ -31,4 +36,4 @@ function buildStatusChange(current, status, observacao) {
   return { ...current, status, observacao: observacao ?? current.observacao };
 }
 
-module.exports = { ALLOWED_TRANSITIONS, validateChangeTaskStatusCommand, buildStatusChange };
+module.exports = { ALLOWED_TRANSITIONS, validateChangeTaskStatusCommand, validateChangeTaskStatusWriteCommand, buildStatusChange };

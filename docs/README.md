@@ -42,6 +42,7 @@ Este diretório concentra a documentação oficial do projeto.
 - [Dry-run update-task](writers/update-task-dry-run.md)
 - [Writer update-task](writers/update-task.md)
 - [Contrato e dry-run de status da task](writers/change-task-status-dry-run.md)
+- [Writer change-task-status](writers/change-task-status.md)
 
 ## Aceites
 

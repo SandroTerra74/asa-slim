@@ -16,6 +16,7 @@ const { RegisterTaskWriter } = require('../src/writers/register-task-writer');
 const { UpdateTaskDryRun } = require('../src/writers/update-task-dry-run');
 const { UpdateTaskWriter } = require('../src/writers/update-task-writer');
 const { ChangeTaskStatusDryRun } = require('../src/writers/change-task-status-dry-run');
+const { ChangeTaskStatusWriter } = require('../src/writers/change-task-status-writer');
 
 async function main() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'asa-slim-smoke-'));
@@ -88,6 +89,11 @@ async function main() {
   const statusDryRun = new ChangeTaskStatusDryRun({ tasks });
   const statusPreview = statusDryRun.preview({ operation_id: 'SMOKE-TASK-STATUS-DRY-RUN-001', task_id: '20261201998', status: 'EM_ANDAMENTO', mode: 'READ_ONLY_DRY_RUN', requested_by: 'smoke-test', observacao: 'Início operacional' });
   if (statusPreview.persisted !== false || statusPreview.after.status !== 'EM_ANDAMENTO' || statusPreview.before.status !== 'PLANEJADO' || tasks.get('20261201998').status !== 'PLANEJADO') throw new Error('CHANGE_TASK_STATUS_DRY_RUN_FAILED');
+  const statusWriter = new ChangeTaskStatusWriter({ store, repository: tasks });
+  const statusCommand = { operation_id: 'SMOKE-TASK-STATUS-001', task_id: '20261201998', status: 'EM_ANDAMENTO', requested_by: 'smoke-test', observacao: 'Início operacional' };
+  const statusChanged = statusWriter.execute(statusCommand);
+  const statusReplay = statusWriter.execute(statusCommand);
+  if (statusChanged.status !== 'COMMITTED' || statusReplay.status !== 'REPLAY' || tasks.get('20261201998').status !== 'EM_ANDAMENTO' || tasks.get('20261201998').observacao !== 'Início operacional') throw new Error('CHANGE_TASK_STATUS_WRITER_FAILED');
   const inactivator = new InactivateApontamentoWriter({ store, repository });
   const inactivateCommand = { operation_id: 'SMOKE-INACTIVATE-001', note_id: written.item.id, requested_by: 'smoke-test', motivo: 'Fixture concluída' };
   const inactivated = inactivator.execute(inactivateCommand);
