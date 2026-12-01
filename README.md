@@ -11,6 +11,33 @@ Protótipo isolado para validar a base técnica do `ASA Core Slim` sem alterar o
 - validar criação e leitura de apontamentos;
 - não importar nem modificar o histórico ainda.
 
+## Estrutura formal
+
+O projeto é organizado por domínios e objetos migráveis:
+
+```text
+src/
+├── domains/
+│   ├── governance/
+│   ├── work-records/
+│   ├── time/
+│   ├── writers/
+│   └── projections/
+└── objects/
+    ├── apontamento/
+    ├── task/
+    ├── time-block/
+    └── session/
+```
+
+Os domínios definem fronteiras de responsabilidade. A migração ocorre por
+objetos completos, incluindo contratos, dependências, writers, journal,
+projeções e testes.
+
+A decisão arquitetural está documentada em
+`docs/architecture/asa-slim-architecture.md` e a migração em
+`docs/architecture/migration-strategy.md`.
+
 ## Executar
 
 Na pasta deste projeto:
