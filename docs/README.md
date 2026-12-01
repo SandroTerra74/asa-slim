@@ -61,3 +61,4 @@ Este diretório concentra a documentação oficial do projeto.
 - [Gate do change-task-status](acceptance/change-task-status-gate-20261201.md)
 - [Gate do register-time-block](acceptance/register-time-block-gate-20261201.md)
 - [Gate do pause-time-block](acceptance/pause-time-block-gate-20261201.md)
+- [Gate do resume-time-block](acceptance/resume-time-block-gate-20261201.md)
