@@ -23,3 +23,13 @@ derivadas, origem dos dados, timestamp da leitura e eventuais inconsistencias.
 
 O inventario detalhado e reproduzivel esta em
 `reports/projection-inventory-20261201.json`.
+
+## Contrato de consulta v1
+
+O contrato em `src/contracts/projection.js` define a consulta por
+`projection_id`, filtros opcionais e limite. O primeiro read model e
+`src/projections/kanban/kanban-query.js`.
+
+Cada resposta informa as fontes consultadas, os filtros aplicados, a contagem
+de origem, a quantidade encontrada e se houve truncamento. A resposta nao e
+persistida e nao autoriza mutacoes nos objetos de origem.
