@@ -23,3 +23,7 @@ Este diretório concentra a documentação oficial do projeto.
 - [Task](objects/task.md)
 - [Bloco temporal](objects/time-block.md)
 - [Sessão](objects/session.md)
+
+## Contratos
+
+- [Contrato do apontamento v1](contracts/apontamento-v1.md)

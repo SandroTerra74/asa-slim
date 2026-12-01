@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asa.local/contracts/apontamento-v1.schema.json",
+  "title": "ASA Core Slim - Apontamento v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "projeto",
+    "titulo",
+    "conteudo",
+    "prioridade",
+    "status",
+    "criado_em",
+    "origem"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^NOTE-[0-9]{8}-[0-9]{3}$"
+    },
+    "projeto": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": ["string", "null"]
+    },
+    "task_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "conteudo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prioridade": {
+      "enum": ["P0", "P1", "P2", "P3"]
+    },
+    "data_fim": {
+      "type": ["string", "null"],
+      "format": "date"
+    },
+    "status": {
+      "enum": ["ABERTA", "RESOLVIDA", "CONVERTIDA_EM_TASK", "ARQUIVADA"]
+    },
+    "criado_em": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "atualizado_em": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "convertida_em": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "origem": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observacao": {
+      "type": "string"
+    },
+    "inativado_em": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
