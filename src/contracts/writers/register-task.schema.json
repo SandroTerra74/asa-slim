@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "asa-slim.writer.register-task.v1",
+  "title": "Register task command",
+  "type": "object",
+  "required": ["operation_id", "mode", "payload"],
+  "properties": {
+    "operation_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "mode": { "const": "READ_ONLY_DRY_RUN" },
+    "requested_by": { "type": "string" },
+    "payload": {
+      "type": "object",
+      "required": ["id", "projeto", "descricao"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "id_origem": { "type": ["string", "null"] },
+        "reconciliacao_status": { "enum": ["NORMALIZADA", "QUARENTENA"] },
+        "projeto": { "type": "string", "minLength": 1 },
+        "descricao": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["PLANEJADO", "EM_ANDAMENTO", "PAUSADO", "CONCLUIDO", "CANCELADO"] },
+        "tipo": { "type": ["string", "null"] },
+        "tipo_fluxo": { "type": ["string", "null"] },
+        "continuidade": { "type": ["string", "null"] },
+        "fase": { "type": ["string", "null"] },
+        "gate": { "type": ["string", "null"] },
+        "wbs_id": { "type": ["string", "null"] },
+        "parent_task_id": { "type": ["string", "null"] },
+        "ticket_ref": { "type": ["string", "null"] },
+        "data_inclusao": { "type": ["string", "null"] },
+        "inicio": { "type": ["string", "null"] },
+        "fim": { "type": ["string", "null"] },
+        "origem": { "type": "string", "minLength": 1 },
+        "observacao": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

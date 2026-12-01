@@ -9,6 +9,7 @@ const { RegisterApontamentoWriter } = require('../writers/register-apontamento-w
 const { UpdateApontamentoWriter } = require('../writers/update-apontamento-writer');
 const { InactivateApontamentoWriter } = require('../writers/inactivate-apontamento-writer');
 const { ConvertApontamentoWriter } = require('../writers/convert-apontamento-writer');
+const { RegisterTaskDryRun } = require('../writers/register-task-dry-run');
 
 const port = Number(process.env.ASA_SLIM_PORT || 8788);
 const webIndex = path.resolve(__dirname, '../web/index.html');
@@ -26,6 +27,7 @@ let registerApontamento;
 let updateApontamento;
 let inactivateApontamento;
 let convertApontamento;
+let registerTaskDryRun;
 
 function sendJson(response, status, body) {
   const payload = JSON.stringify(body);
@@ -155,9 +157,12 @@ async function handler(request, response) {
       const result = convertApontamento.execute(await readJson(request));
       return sendJson(response, 200, result);
     }
+    if (request.method === 'POST' && url.pathname === '/api/writers/register-task/dry-run') {
+      return sendJson(response, 200, registerTaskDryRun.preview(await readJson(request)));
+    }
     return sendJson(response, 404, { error: 'NOT_FOUND' });
   } catch (error) {
-    const clientErrors = ['OPERATION_PREVIOUSLY_FAILED', 'APONTAMENTO_NOT_FOUND', 'TASK_NOT_FOUND', 'TASK_PROJECT_MISMATCH', 'NOTE_ALREADY_CONVERTED', 'NOTE_NOT_CONVERTIBLE'];
+    const clientErrors = ['OPERATION_PREVIOUSLY_FAILED', 'APONTAMENTO_NOT_FOUND', 'TASK_NOT_FOUND', 'TASK_PROJECT_MISMATCH', 'TASK_ID_ALREADY_EXISTS', 'NOTE_ALREADY_CONVERTED', 'NOTE_NOT_CONVERTIBLE'];
     const status = error.message === 'INVALID_JSON' || error.message.endsWith('_REQUIRED') || error.message.endsWith('_INVALID') || clientErrors.includes(error.message) ? 400 : 500;
     return sendJson(response, status, { error: error.message });
   }
@@ -172,6 +177,7 @@ async function main() {
   updateApontamento = new UpdateApontamentoWriter({ store, repository: apontamentos });
   inactivateApontamento = new InactivateApontamentoWriter({ store, repository: apontamentos });
   convertApontamento = new ConvertApontamentoWriter({ store, apontamentos, tasks });
+  registerTaskDryRun = new RegisterTaskDryRun({ tasks });
   const server = http.createServer((request, response) => { handler(request, response); });
   server.listen(port, '127.0.0.1', () => {
     console.log(`ASA Core Slim listening on http://127.0.0.1:${port}`);

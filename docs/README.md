@@ -37,6 +37,7 @@ Este diretório concentra a documentação oficial do projeto.
 - [Writer update-apontamento](writers/update-apontamento.md)
 - [Writer inactivate-apontamento](writers/inactivate-apontamento.md)
 - [Writer convert-apontamento](writers/convert-apontamento.md)
+- [Dry-run register-task](writers/register-task-dry-run.md)
 
 ## Aceites
 
