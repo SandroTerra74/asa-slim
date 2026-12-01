@@ -12,6 +12,7 @@
     "import:tasks": "node scripts/import-tasks.js",
     "reconcile:tasks": "node scripts/reconcile-tasks-import.js",
     "persist:tasks": "node scripts/persist-tasks-import.js",
+    "import:time-blocks": "node scripts/import-time-blocks.js",
     "start": "node src/api/server.js"
   },
   "dependencies": {
