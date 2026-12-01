@@ -17,6 +17,11 @@ function validateSuspendTimeBlockCommand(command) {
   return { operation_id: operationId, block_id: blockId, evento_em: eventoEm, motivo, requested_by: command.requested_by || 'operator-local' };
 }
 
+function validateSuspendTimeBlockWriteCommand(command) {
+  if (!command || typeof command !== 'object') throw new Error('SUSPEND_TIME_BLOCK_INVALID');
+  return validateSuspendTimeBlockCommand({ ...command, mode: 'READ_ONLY_DRY_RUN' });
+}
+
 function buildSuspendedBlock(current, eventoEm, motivo) {
   validateTimeBlock(current);
   if (current.status !== 'EM_ANDAMENTO') throw new Error('TIME_BLOCK_NOT_ACTIVE');
@@ -25,4 +30,4 @@ function buildSuspendedBlock(current, eventoEm, motivo) {
   return { ...current, status: 'SUSPENSO', fim: eventoEm, duracao_horas: duracao, observacao: motivo };
 }
 
-module.exports = { validateSuspendTimeBlockCommand, buildSuspendedBlock };
+module.exports = { validateSuspendTimeBlockCommand, validateSuspendTimeBlockWriteCommand, buildSuspendedBlock };

@@ -26,6 +26,7 @@ const { ResumeTimeBlockWriter } = require('../src/writers/resume-time-block-writ
 const { CloseTimeBlockDryRun } = require('../src/writers/close-time-block-dry-run');
 const { CloseTimeBlockWriter } = require('../src/writers/close-time-block-writer');
 const { SuspendTimeBlockDryRun } = require('../src/writers/suspend-time-block-dry-run');
+const { SuspendTimeBlockWriter } = require('../src/writers/suspend-time-block-writer');
 
 async function main() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'asa-slim-smoke-'));
@@ -140,6 +141,11 @@ async function main() {
   const suspendDryRun = new SuspendTimeBlockDryRun({ blocks });
   const suspendPreview = suspendDryRun.preview({ operation_id: 'SMOKE-SUSPEND-TIME-BLOCK-DRY-RUN-001', block_id: suspendFixture.item.id, evento_em: '01/12/2026 16:45', mode: 'READ_ONLY_DRY_RUN', requested_by: 'smoke-test', motivo: 'Interrupção excepcional' });
   if (suspendPreview.persisted !== false || suspendPreview.after.status !== 'SUSPENSO' || suspendPreview.after.duracao_horas !== 0.75 || blocks.get(suspendFixture.item.id).status !== 'EM_ANDAMENTO') throw new Error('SUSPEND_TIME_BLOCK_DRY_RUN_FAILED');
+  const suspendWriter = new SuspendTimeBlockWriter({ store, repository: blocks });
+  const suspendCommand = { operation_id: 'SMOKE-SUSPEND-TIME-BLOCK-001', block_id: suspendFixture.item.id, evento_em: '01/12/2026 16:45', requested_by: 'smoke-test', motivo: 'Interrupção persistida' };
+  const suspended = suspendWriter.execute(suspendCommand);
+  const suspendReplay = suspendWriter.execute(suspendCommand);
+  if (suspended.status !== 'COMMITTED' || suspendReplay.status !== 'REPLAY' || blocks.get(suspendFixture.item.id).status !== 'SUSPENSO' || blocks.get(suspendFixture.item.id).duracao_horas !== 0.75 || tasks.get('20261201998').status !== 'EM_ANDAMENTO') throw new Error('SUSPEND_TIME_BLOCK_WRITER_FAILED');
   const inactivator = new InactivateApontamentoWriter({ store, repository });
   const inactivateCommand = { operation_id: 'SMOKE-INACTIVATE-001', note_id: written.item.id, requested_by: 'smoke-test', motivo: 'Fixture concluída' };
   const inactivated = inactivator.execute(inactivateCommand);

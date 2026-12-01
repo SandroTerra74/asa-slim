@@ -52,6 +52,7 @@ Este diretório concentra a documentação oficial do projeto.
 - [Contrato e dry-run de close-time-block](writers/close-time-block-dry-run.md)
 - [Writer close-time-block](writers/close-time-block.md)
 - [Contrato e dry-run de suspend-time-block](writers/suspend-time-block-dry-run.md)
+- [Writer suspend-time-block](writers/suspend-time-block.md)
 
 ## Aceites
 
