@@ -5,6 +5,7 @@ const { SqliteWasmStore } = require('../storage/sqlite-wasm');
 const { ApontamentoRepository } = require('../objects/apontamento/apontamento-repository');
 const { ProjectionQueryService } = require('../projections/projection-query-service');
 const { RegisterApontamentoWriter } = require('../writers/register-apontamento-writer');
+const { UpdateApontamentoWriter } = require('../writers/update-apontamento-writer');
 
 const port = Number(process.env.ASA_SLIM_PORT || 8788);
 const webIndex = path.resolve(__dirname, '../web/index.html');
@@ -12,10 +13,12 @@ const webDaily = path.resolve(__dirname, '../web/daily.html');
 const webKiViewer = path.resolve(__dirname, '../web/ki-viewer.html');
 const webReports = path.resolve(__dirname, '../web/reports.html');
 const webApontamentos = path.resolve(__dirname, '../web/apontamentos.html');
+const webApontamentoEditar = path.resolve(__dirname, '../web/apontamentos-editar.html');
 const store = new SqliteWasmStore();
 let apontamentos;
 let projectionQuery;
 let registerApontamento;
+let updateApontamento;
 
 function sendJson(response, status, body) {
   const payload = JSON.stringify(body);
@@ -72,6 +75,12 @@ async function handler(request, response) {
       response.end(page);
       return;
     }
+    if (request.method === 'GET' && url.pathname === '/apontamentos/editar') {
+      const page = fs.readFileSync(webApontamentoEditar, 'utf8');
+      response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': Buffer.byteLength(page) });
+      response.end(page);
+      return;
+    }
     if (request.method === 'GET' && url.pathname === '/health') {
       return sendJson(response, 200, { status: 'ok', storage: 'sqlite-wasm' });
     }
@@ -115,9 +124,13 @@ async function handler(request, response) {
       const result = registerApontamento.execute(await readJson(request));
       return sendJson(response, result.status === 'COMMITTED' ? 201 : 200, result);
     }
+    if (request.method === 'POST' && url.pathname === '/api/writers/update-apontamento') {
+      const result = updateApontamento.execute(await readJson(request));
+      return sendJson(response, result.status === 'COMMITTED' ? 200 : 200, result);
+    }
     return sendJson(response, 404, { error: 'NOT_FOUND' });
   } catch (error) {
-    const status = error.message === 'INVALID_JSON' || error.message.endsWith('_REQUIRED') || error.message.endsWith('_INVALID') || error.message === 'OPERATION_PREVIOUSLY_FAILED' ? 400 : 500;
+    const status = error.message === 'INVALID_JSON' || error.message.endsWith('_REQUIRED') || error.message.endsWith('_INVALID') || error.message === 'OPERATION_PREVIOUSLY_FAILED' || error.message === 'APONTAMENTO_NOT_FOUND' ? 400 : 500;
     return sendJson(response, status, { error: error.message });
   }
 }
@@ -127,6 +140,7 @@ async function main() {
   apontamentos = new ApontamentoRepository(store);
   projectionQuery = new ProjectionQueryService(store);
   registerApontamento = new RegisterApontamentoWriter({ store, repository: apontamentos });
+  updateApontamento = new UpdateApontamentoWriter({ store, repository: apontamentos });
   const server = http.createServer((request, response) => { handler(request, response); });
   server.listen(port, '127.0.0.1', () => {
     console.log(`ASA Core Slim listening on http://127.0.0.1:${port}`);

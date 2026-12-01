@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "asa-slim.writer.update-apontamento.v1",
+  "title": "Update apontamento command",
+  "type": "object",
+  "required": ["operation_id", "note_id", "payload"],
+  "properties": {
+    "operation_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "note_id": { "type": "string", "pattern": "^NOTE-[0-9]{8}-[0-9]{3}$" },
+    "requested_by": { "type": "string" },
+    "payload": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "titulo": { "type": "string", "minLength": 1 },
+        "conteudo": { "type": "string", "minLength": 1 },
+        "detalhes": { "type": "string", "minLength": 1 },
+        "prioridade": { "enum": ["P0", "P1", "P2", "P3"] },
+        "data_fim": { "type": ["string", "null"] },
+        "task_id": { "type": ["string", "null"] },
+        "task_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "observacao": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

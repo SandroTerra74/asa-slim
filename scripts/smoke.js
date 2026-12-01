@@ -8,6 +8,7 @@ const { TimeBlockRepository } = require('../src/objects/time-block/time-block-re
 const { SessionRepository } = require('../src/objects/session/session-repository');
 const { ProjectionQueryService } = require('../src/projections/projection-query-service');
 const { RegisterApontamentoWriter } = require('../src/writers/register-apontamento-writer');
+const { UpdateApontamentoWriter } = require('../src/writers/update-apontamento-writer');
 
 async function main() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'asa-slim-smoke-'));
@@ -48,6 +49,11 @@ async function main() {
   const written = writer.execute(command);
   const replay = writer.execute(command);
   if (written.status !== 'COMMITTED' || replay.status !== 'REPLAY' || items.length !== 1) throw new Error('REGISTER_APONTAMENTO_WRITER_FAILED');
+  const updater = new UpdateApontamentoWriter({ store, repository });
+  const updateCommand = { operation_id: 'SMOKE-UPDATE-001', note_id: written.item.id, requested_by: 'smoke-test', payload: { titulo: 'Smoke register writer atualizado', conteudo: 'Detalhamento atualizado', prioridade: 'P1' } };
+  const updated = updater.execute(updateCommand);
+  const updateReplay = updater.execute(updateCommand);
+  if (updated.status !== 'COMMITTED' || updateReplay.status !== 'REPLAY' || repository.get(written.item.id).titulo !== 'Smoke register writer atualizado') throw new Error('UPDATE_APONTAMENTO_WRITER_FAILED');
   if (items.length !== 1 || items[0].id !== created.id || items[0].conteudo !== 'Registro isolado; não pertence ao asa-core.') throw new Error('SMOKE_ASSERTION_FAILED');
   try { repository.create({ projeto: 'core_governance', titulo: '', conteudo: 'invalid' }); throw new Error('INVALID_PAYLOAD_ACCEPTED'); }
   catch (error) { if (error.message !== 'TITULO_REQUIRED') throw error; }

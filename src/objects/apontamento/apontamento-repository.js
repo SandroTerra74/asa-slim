@@ -32,6 +32,21 @@ class ApontamentoRepository {
     return this.store.getApontamento(id);
   }
 
+  update(id, input) {
+    const current = this.get(id);
+    if (!current) throw new Error('APONTAMENTO_NOT_FOUND');
+    const note = {
+      ...current,
+      ...input,
+      id: current.id,
+      conteudo: input.conteudo ?? input.detalhes ?? current.conteudo,
+      task_ids: input.task_ids ?? current.task_ids,
+      atualizado_em: new Date().toISOString()
+    };
+    validateApontamento(note);
+    return this.store.updateApontamento(note);
+  }
+
   list() {
     return this.store.listApontamentos();
   }
