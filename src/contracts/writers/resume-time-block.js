@@ -15,6 +15,11 @@ function validateResumeTimeBlockCommand(command) {
   return { operation_id: operationId, block_id: blockId, inicio, observacao: command.observacao ?? null, requested_by: command.requested_by || 'operator-local' };
 }
 
+function validateResumeTimeBlockWriteCommand(command) {
+  if (!command || typeof command !== 'object') throw new Error('RESUME_TIME_BLOCK_INVALID');
+  return validateResumeTimeBlockCommand({ ...command, mode: 'READ_ONLY_DRY_RUN' });
+}
+
 function buildResumedBlock(current, inicio, id, observacao) {
   validateTimeBlock(current);
   if (current.status !== 'PAUSADO') throw new Error('TIME_BLOCK_NOT_PAUSED');
@@ -24,4 +29,4 @@ function buildResumedBlock(current, inicio, id, observacao) {
   return block;
 }
 
-module.exports = { validateResumeTimeBlockCommand, buildResumedBlock };
+module.exports = { validateResumeTimeBlockCommand, validateResumeTimeBlockWriteCommand, buildResumedBlock };
