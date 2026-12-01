@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "asa-slim.writer.resume-time-block.v1",
+  "title": "Resume time block command",
+  "type": "object",
+  "required": ["operation_id", "block_id", "inicio", "mode"],
+  "properties": {
+    "operation_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "block_id": { "type": "string", "minLength": 1 },
+    "inicio": { "type": "string", "minLength": 1 },
+    "mode": { "const": "READ_ONLY_DRY_RUN" },
+    "observacao": { "type": ["string", "null"] },
+    "requested_by": { "type": "string" }
+  },
+  "additionalProperties": false
+}

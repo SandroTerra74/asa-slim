@@ -47,6 +47,7 @@ Este diretório concentra a documentação oficial do projeto.
 - [Writer register-time-block](writers/register-time-block.md)
 - [Contrato e dry-run de pause-time-block](writers/pause-time-block-dry-run.md)
 - [Writer pause-time-block](writers/pause-time-block.md)
+- [Contrato e dry-run de resume-time-block](writers/resume-time-block-dry-run.md)
 
 ## Aceites
 
