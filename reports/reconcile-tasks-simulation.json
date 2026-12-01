@@ -1,0 +1,156 @@
+{
+  "schema": "asa-slim.reconcile-tasks-import.v1",
+  "mode": "READ_ONLY_COMPARISON",
+  "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\master_tasklist.json",
+  "import_report": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\reports\\import-tasks-simulation.json",
+  "writes_to_asa_core": false,
+  "writes_to_slim_storage": false,
+  "generated_at": "2026-12-01T14:28:18.365Z",
+  "counts": {
+    "source": 271,
+    "imported": 271,
+    "ready": 264,
+    "requires_review": 7
+  },
+  "identifiers": {
+    "missing_in_import": [],
+    "extra_in_import": [],
+    "duplicate_source": [],
+    "duplicate_import": []
+  },
+  "distribution": {
+    "source_by_status": {
+      "PLANEJADO": 12,
+      "CONCLUIDO": 229,
+      "PAUSADO": 29,
+      "EM_ANDAMENTO": 1
+    },
+    "imported_by_status": {
+      "PLANEJADO": 12,
+      "CONCLUIDO": 229,
+      "PAUSADO": 29,
+      "EM_ANDAMENTO": 1
+    },
+    "imported_by_project": {
+      "4388": 1,
+      "4629": 1,
+      "6658": 1,
+      "7622": 3,
+      "core_governance": 96,
+      "gestao": 77,
+      "Assets": 2,
+      "N/D": 7,
+      "4867_termolar": 1,
+      "7285-gateway-sefaz": 1,
+      "7533_assets": 1,
+      "8008-e-8029": 2,
+      "api_polling": 2,
+      "api_reversa_correios": 3,
+      "asa-backup-governance": 2,
+      "asa-daily": 1,
+      "asa-kanban-observability": 1,
+      "asa-platform-foundation": 3,
+      "asa-traceability": 2,
+      "asa-wcc": 12,
+      "asa_core_slim": 1,
+      "FaaSReleaseNotes": 1,
+      "fixture-f6-2": 1,
+      "fixture-test": 1,
+      "fluxo_analise_redmine": 3,
+      "insucessos_infoar": 1,
+      "IVA": 14,
+      "iva_frigelar": 2,
+      "Java_to_Angular": 4,
+      "java_to_faas_revisao": 1,
+      "mercato2349701": 2,
+      "Planilhas-VTEX-USAFLEX": 1,
+      "romaneio_itinerante": 12,
+      "TESTE001": 6,
+      "tracking_harman": 1,
+      "usaflex-implementacao": 1
+    },
+    "imported_by_phase": {
+      "N/D": 238,
+      "F0": 16,
+      "F1": 6,
+      "F2": 3,
+      "F6": 3,
+      "F3": 2,
+      "F5": 2,
+      "F4": 1
+    }
+  },
+  "review_items": [
+    {
+      "id": "1",
+      "id_origem": "1",
+      "findings": [
+        {
+          "code": "PROJETO_REQUIRED",
+          "field": "record"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "id_origem": "2",
+      "findings": [
+        {
+          "code": "PROJETO_REQUIRED",
+          "field": "record"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "id_origem": "3",
+      "findings": [
+        {
+          "code": "PROJETO_REQUIRED",
+          "field": "record"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "id_origem": "4",
+      "findings": [
+        {
+          "code": "PROJETO_REQUIRED",
+          "field": "record"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "id_origem": "5",
+      "findings": [
+        {
+          "code": "PROJETO_REQUIRED",
+          "field": "record"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "id_origem": "6",
+      "findings": [
+        {
+          "code": "PROJETO_REQUIRED",
+          "field": "record"
+        }
+      ]
+    },
+    {
+      "id": "INIT-001",
+      "id_origem": "INIT-001",
+      "findings": [
+        {
+          "code": "PROJETO_REQUIRED",
+          "field": "record"
+        }
+      ]
+    }
+  ],
+  "ready_for_persistence": false
+}

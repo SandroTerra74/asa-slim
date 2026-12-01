@@ -10,6 +10,7 @@
     "reconcile:apontamentos": "node scripts/reconcile-apontamentos-import.js",
     "persist:apontamentos": "node scripts/persist-apontamentos-import.js",
     "import:tasks": "node scripts/import-tasks.js",
+    "reconcile:tasks": "node scripts/reconcile-tasks-import.js",
     "start": "node src/api/server.js"
   },
   "dependencies": {
