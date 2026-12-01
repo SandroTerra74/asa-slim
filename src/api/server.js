@@ -8,6 +8,7 @@ const { DailyProjection } = require('../projections/daily/daily-query');
 
 const port = Number(process.env.ASA_SLIM_PORT || 8788);
 const webIndex = path.resolve(__dirname, '../web/index.html');
+const webDaily = path.resolve(__dirname, '../web/daily.html');
 const store = new SqliteWasmStore();
 let apontamentos;
 let kanban;
@@ -40,6 +41,12 @@ async function handler(request, response) {
     const url = new URL(request.url, `http://${request.headers.host || 'localhost'}`);
     if (request.method === 'GET' && url.pathname === '/') {
       const page = fs.readFileSync(webIndex, 'utf8');
+      response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': Buffer.byteLength(page) });
+      response.end(page);
+      return;
+    }
+    if (request.method === 'GET' && url.pathname === '/daily') {
+      const page = fs.readFileSync(webDaily, 'utf8');
       response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': Buffer.byteLength(page) });
       response.end(page);
       return;

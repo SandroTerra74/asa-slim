@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASA Core Slim — Daily</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0e1a2b; --panel:#172941; --line:#2d4666; --text:#e9f1fb; --muted:#aebed2; --accent:#70c9f4; }
+    * { box-sizing:border-box; } body { margin:0; font:14px system-ui,sans-serif; background:var(--bg); color:var(--text); } main { max-width:1100px; margin:auto; padding:24px; }
+    h1 { margin:0 0 6px; font-size:22px; } h2 { font-size:16px; margin:22px 0 10px; } p,.muted { color:var(--muted); }
+    nav { margin:12px 0 18px; } nav a { color:var(--accent); margin-right:14px; } .toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:end; padding:16px; background:var(--panel); border:1px solid var(--line); border-radius:8px; }
+    label { display:flex; flex-direction:column; gap:5px; color:var(--muted); font-size:12px; } input,button { border:1px solid var(--line); border-radius:6px; padding:9px 11px; background:#102139; color:var(--text); } button { cursor:pointer; background:#173653; }
+    .message { min-height:20px; margin:14px 0; color:var(--muted); } .summary,.list { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; }
+    .card,.item { background:var(--panel); border:1px solid var(--line); border-radius:7px; padding:14px; } .card strong { display:block; font-size:20px; color:var(--accent); } .card span { color:var(--muted); font-size:12px; }
+    .item h3 { margin:0 0 7px; font-size:14px; } .item div { color:var(--muted); font-size:12px; line-height:1.6; } .empty { padding:16px; border:1px dashed var(--line); color:var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ASA Core Slim — Daily</h1>
+    <p>Resumo derivado para leitura operacional. Não altera o Daily legado nem os objetos de origem.</p>
+    <nav><a href="/">Kanban</a><a href="/daily">Daily</a></nav>
+    <form class="toolbar" id="filters">
+      <label>Data<input id="date" type="date"></label>
+      <label>Projeto<input id="projeto" placeholder="Todos os projetos"></label>
+      <label>Limite<input id="limit" type="number" min="1" max="1000" value="100"></label>
+      <button type="submit">Atualizar</button>
+    </form>
+    <div class="message" id="message">Carregando...</div>
+    <section class="summary" id="summary"></section>
+    <h2>Feito hoje</h2><section class="list" id="done"></section>
+    <h2>Em andamento</h2><section class="list" id="progress"></section>
+    <h2>Pendências</h2><section class="list" id="pending"></section>
+    <h2>Próxima ação</h2><div class="card" id="next"></div>
+  </main>
+  <script>
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const today = new Date(); document.getElementById('date').value = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+    const empty = text => `<div class="empty">${esc(text)}</div>`;
+    function renderItems(target, items, render, fallback) { document.getElementById(target).innerHTML = items.length ? items.map(render).join('') : empty(fallback); }
+    async function load() {
+      const params = new URLSearchParams({ date:document.getElementById('date').value, limit:document.getElementById('limit').value || '100' }); const projeto = document.getElementById('projeto').value.trim(); if (projeto) params.set('projeto', projeto);
+      try {
+        const response = await fetch('/api/projections/daily?' + params.toString(), { cache:'no-store' }); const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Falha ao consultar o Daily.');
+        const s = data.summary; document.getElementById('summary').innerHTML = [`<div class="card"><strong>${s.blocks}</strong><span>Blocos</span></div>`,`<div class="card"><strong>${Number(s.hours || 0).toFixed(2)}</strong><span>Horas</span></div>`,`<div class="card"><strong>${s.events}</strong><span>Apontamentos</span></div>`,`<div class="card"><strong>${s.tasks_in_progress}</strong><span>Tasks em andamento</span></div>`].join('');
+        renderItems('done', data.feito_hoje, item => `<article class="item"><h3>${esc(item.task_id)} — ${esc(item.descricao || 'Sem descrição')}</h3><div>${esc(item.projeto)}<br>${esc(item.inicio)} → ${esc(item.fim || 'em andamento')} · ${Number(item.duracao_horas || 0).toFixed(2)}h</div></article>`, 'Nenhuma atividade concluída na data.');
+        renderItems('progress', data.em_andamento, item => `<article class="item"><h3>${esc(item.task_id)} — ${esc(item.descricao)}</h3><div>${esc(item.projeto)} · ${esc(item.status)}</div></article>`, 'Nenhuma task em andamento.');
+        renderItems('pending', data.pendencias, item => `<article class="item"><div>${esc(item)}</div></article>`, 'Nenhuma pendência registrada.');
+        document.getElementById('next').textContent = data.proxima_acao || 'Nenhuma próxima ação definida.'; document.getElementById('message').textContent = `Atualizado em ${new Date(data.generated_at).toLocaleString('pt-BR')}.`;
+      } catch (error) { document.getElementById('message').textContent = error.message; }
+    }
+    document.getElementById('filters').addEventListener('submit', event => { event.preventDefault(); load(); }); load();
+  </script>
+</body>
+</html>
