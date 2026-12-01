@@ -14,10 +14,12 @@ function readJson(filePath) {
 }
 
 function normalize(task) {
+  const quarantined = !task.projeto;
   return {
     id: String(task.id),
     id_origem: String(task.id),
-    projeto: task.projeto ?? task.project,
+    projeto: task.projeto ?? task.project ?? 'QUARENTENA',
+    reconciliacao_status: quarantined ? 'QUARENTENA' : 'NORMALIZADA',
     descricao: task.descricao ?? task.desc,
     status: task.status || 'PLANEJADO',
     tipo: task.tipo ?? null,
@@ -32,7 +34,9 @@ function normalize(task) {
     inicio: task.inicio ?? null,
     fim: task.fim ?? null,
     origem: 'asa-core.registry.master_tasklist',
-    observacao: task.observacao ?? null
+    observacao: quarantined
+      ? `Projeto ausente na fonte; registro mantido em QUARENTENA. ${task.observacao || ''}`.trim()
+      : (task.observacao ?? null)
   };
 }
 
@@ -40,7 +44,7 @@ function inspect(task) {
   const record = normalize(task);
   try {
     validateTask(record);
-    return { status: 'READY', record, findings: [] };
+    return { status: record.reconciliacao_status === 'QUARENTENA' ? 'QUARANTINED' : 'READY', record, findings: [] };
   } catch (error) {
     return { status: 'REQUIRES_REVIEW', record, findings: [{ code: error.message, field: 'record' }] };
   }
@@ -66,6 +70,7 @@ const report = {
     source_count: records.length,
     ready_count: records.filter((item) => item.status === 'READY').length,
     requires_review_count: records.filter((item) => item.status === 'REQUIRES_REVIEW').length,
+    quarantine_count: records.filter((item) => item.status === 'QUARANTINED').length,
     duplicate_id_count: [...new Set(duplicateIds)].length
   },
   records

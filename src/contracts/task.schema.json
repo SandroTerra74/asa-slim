@@ -8,6 +8,7 @@
   "properties": {
     "id": { "type": "string", "minLength": 1 },
     "id_origem": { "type": ["string", "null"], "minLength": 1 },
+    "reconciliacao_status": { "enum": ["NORMALIZADA", "QUARENTENA"] },
     "projeto": { "type": "string", "minLength": 1 },
     "descricao": { "type": "string", "minLength": 1 },
     "status": { "enum": ["PLANEJADO", "EM_ANDAMENTO", "PAUSADO", "CONCLUIDO", "CANCELADO"] },

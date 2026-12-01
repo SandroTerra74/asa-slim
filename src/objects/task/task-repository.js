@@ -9,6 +9,7 @@ class TaskRepository {
     const task = {
       id: String(input.id),
       id_origem: input.id_origem ?? null,
+      reconciliacao_status: input.reconciliacao_status || 'NORMALIZADA',
       projeto: input.projeto,
       descricao: input.descricao,
       status: input.status || 'PLANEJADO',

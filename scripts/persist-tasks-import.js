@@ -32,7 +32,7 @@ async function main() {
   const results = [];
   try {
     for (const entry of importReport.records) {
-      if (entry.status !== 'READY') {
+      if (!['READY', 'QUARANTINED'].includes(entry.status)) {
         results.push({ status: 'REQUIRES_REVIEW', id: entry.record.id, findings: entry.findings });
         continue;
       }
@@ -44,7 +44,7 @@ async function main() {
       }
       const created = repository.create(task);
       existing.set(created.id, created);
-      results.push({ status: 'COMMITTED', id: created.id, projeto: created.projeto });
+      results.push({ status: entry.status === 'QUARANTINED' ? 'COMMITTED_QUARANTINE' : 'COMMITTED', id: created.id, projeto: created.projeto });
     }
   } finally {
     store.close();
@@ -61,6 +61,7 @@ async function main() {
     summary: {
       source_count: results.length,
       committed_count: results.filter((item) => item.status === 'COMMITTED').length,
+      committed_quarantine_count: results.filter((item) => item.status === 'COMMITTED_QUARANTINE').length,
       replay_count: results.filter((item) => item.status === 'REPLAY').length,
       requires_review_count: results.filter((item) => item.status === 'REQUIRES_REVIEW').length
     },

@@ -20,6 +20,7 @@ class SqliteWasmStore {
       CREATE TABLE IF NOT EXISTS apontamentos (
         id TEXT PRIMARY KEY,
         id_origem TEXT,
+        reconciliacao_status TEXT NOT NULL DEFAULT 'NORMALIZADA',
         projeto TEXT NOT NULL,
         task_id TEXT,
         task_ids TEXT NOT NULL DEFAULT '[]',
@@ -60,6 +61,8 @@ class SqliteWasmStore {
     `);
     const columns = this.db.exec('PRAGMA table_info(apontamentos)')[0]?.values || [];
     if (!columns.some((row) => row[1] === 'id_origem')) this.db.run('ALTER TABLE apontamentos ADD COLUMN id_origem TEXT');
+    const taskColumns = this.db.exec('PRAGMA table_info(tasks)')[0]?.values || [];
+    if (!taskColumns.some((row) => row[1] === 'reconciliacao_status')) this.db.run("ALTER TABLE tasks ADD COLUMN reconciliacao_status TEXT NOT NULL DEFAULT 'NORMALIZADA'");
     this.db.run('CREATE UNIQUE INDEX IF NOT EXISTS idx_apontamentos_origem_id ON apontamentos (origem, id_origem) WHERE id_origem IS NOT NULL');
     this.persist();
     return this;
@@ -68,12 +71,12 @@ class SqliteWasmStore {
   insertTask(task) {
     const statement = this.db.prepare(
       `INSERT INTO tasks
-       (id, id_origem, projeto, descricao, status, tipo, tipo_fluxo, continuidade,
+       (id, id_origem, reconciliacao_status, projeto, descricao, status, tipo, tipo_fluxo, continuidade,
         fase, gate, wbs_id, parent_task_id, ticket_ref, data_inclusao, inicio, fim, origem, observacao)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     );
     statement.run([
-      task.id, task.id_origem, task.projeto, task.descricao, task.status, task.tipo,
+      task.id, task.id_origem, task.reconciliacao_status, task.projeto, task.descricao, task.status, task.tipo,
       task.tipo_fluxo, task.continuidade, task.fase, task.gate, task.wbs_id,
       task.parent_task_id, task.ticket_ref, task.data_inclusao, task.inicio,
       task.fim, task.origem, task.observacao
@@ -84,13 +87,13 @@ class SqliteWasmStore {
   }
 
   listTasks() {
-    const result = this.db.exec('SELECT id, id_origem, projeto, descricao, status, tipo, tipo_fluxo, continuidade, fase, gate, wbs_id, parent_task_id, ticket_ref, data_inclusao, inicio, fim, origem, observacao FROM tasks ORDER BY data_inclusao DESC, id DESC');
+    const result = this.db.exec('SELECT id, id_origem, reconciliacao_status, projeto, descricao, status, tipo, tipo_fluxo, continuidade, fase, gate, wbs_id, parent_task_id, ticket_ref, data_inclusao, inicio, fim, origem, observacao FROM tasks ORDER BY data_inclusao DESC, id DESC');
     if (!result.length) return [];
     return result[0].values.map((row) => this.rowToObject(result[0].columns, row));
   }
 
   getTask(id) {
-    const statement = this.db.prepare('SELECT id, id_origem, projeto, descricao, status, tipo, tipo_fluxo, continuidade, fase, gate, wbs_id, parent_task_id, ticket_ref, data_inclusao, inicio, fim, origem, observacao FROM tasks WHERE id = ?');
+    const statement = this.db.prepare('SELECT id, id_origem, reconciliacao_status, projeto, descricao, status, tipo, tipo_fluxo, continuidade, fase, gate, wbs_id, parent_task_id, ticket_ref, data_inclusao, inicio, fim, origem, observacao FROM tasks WHERE id = ?');
     statement.bind([id]);
     const value = statement.step() ? this.rowToObject(statement.getColumnNames(), statement.get()) : null;
     statement.free();

@@ -9,1401 +9,1367 @@
   "status": "COMMITTED_WITH_REVIEW_ITEMS",
   "summary": {
     "source_count": 271,
-    "committed_count": 264,
-    "replay_count": 0,
-    "requires_review_count": 7
+    "committed_count": 0,
+    "committed_quarantine_count": 7,
+    "replay_count": 264,
+    "requires_review_count": 0
   },
   "results": [
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261130008",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261130007",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261130006",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261130005",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261130004",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261130003",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261130002",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261130001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261124001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261119001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261117005",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261117004",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261117003",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261117001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261027002",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261021002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261007002",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261001001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260929019",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260929018",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260929017",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260929016",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260929015",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260929014",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260929013",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260929012",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260929011",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260929010",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260929009",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260929007",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260929006",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260929005",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260929003",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260929002",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260929004",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260929001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260904001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260813003",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260813002",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260813001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260730002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260730001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260728001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260727001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260716001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260716002",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260716003",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260716004",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260715002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260713002",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260623001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260626001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260623004",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260619002",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260702001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260702002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260615003",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260526004",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260526002",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260526003",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260525003",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "TESTE-002",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "TESTE-001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260526001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260525001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260523024",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260523023",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260523022",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260523021",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260523020",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260523014",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260523013",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260523012",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260523011",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260523010",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260522009",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260522008",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260612001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260612002",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260612006",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260612007",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260612008",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260612009",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260612003",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260612004",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260612005",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260611001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260611002",
       "projeto": "Assets"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260522007",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260522006",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260717001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260716005",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260522004",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260522003",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260522002",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260522001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260720001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260720002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260721001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260721002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260910001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260910003",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260910004",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260910005",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260911001",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260911002",
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260911003",
       "projeto": "core_governance"
     },
     {
-      "status": "REQUIRES_REVIEW",
+      "status": "COMMITTED_QUARANTINE",
       "id": "1",
-      "findings": [
-        {
-          "code": "PROJETO_REQUIRED",
-          "field": "record"
-        }
-      ]
+      "projeto": "QUARENTENA"
     },
     {
-      "status": "REQUIRES_REVIEW",
+      "status": "COMMITTED_QUARANTINE",
       "id": "2",
-      "findings": [
-        {
-          "code": "PROJETO_REQUIRED",
-          "field": "record"
-        }
-      ]
+      "projeto": "QUARENTENA"
     },
     {
-      "status": "REQUIRES_REVIEW",
+      "status": "COMMITTED_QUARANTINE",
       "id": "3",
-      "findings": [
-        {
-          "code": "PROJETO_REQUIRED",
-          "field": "record"
-        }
-      ]
+      "projeto": "QUARENTENA"
     },
     {
-      "status": "REQUIRES_REVIEW",
+      "status": "COMMITTED_QUARANTINE",
       "id": "4",
-      "findings": [
-        {
-          "code": "PROJETO_REQUIRED",
-          "field": "record"
-        }
-      ]
+      "projeto": "QUARENTENA"
     },
     {
-      "status": "REQUIRES_REVIEW",
+      "status": "COMMITTED_QUARANTINE",
       "id": "5",
-      "findings": [
-        {
-          "code": "PROJETO_REQUIRED",
-          "field": "record"
-        }
-      ]
+      "projeto": "QUARENTENA"
     },
     {
-      "status": "REQUIRES_REVIEW",
+      "status": "COMMITTED_QUARANTINE",
       "id": "6",
-      "findings": [
-        {
-          "code": "PROJETO_REQUIRED",
-          "field": "record"
-        }
-      ]
+      "projeto": "QUARENTENA"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260717002",
       "projeto": "4388"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260601001",
       "projeto": "4629"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260721003",
       "projeto": "4867_termolar"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260930002",
       "projeto": "6658"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261014002",
       "projeto": "7285-gateway-sefaz"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261009001",
       "projeto": "7533_assets"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261104001",
       "projeto": "7622"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261026004",
       "projeto": "7622"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261022003",
       "projeto": "7622"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261118002",
       "projeto": "8008-e-8029"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261118001",
       "projeto": "8008-e-8029"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260729001",
       "projeto": "api_polling"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260806002",
       "projeto": "api_polling"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261110001",
       "projeto": "api_reversa_correios"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261104002",
       "projeto": "api_reversa_correios"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260714004",
       "projeto": "api_reversa_correios"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261028002",
       "projeto": "asa-backup-governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261029001",
       "projeto": "asa-backup-governance"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261026001",
       "projeto": "asa-daily"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261027001",
       "projeto": "asa-kanban-observability"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261127001",
       "projeto": "asa-platform-foundation"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261116001",
       "projeto": "asa-platform-foundation"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261028001",
       "projeto": "asa-platform-foundation"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261026003",
       "projeto": "asa-traceability"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261026002",
       "projeto": "asa-traceability"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261109001",
       "projeto": "asa-wcc"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261106002",
       "projeto": "asa-wcc"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261104003",
       "projeto": "asa-wcc"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261103001",
       "projeto": "asa-wcc"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261103002",
       "projeto": "asa-wcc"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261029002",
       "projeto": "asa-wcc"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261021003",
       "projeto": "asa-wcc"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261020003",
       "projeto": "asa-wcc"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261019002",
       "projeto": "asa-wcc"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261019001",
       "projeto": "asa-wcc"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261007003",
       "projeto": "asa-wcc"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261005002",
       "projeto": "asa-wcc"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261201001",
       "projeto": "asa_core_slim"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261001003",
       "projeto": "Assets"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260730003",
       "projeto": "FaaSReleaseNotes"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261022001",
       "projeto": "fixture-f6-2"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261015002",
       "projeto": "fixture-test"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260805002",
       "projeto": "fluxo_analise_redmine"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260803007",
       "projeto": "fluxo_analise_redmine"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260714001",
       "projeto": "fluxo_analise_redmine"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261028003",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261022002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261020002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261020001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261015001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261014001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261013001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261008003",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261008002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261008001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261007001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261006001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261001005",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261001004",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261001002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260930001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260929008",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260910002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260909001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260908001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260903002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260903001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260902002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260902001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260901002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260901001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260831001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260828003",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260828002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260828001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260826001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260825002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260825001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260824001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260820001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260819001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260818003",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260818001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260817002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260813004",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260811001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260810001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260806003",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260805001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260804003",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260803002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260724001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260723001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260722003",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260714003",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260714002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260713001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260709003",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260709002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260708001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260707002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260707001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260611004",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260626002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260624001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260624002",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260623003",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260619001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260617001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260616001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260615001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260630001",
       "projeto": "gestao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260709001",
       "projeto": "insucessos_infoar"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261117002",
       "projeto": "IVA"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261005003",
       "projeto": "IVA"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261005001",
       "projeto": "IVA"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260831003",
       "projeto": "IVA"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260826002",
       "projeto": "IVA"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260818002",
       "projeto": "IVA"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260817001",
       "projeto": "IVA"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260814001",
       "projeto": "IVA"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260810002",
       "projeto": "IVA"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260804004",
       "projeto": "IVA"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260804001",
       "projeto": "IVA"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260803003",
       "projeto": "IVA"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260803001",
       "projeto": "IVA"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260731001",
       "projeto": "IVA"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260723002",
       "projeto": "iva_frigelar"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260722002",
       "projeto": "iva_frigelar"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261105001",
       "projeto": "Java_to_Angular"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260831002",
       "projeto": "Java_to_Angular"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260819002",
       "projeto": "Java_to_Angular"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260824002",
       "projeto": "Java_to_Angular"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260817003",
       "projeto": "java_to_faas_revisao"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260615002",
       "projeto": "mercato2349701"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260623002",
       "projeto": "mercato2349701"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261015003",
       "projeto": "Planilhas-VTEX-USAFLEX"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261023001",
       "projeto": "romaneio_itinerante"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260821001",
       "projeto": "romaneio_itinerante"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260806001",
       "projeto": "romaneio_itinerante"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260805003",
       "projeto": "romaneio_itinerante"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260721004",
       "projeto": "romaneio_itinerante"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260715001",
       "projeto": "romaneio_itinerante"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260703001",
       "projeto": "romaneio_itinerante"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260702003",
       "projeto": "romaneio_itinerante"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260624003",
       "projeto": "romaneio_itinerante"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260618005",
       "projeto": "romaneio_itinerante"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260611003",
       "projeto": "romaneio_itinerante"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260731002",
       "projeto": "romaneio_itinerante"
     },
     {
-      "status": "REQUIRES_REVIEW",
+      "status": "COMMITTED_QUARANTINE",
       "id": "INIT-001",
-      "findings": [
-        {
-          "code": "PROJETO_REQUIRED",
-          "field": "record"
-        }
-      ]
+      "projeto": "QUARENTENA"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260731004",
       "projeto": "TESTE001"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260731003",
       "projeto": "TESTE001"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260608001",
       "projeto": "TESTE001"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260608002",
       "projeto": "TESTE001"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260608003",
       "projeto": "TESTE001"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260608004",
       "projeto": "TESTE001"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20260626004",
       "projeto": "tracking_harman"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "20261106001",
       "projeto": "usaflex-implementacao"
     }
   ],
-  "generated_at": "2026-12-01T14:31:19.496Z"
+  "generated_at": "2026-12-01T14:38:00.770Z"
 }

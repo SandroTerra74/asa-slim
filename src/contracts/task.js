@@ -1,4 +1,5 @@
 const STATUSES = ['PLANEJADO', 'EM_ANDAMENTO', 'PAUSADO', 'CONCLUIDO', 'CANCELADO'];
+const RECONCILIATION_STATUSES = ['NORMALIZADA', 'QUARENTENA'];
 
 function requiredText(value, field) {
   if (typeof value !== 'string' || value.trim() === '') throw new Error(`${field.toUpperCase()}_REQUIRED`);
@@ -11,6 +12,7 @@ function validateTask(task) {
   requiredText(task.projeto, 'projeto');
   requiredText(task.descricao, 'descricao');
   if (!STATUSES.includes(task.status)) throw new Error('STATUS_INVALID');
+  if (task.reconciliacao_status !== undefined && !RECONCILIATION_STATUSES.includes(task.reconciliacao_status)) throw new Error('RECONCILIACAO_STATUS_INVALID');
   if (task.fase !== null && task.fase !== undefined && typeof task.fase !== 'string') throw new Error('FASE_INVALID');
   if (task.gate !== null && task.gate !== undefined && typeof task.gate !== 'string') throw new Error('GATE_INVALID');
   if (task.parent_task_id !== null && task.parent_task_id !== undefined && typeof task.parent_task_id !== 'string') throw new Error('PARENT_TASK_ID_INVALID');
@@ -18,4 +20,4 @@ function validateTask(task) {
   return task;
 }
 
-module.exports = { STATUSES, validateTask };
+module.exports = { STATUSES, RECONCILIATION_STATUSES, validateTask };

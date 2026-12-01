@@ -36,6 +36,7 @@ const report = {
     source: sourceIds.length,
     imported: importedIds.length,
     ready: importReport.summary.ready_count,
+    quarantined: importReport.summary.quarantine_count || 0,
     requires_review: importReport.summary.requires_review_count
   },
   identifiers: {
@@ -46,7 +47,7 @@ const report = {
   },
   distribution: {
     source_by_status: countsBy(sourceTasks, (item) => item.status),
-    imported_by_status: countsBy(importReport.records, (item) => item.record.status),
+    imported_by_status: countsBy(importReport.records, (item) => item.status),
     imported_by_project: countsBy(importReport.records, (item) => item.record.projeto),
     imported_by_phase: countsBy(importReport.records, (item) => item.record.fase)
   },
