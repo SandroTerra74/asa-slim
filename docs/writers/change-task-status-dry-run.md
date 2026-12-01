@@ -43,3 +43,6 @@ sessão.
 
 Após o aceite deste dry-run, será implementado o writer persistente com journal
 e replay idempotente.
+
+Antes de aceitar `EM_ANDAMENTO`, o dry-run exige um bloco da mesma task em
+`EM_ANDAMENTO`. Sem essa evidência, retorna `TASK_ACTIVE_BLOCK_REQUIRED`.

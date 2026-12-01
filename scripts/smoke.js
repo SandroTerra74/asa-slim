@@ -99,14 +99,18 @@ async function main() {
   const taskUpdated = taskUpdater.execute(taskUpdateCommand);
   const taskUpdateReplay = taskUpdater.execute(taskUpdateCommand);
   if (taskUpdated.status !== 'COMMITTED' || taskUpdateReplay.status !== 'REPLAY' || tasks.get('20261201998').descricao !== 'Smoke register task persistida' || tasks.get('20261201998').fase !== 'F1') throw new Error('UPDATE_TASK_WRITER_FAILED');
-  const statusDryRun = new ChangeTaskStatusDryRun({ tasks });
+  const statusDryRun = new ChangeTaskStatusDryRun({ tasks, blocks });
+  try { statusDryRun.preview({ operation_id: 'SMOKE-TASK-STATUS-GUARD-001', task_id: '20261201998', status: 'EM_ANDAMENTO', mode: 'READ_ONLY_DRY_RUN', requested_by: 'smoke-test' }); throw new Error('TASK_STATUS_GUARD_NOT_ENFORCED'); }
+  catch (error) { if (error.message !== 'TASK_ACTIVE_BLOCK_REQUIRED') throw error; }
+  blocks.create({ id: 'TT-SMOKE-STATUS-001', task_id: '20261201998', projeto: 'asa_core_slim', inicio: '01/12/2026 13:00', status: 'EM_ANDAMENTO', origem: 'smoke-test' });
   const statusPreview = statusDryRun.preview({ operation_id: 'SMOKE-TASK-STATUS-DRY-RUN-001', task_id: '20261201998', status: 'EM_ANDAMENTO', mode: 'READ_ONLY_DRY_RUN', requested_by: 'smoke-test', observacao: 'Início operacional' });
   if (statusPreview.persisted !== false || statusPreview.after.status !== 'EM_ANDAMENTO' || statusPreview.before.status !== 'PLANEJADO' || tasks.get('20261201998').status !== 'PLANEJADO') throw new Error('CHANGE_TASK_STATUS_DRY_RUN_FAILED');
-  const statusWriter = new ChangeTaskStatusWriter({ store, repository: tasks });
+  const statusWriter = new ChangeTaskStatusWriter({ store, repository: tasks, blocks });
   const statusCommand = { operation_id: 'SMOKE-TASK-STATUS-001', task_id: '20261201998', status: 'EM_ANDAMENTO', requested_by: 'smoke-test', observacao: 'Início operacional' };
   const statusChanged = statusWriter.execute(statusCommand);
   const statusReplay = statusWriter.execute(statusCommand);
   if (statusChanged.status !== 'COMMITTED' || statusReplay.status !== 'REPLAY' || tasks.get('20261201998').status !== 'EM_ANDAMENTO' || tasks.get('20261201998').observacao !== 'Início operacional') throw new Error('CHANGE_TASK_STATUS_WRITER_FAILED');
+  blocks.close('TT-SMOKE-STATUS-001', { fim: '01/12/2026 13:30', duracao_horas: 0.5, observacao: 'Fixture encerrada' });
   const timeBlockCountBeforeDryRun = blocks.list().length;
   const timeBlockDryRun = new RegisterTimeBlockDryRun({ blocks, tasks });
   const timeBlockPreview = timeBlockDryRun.preview({ operation_id: 'SMOKE-TIME-BLOCK-DRY-RUN-001', mode: 'READ_ONLY_DRY_RUN', requested_by: 'smoke-test', payload: { task_id: '20261201998', projeto: 'asa_core_slim', inicio: '01/12/2026 14:00', status: 'EM_ANDAMENTO', observacao: 'Bloco candidato' } });
@@ -126,12 +130,12 @@ async function main() {
   if (paused.status !== 'COMMITTED' || pauseReplay.status !== 'REPLAY' || blocks.get(timeBlockWritten.item.id).status !== 'PAUSADO' || blocks.get(timeBlockWritten.item.id).duracao_horas !== 0.5 || tasks.get('20261201998').status !== 'EM_ANDAMENTO') throw new Error('PAUSE_TIME_BLOCK_WRITER_FAILED');
   const resumeDryRun = new ResumeTimeBlockDryRun({ blocks, tasks });
   const resumePreview = resumeDryRun.preview({ operation_id: 'SMOKE-RESUME-TIME-BLOCK-DRY-RUN-001', block_id: timeBlockWritten.item.id, inicio: '01/12/2026 15:00', mode: 'READ_ONLY_DRY_RUN', requested_by: 'smoke-test', observacao: 'Retomada candidata' });
-  if (resumePreview.persisted !== false || resumePreview.would_create !== true || resumePreview.new_block.status !== 'EM_ANDAMENTO' || resumePreview.new_block.task_id !== '20261201998' || blocks.list().length !== 2) throw new Error('RESUME_TIME_BLOCK_DRY_RUN_FAILED');
+  if (resumePreview.persisted !== false || resumePreview.would_create !== true || resumePreview.new_block.status !== 'EM_ANDAMENTO' || resumePreview.new_block.task_id !== '20261201998' || blocks.list().length !== timeBlockCountBeforeDryRun + 1) throw new Error('RESUME_TIME_BLOCK_DRY_RUN_FAILED');
   const resumeWriter = new ResumeTimeBlockWriter({ store, repository: blocks, tasks });
   const resumeCommand = { operation_id: 'SMOKE-RESUME-TIME-BLOCK-001', block_id: timeBlockWritten.item.id, inicio: '01/12/2026 15:00', requested_by: 'smoke-test', observacao: 'Retomada persistida' };
   const resumed = resumeWriter.execute(resumeCommand);
   const resumeReplay = resumeWriter.execute(resumeCommand);
-  if (resumed.status !== 'COMMITTED' || resumeReplay.status !== 'REPLAY' || resumed.item.status !== 'EM_ANDAMENTO' || blocks.get(timeBlockWritten.item.id).status !== 'PAUSADO' || blocks.list().length !== 3) throw new Error('RESUME_TIME_BLOCK_WRITER_FAILED');
+  if (resumed.status !== 'COMMITTED' || resumeReplay.status !== 'REPLAY' || resumed.item.status !== 'EM_ANDAMENTO' || blocks.get(timeBlockWritten.item.id).status !== 'PAUSADO' || blocks.list().length !== timeBlockCountBeforeDryRun + 2) throw new Error('RESUME_TIME_BLOCK_WRITER_FAILED');
   const closeDryRun = new CloseTimeBlockDryRun({ blocks });
   const closePreview = closeDryRun.preview({ operation_id: 'SMOKE-CLOSE-TIME-BLOCK-DRY-RUN-001', block_id: resumed.item.id, evento_em: '01/12/2026 15:30', mode: 'READ_ONLY_DRY_RUN', requested_by: 'smoke-test', observacao: 'Encerramento candidato' });
   if (closePreview.persisted !== false || closePreview.after.status !== 'CONCLUIDO' || closePreview.after.duracao_horas !== 0.5 || blocks.get(resumed.item.id).status !== 'EM_ANDAMENTO') throw new Error('CLOSE_TIME_BLOCK_DRY_RUN_FAILED');

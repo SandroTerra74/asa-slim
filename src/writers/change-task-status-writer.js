@@ -1,7 +1,7 @@
 const { validateChangeTaskStatusWriteCommand, buildStatusChange } = require('../contracts/writers/change-task-status');
 
 class ChangeTaskStatusWriter {
-  constructor({ store, repository }) { this.store = store; this.repository = repository; }
+  constructor({ store, repository, blocks }) { this.store = store; this.repository = repository; this.blocks = blocks; }
 
   execute(command) {
     const normalized = validateChangeTaskStatusWriteCommand(command);
@@ -12,6 +12,8 @@ class ChangeTaskStatusWriter {
     }
     const current = this.repository.get(normalized.task_id);
     if (!current) throw new Error('TASK_NOT_FOUND');
+    const activeBlocks = this.blocks.list().filter((block) => block.task_id === normalized.task_id && block.status === 'EM_ANDAMENTO');
+    if (normalized.status === 'EM_ANDAMENTO' && activeBlocks.length === 0) throw new Error('TASK_ACTIVE_BLOCK_REQUIRED');
     buildStatusChange(current, normalized.status, normalized.observacao);
     const now = new Date().toISOString();
     this.store.saveJournal({ operation_id: normalized.operation_id, writer: 'change-task-status', status: 'RECEIVED', requested_by: normalized.requested_by, request_json: JSON.stringify(normalized), response_json: null, created_at: now, updated_at: now });

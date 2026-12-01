@@ -11,6 +11,8 @@
 - writer persistente validado;
 - `COMMITTED` e `REPLAY` confirmados;
 - transições inválidas e estados terminais protegidos;
+- transição para `EM_ANDAMENTO` protegida pela existência de bloco aberto da
+  mesma task;
 - nenhuma alteração automática em `time_block` ou `session`;
 - smoke test aprovado.
 

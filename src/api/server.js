@@ -261,7 +261,7 @@ async function handler(request, response) {
     }
     return sendJson(response, 404, { error: 'NOT_FOUND' });
   } catch (error) {
-    const clientErrors = ['OPERATION_PREVIOUSLY_FAILED', 'APONTAMENTO_NOT_FOUND', 'TASK_NOT_FOUND', 'TASK_PROJECT_MISMATCH', 'TASK_ID_ALREADY_EXISTS', 'TIME_BLOCK_ID_ALREADY_EXISTS', 'TIME_BLOCK_NOT_FOUND', 'TIME_BLOCK_NOT_ACTIVE', 'TIME_BLOCK_NOT_PAUSED', 'TIME_BLOCK_END_REQUIRED', 'TIME_BLOCK_DURATION_UNRESOLVED', 'TASK_STATUS_UNCHANGED', 'TASK_STATUS_TRANSITION_INVALID', 'NOTE_ALREADY_CONVERTED', 'NOTE_NOT_CONVERTIBLE'];
+    const clientErrors = ['OPERATION_PREVIOUSLY_FAILED', 'APONTAMENTO_NOT_FOUND', 'TASK_NOT_FOUND', 'TASK_PROJECT_MISMATCH', 'TASK_ID_ALREADY_EXISTS', 'TIME_BLOCK_ID_ALREADY_EXISTS', 'TIME_BLOCK_NOT_FOUND', 'TIME_BLOCK_NOT_ACTIVE', 'TIME_BLOCK_NOT_PAUSED', 'TIME_BLOCK_END_REQUIRED', 'TIME_BLOCK_DURATION_UNRESOLVED', 'TASK_ACTIVE_BLOCK_REQUIRED', 'TASK_STATUS_UNCHANGED', 'TASK_STATUS_TRANSITION_INVALID', 'NOTE_ALREADY_CONVERTED', 'NOTE_NOT_CONVERTIBLE'];
     const status = error.message === 'INVALID_JSON' || error.message.endsWith('_REQUIRED') || error.message.endsWith('_INVALID') || clientErrors.includes(error.message) ? 400 : 500;
     return sendJson(response, status, { error: error.message });
   }
@@ -280,8 +280,8 @@ async function main() {
   registerTask = new RegisterTaskWriter({ store, repository: tasks });
   updateTaskDryRun = new UpdateTaskDryRun({ tasks });
   updateTask = new UpdateTaskWriter({ store, repository: tasks });
-  changeTaskStatusDryRun = new ChangeTaskStatusDryRun({ tasks });
-  changeTaskStatus = new ChangeTaskStatusWriter({ store, repository: tasks });
+  changeTaskStatusDryRun = new ChangeTaskStatusDryRun({ tasks, blocks: new (require('../objects/time-block/time-block-repository').TimeBlockRepository)(store) });
+  changeTaskStatus = new ChangeTaskStatusWriter({ store, repository: tasks, blocks: new (require('../objects/time-block/time-block-repository').TimeBlockRepository)(store) });
   registerTimeBlockDryRun = new RegisterTimeBlockDryRun({ blocks: new (require('../objects/time-block/time-block-repository').TimeBlockRepository)(store), tasks });
   const timeBlocks = new (require('../objects/time-block/time-block-repository').TimeBlockRepository)(store);
   registerTimeBlock = new RegisterTimeBlockWriter({ store, repository: timeBlocks, tasks });
