@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asa.local/contracts/task-v1.schema.json",
+  "title": "ASA Core Slim - Task v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "projeto", "descricao", "status"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "id_origem": { "type": ["string", "null"], "minLength": 1 },
+    "projeto": { "type": "string", "minLength": 1 },
+    "descricao": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["PLANEJADO", "EM_ANDAMENTO", "PAUSADO", "CONCLUIDO", "CANCELADO"] },
+    "tipo": { "type": ["string", "null"] },
+    "tipo_fluxo": { "type": ["string", "null"] },
+    "continuidade": { "type": ["string", "null"] },
+    "fase": { "type": ["string", "null"] },
+    "gate": { "type": ["string", "null"] },
+    "wbs_id": { "type": ["string", "null"] },
+    "parent_task_id": { "type": ["string", "null"] },
+    "ticket_ref": { "type": ["string", "null"] },
+    "data_inclusao": { "type": ["string", "null"] },
+    "inicio": { "type": ["string", "null"] },
+    "fim": { "type": ["string", "null"] },
+    "origem": { "type": "string", "minLength": 1 },
+    "observacao": { "type": ["string", "null"] }
+  }
+}

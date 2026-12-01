@@ -3,11 +3,13 @@ const os = require('node:os');
 const path = require('node:path');
 const { SqliteWasmStore } = require('../src/storage/sqlite-wasm');
 const { ApontamentoRepository } = require('../src/objects/apontamento/apontamento-repository');
+const { TaskRepository } = require('../src/objects/task/task-repository');
 
 async function main() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'asa-slim-smoke-'));
   const store = await new SqliteWasmStore({ dataDir }).open();
   const repository = new ApontamentoRepository(store);
+  const tasks = new TaskRepository(store);
   const created = repository.create({
     projeto: 'core_governance',
     id_origem: 'NOTE-SMOKE-001',
@@ -18,6 +20,8 @@ async function main() {
   });
   const items = repository.list();
   if (items[0].id_origem !== 'NOTE-SMOKE-001') throw new Error('ID_ORIGEM_PERSISTENCE_FAILED');
+  const task = tasks.create({ id: '20261201001', projeto: 'asa_core_slim', descricao: 'Smoke test de task', status: 'PLANEJADO', fase: 'F0', gate: 'demanda_classificada', origem: 'smoke-test' });
+  if (tasks.get(task.id).fase !== 'F0') throw new Error('TASK_PERSISTENCE_FAILED');
   if (items.length !== 1 || items[0].id !== created.id || items[0].conteudo !== 'Registro isolado; não pertence ao asa-core.') throw new Error('SMOKE_ASSERTION_FAILED');
   try { repository.create({ projeto: 'core_governance', titulo: '', conteudo: 'invalid' }); throw new Error('INVALID_PAYLOAD_ACCEPTED'); }
   catch (error) { if (error.message !== 'TITULO_REQUIRED') throw error; }

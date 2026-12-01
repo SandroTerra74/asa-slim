@@ -36,11 +36,65 @@ class SqliteWasmStore {
         inativado_em TEXT
       )
     `);
+    this.db.run(`
+      CREATE TABLE IF NOT EXISTS tasks (
+        id TEXT PRIMARY KEY,
+        id_origem TEXT,
+        projeto TEXT NOT NULL,
+        descricao TEXT NOT NULL,
+        status TEXT NOT NULL,
+        tipo TEXT,
+        tipo_fluxo TEXT,
+        continuidade TEXT,
+        fase TEXT,
+        gate TEXT,
+        wbs_id TEXT,
+        parent_task_id TEXT,
+        ticket_ref TEXT,
+        data_inclusao TEXT,
+        inicio TEXT,
+        fim TEXT,
+        origem TEXT NOT NULL,
+        observacao TEXT
+      )
+    `);
     const columns = this.db.exec('PRAGMA table_info(apontamentos)')[0]?.values || [];
     if (!columns.some((row) => row[1] === 'id_origem')) this.db.run('ALTER TABLE apontamentos ADD COLUMN id_origem TEXT');
     this.db.run('CREATE UNIQUE INDEX IF NOT EXISTS idx_apontamentos_origem_id ON apontamentos (origem, id_origem) WHERE id_origem IS NOT NULL');
     this.persist();
     return this;
+  }
+
+  insertTask(task) {
+    const statement = this.db.prepare(
+      `INSERT INTO tasks
+       (id, id_origem, projeto, descricao, status, tipo, tipo_fluxo, continuidade,
+        fase, gate, wbs_id, parent_task_id, ticket_ref, data_inclusao, inicio, fim, origem, observacao)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    );
+    statement.run([
+      task.id, task.id_origem, task.projeto, task.descricao, task.status, task.tipo,
+      task.tipo_fluxo, task.continuidade, task.fase, task.gate, task.wbs_id,
+      task.parent_task_id, task.ticket_ref, task.data_inclusao, task.inicio,
+      task.fim, task.origem, task.observacao
+    ]);
+    statement.free();
+    this.persist();
+    return this.getTask(task.id);
+  }
+
+  listTasks() {
+    const result = this.db.exec('SELECT id, id_origem, projeto, descricao, status, tipo, tipo_fluxo, continuidade, fase, gate, wbs_id, parent_task_id, ticket_ref, data_inclusao, inicio, fim, origem, observacao FROM tasks ORDER BY data_inclusao DESC, id DESC');
+    if (!result.length) return [];
+    return result[0].values.map((row) => this.rowToObject(result[0].columns, row));
+  }
+
+  getTask(id) {
+    const statement = this.db.prepare('SELECT id, id_origem, projeto, descricao, status, tipo, tipo_fluxo, continuidade, fase, gate, wbs_id, parent_task_id, ticket_ref, data_inclusao, inicio, fim, origem, observacao FROM tasks WHERE id = ?');
+    statement.bind([id]);
+    const value = statement.step() ? this.rowToObject(statement.getColumnNames(), statement.get()) : null;
+    statement.free();
+    return value;
   }
 
   persist() {
