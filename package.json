@@ -6,6 +6,7 @@
   "type": "commonjs",
   "scripts": {
     "smoke": "node scripts/smoke.js",
+    "import:apontamentos": "node scripts/import-apontamentos.js",
     "start": "node src/api/server.js"
   },
   "dependencies": {

@@ -4,6 +4,8 @@ Este diretório concentra a documentação oficial do projeto.
 
 ## Arquitetura
 
+- [Importador de apontamentos](migration/import-apontamentos.md)
+
 - [Arquitetura do ASA Core Slim](architecture/asa-slim-architecture.md)
 - [Estratégia de migração](architecture/migration-strategy.md)
 - [Inventário inicial do asa-core](inventory/asa-core-inventory-20261201.md)
