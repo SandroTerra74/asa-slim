@@ -11,6 +11,7 @@ const webIndex = path.resolve(__dirname, '../web/index.html');
 const webDaily = path.resolve(__dirname, '../web/daily.html');
 const webKiViewer = path.resolve(__dirname, '../web/ki-viewer.html');
 const webReports = path.resolve(__dirname, '../web/reports.html');
+const webApontamentos = path.resolve(__dirname, '../web/apontamentos.html');
 const store = new SqliteWasmStore();
 let apontamentos;
 let projectionQuery;
@@ -61,6 +62,12 @@ async function handler(request, response) {
     }
     if (request.method === 'GET' && url.pathname === '/reports') {
       const page = fs.readFileSync(webReports, 'utf8');
+      response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': Buffer.byteLength(page) });
+      response.end(page);
+      return;
+    }
+    if (request.method === 'GET' && url.pathname === '/apontamentos') {
+      const page = fs.readFileSync(webApontamentos, 'utf8');
       response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': Buffer.byteLength(page) });
       response.end(page);
       return;
