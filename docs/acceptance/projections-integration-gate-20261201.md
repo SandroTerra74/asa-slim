@@ -1,0 +1,35 @@
+# Gate de integração das projeções — 01/12/2026
+
+**Task:** `20261201001`  
+**Projeto:** `asa_core_slim`  
+**Gate:** `PROJECTIONS_INTEGRATION`  
+**Modo:** validação somente leitura
+
+## Escopo
+
+Foram confrontadas as quatro projeções implementadas no Slim:
+
+- Kanban;
+- Daily;
+- KI Viewer;
+- Relatórios.
+
+A validação utilizou a mesma base canônica e verificou contagens de tasks e
+blocos, presença da sessão, alinhamento entre `session.task_ativa` e o bloco
+ativo, totalização de blocos nos relatórios e ausência de diagnósticos no KI
+Viewer.
+
+## Resultado
+
+O resultado automatizado foi `APPROVED`. O relatório completo está em
+`reports/projections-integration-gate-20261201.json`.
+
+Nenhuma projeção foi persistida como tabela derivada e nenhuma fonte do
+`asa-core` foi alterada. As telas permanecem somente leitura; writers e
+controles operacionais continuam separados.
+
+## Próximo encaminhamento
+
+Com este gate aprovado, a próxima decisão é escolher se a evolução seguirá
+para writers de consulta/refresh ou para writers operacionais. Essa decisão
+deve ser registrada separadamente, sem misturar projeção com mutação.

@@ -19,6 +19,7 @@
     "dry-run:session": "node scripts/import-session-state.js",
     "persist:session": "node scripts/persist-session-state.js",
     "inventory:projections": "node scripts/inventory-projections.js",
+    "validate:projections": "node scripts/validate-projections-gate.js",
     "start": "node src/api/server.js"
   },
   "dependencies": {
