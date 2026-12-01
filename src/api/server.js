@@ -1,10 +1,12 @@
 const http = require('node:http');
 const { SqliteWasmStore } = require('../storage/sqlite-wasm');
 const { ApontamentoRepository } = require('../objects/apontamento/apontamento-repository');
+const { KanbanProjection } = require('../projections/kanban/kanban-query');
 
 const port = Number(process.env.ASA_SLIM_PORT || 8788);
 const store = new SqliteWasmStore();
 let apontamentos;
+let kanban;
 
 function sendJson(response, status, body) {
   const payload = JSON.stringify(body);
@@ -37,6 +39,15 @@ async function handler(request, response) {
     if (request.method === 'GET' && url.pathname === '/api/apontamentos') {
       return sendJson(response, 200, { items: store.listApontamentos() });
     }
+    if (request.method === 'GET' && url.pathname === '/api/projections/kanban') {
+      const limitParam = url.searchParams.get('limit');
+      const query = {
+        projeto: url.searchParams.get('projeto') || null,
+        status: url.searchParams.get('status') || null,
+        limit: limitParam ? Number(limitParam) : 100
+      };
+      return sendJson(response, 200, kanban.query(query));
+    }
     if (request.method === 'POST' && url.pathname === '/api/apontamentos') {
       const input = await readJson(request);
       return sendJson(response, 201, { item: apontamentos.create(input) });
@@ -51,6 +62,7 @@ async function handler(request, response) {
 async function main() {
   await store.open();
   apontamentos = new ApontamentoRepository(store);
+  kanban = new KanbanProjection(store);
   const server = http.createServer((request, response) => { handler(request, response); });
   server.listen(port, '127.0.0.1', () => {
     console.log(`ASA Core Slim listening on http://127.0.0.1:${port}`);
