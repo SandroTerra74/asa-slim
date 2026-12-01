@@ -47,6 +47,21 @@ class ApontamentoRepository {
     return this.store.updateApontamento(note);
   }
 
+  inactivate(id, motivo) {
+    const current = this.get(id);
+    if (!current) throw new Error('APONTAMENTO_NOT_FOUND');
+    if (current.status === 'ARQUIVADA') return current;
+    const note = {
+      ...current,
+      status: 'ARQUIVADA',
+      observacao: motivo,
+      inativado_em: new Date().toISOString(),
+      atualizado_em: new Date().toISOString()
+    };
+    validateApontamento(note);
+    return this.store.inactivateApontamento(note);
+  }
+
   list() {
     return this.store.listApontamentos();
   }

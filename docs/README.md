@@ -34,6 +34,7 @@ Este diretório concentra a documentação oficial do projeto.
 
 - [Writer register-apontamento](writers/register-apontamento.md)
 - [Writer update-apontamento](writers/update-apontamento.md)
+- [Writer inactivate-apontamento](writers/inactivate-apontamento.md)
 
 ## Aceites
 

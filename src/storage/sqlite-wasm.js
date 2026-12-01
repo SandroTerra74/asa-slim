@@ -263,6 +263,16 @@ class SqliteWasmStore {
     return this.getApontamento(note.id);
   }
 
+  inactivateApontamento(note) {
+    const statement = this.db.prepare(
+      `UPDATE apontamentos SET status = ?, atualizado_em = ?, observacao = ?, inativado_em = ? WHERE id = ?`
+    );
+    statement.run([note.status, note.atualizado_em, note.observacao, note.inativado_em, note.id]);
+    statement.free();
+    this.persist();
+    return this.getApontamento(note.id);
+  }
+
   rowToObject(columns, row) {
     const result = Object.fromEntries(columns.map((column, index) => [column, row[index]]));
     if (result.task_ids) result.task_ids = JSON.parse(result.task_ids);
