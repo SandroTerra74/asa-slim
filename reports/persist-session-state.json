@@ -1,0 +1,23 @@
+{
+  "schema": "asa-slim.persist-session-state.v1",
+  "operation_id": "persist-session-state-20261201-001",
+  "mode": "CONTROLLED_PERSISTENCE",
+  "source_report": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\reports\\import-session-state-simulation.json",
+  "target": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\data\\asa-slim.sqlite",
+  "writes_to_asa_core": false,
+  "backup": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\data\\backups\\persist-session-state-20261201-001.sqlite",
+  "status": "COMMITTED",
+  "summary": {
+    "source_count": 1,
+    "committed_count": 1,
+    "replaced_current_count": 0,
+    "replay_count": 0
+  },
+  "result": {
+    "status": "COMMITTED",
+    "id": "SESSION-CURRENT",
+    "task_ativa": "20261201001",
+    "estado": "ATIVO"
+  },
+  "generated_at": "2026-12-01T17:13:56.152Z"
+}
