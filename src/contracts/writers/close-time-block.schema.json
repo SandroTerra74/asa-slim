@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "asa-slim.writer.close-time-block.v1",
+  "title": "Close time block command",
+  "type": "object",
+  "required": ["operation_id", "block_id", "evento_em", "mode"],
+  "properties": {
+    "operation_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "block_id": { "type": "string", "minLength": 1 },
+    "evento_em": { "type": "string", "minLength": 1 },
+    "mode": { "const": "READ_ONLY_DRY_RUN" },
+    "observacao": { "type": ["string", "null"] },
+    "requested_by": { "type": "string" }
+  },
+  "additionalProperties": false
+}
