@@ -1,8 +1,10 @@
 const http = require('node:http');
 const { SqliteWasmStore } = require('../storage/sqlite-wasm');
+const { ApontamentoRepository } = require('../objects/apontamento/apontamento-repository');
 
 const port = Number(process.env.ASA_SLIM_PORT || 8788);
 const store = new SqliteWasmStore();
+let apontamentos;
 
 function sendJson(response, status, body) {
   const payload = JSON.stringify(body);
@@ -37,7 +39,7 @@ async function handler(request, response) {
     }
     if (request.method === 'POST' && url.pathname === '/api/apontamentos') {
       const input = await readJson(request);
-      return sendJson(response, 201, { item: store.createApontamento(input) });
+      return sendJson(response, 201, { item: apontamentos.create(input) });
     }
     return sendJson(response, 404, { error: 'NOT_FOUND' });
   } catch (error) {
@@ -48,6 +50,7 @@ async function handler(request, response) {
 
 async function main() {
   await store.open();
+  apontamentos = new ApontamentoRepository(store);
   const server = http.createServer((request, response) => { handler(request, response); });
   server.listen(port, '127.0.0.1', () => {
     console.log(`ASA Core Slim listening on http://127.0.0.1:${port}`);

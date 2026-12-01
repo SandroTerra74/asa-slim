@@ -1,0 +1,51 @@
+const { validateApontamento } = require('../../contracts/apontamento');
+
+class ApontamentoRepository {
+  constructor(store) {
+    this.store = store;
+  }
+
+  create(input) {
+    const note = {
+      id: input.id || this.nextId(),
+      projeto: input.projeto,
+      task_id: input.task_id ?? null,
+      task_ids: input.task_ids || [],
+      titulo: input.titulo,
+      conteudo: input.conteudo ?? input.detalhes,
+      prioridade: input.prioridade || 'P1',
+      data_fim: input.data_fim ?? null,
+      status: input.status || 'ABERTA',
+      criado_em: input.criado_em || new Date().toISOString(),
+      atualizado_em: input.atualizado_em ?? null,
+      convertida_em: input.convertida_em ?? null,
+      origem: input.origem || 'api',
+      observacao: input.observacao ?? null,
+      inativado_em: input.inativado_em ?? null
+    };
+    validateApontamento(note);
+    return this.store.insertApontamento(note);
+  }
+
+  get(id) {
+    return this.store.getApontamento(id);
+  }
+
+  list() {
+    return this.store.listApontamentos();
+  }
+
+  nextId() {
+    const day = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+    const prefix = `NOTE-${day}-`;
+    const used = this.list()
+      .map((item) => item.id)
+      .filter((id) => id.startsWith(prefix))
+      .map((id) => Number(id.slice(prefix.length)))
+      .filter(Number.isFinite);
+    const next = used.length ? Math.max(...used) + 1 : 1;
+    return `${prefix}${String(next).padStart(3, '0')}`;
+  }
+}
+
+module.exports = { ApontamentoRepository };

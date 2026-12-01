@@ -18,12 +18,21 @@ class SqliteWasmStore {
     this.db = bytes ? new SQL.Database(bytes) : new SQL.Database();
     this.db.run(`
       CREATE TABLE IF NOT EXISTS apontamentos (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        id TEXT PRIMARY KEY,
         projeto TEXT NOT NULL,
+        task_id TEXT,
+        task_ids TEXT NOT NULL DEFAULT '[]',
         titulo TEXT NOT NULL,
-        detalhes TEXT NOT NULL DEFAULT '',
+        conteudo TEXT NOT NULL,
+        prioridade TEXT NOT NULL,
         status TEXT NOT NULL DEFAULT 'ABERTA',
-        criado_em TEXT NOT NULL
+        data_fim TEXT,
+        criado_em TEXT NOT NULL,
+        atualizado_em TEXT,
+        convertida_em TEXT,
+        origem TEXT NOT NULL,
+        observacao TEXT,
+        inativado_em TEXT
       )
     `);
     this.persist();
@@ -35,30 +44,38 @@ class SqliteWasmStore {
     fs.writeFileSync(this.filePath, Buffer.from(this.db.export()));
   }
 
-  createApontamento({ projeto, titulo, detalhes = '' }) {
-    if (!projeto || !titulo) throw new Error('PROJECT_AND_TITLE_REQUIRED');
-    const criadoEm = new Date().toISOString();
+  insertApontamento(note) {
     const statement = this.db.prepare(
-      'INSERT INTO apontamentos (projeto, titulo, detalhes, criado_em) VALUES (?, ?, ?, ?)'
+      `INSERT INTO apontamentos
+       (id, projeto, task_id, task_ids, titulo, conteudo, prioridade, status, data_fim,
+        criado_em, atualizado_em, convertida_em, origem, observacao, inativado_em)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     );
-    statement.run([projeto, titulo, detalhes, criadoEm]);
+    statement.run([
+      note.id, note.projeto, note.task_id, JSON.stringify(note.task_ids || []), note.titulo,
+      note.conteudo, note.prioridade, note.status, note.data_fim, note.criado_em,
+      note.atualizado_em, note.convertida_em, note.origem, note.observacao, note.inativado_em
+    ]);
     statement.free();
-    const result = this.db.exec('SELECT last_insert_rowid() AS id');
     this.persist();
-    return this.getApontamento(result[0].values[0][0]);
+    return this.getApontamento(note.id);
   }
 
   listApontamentos() {
-    const result = this.db.exec(
-      'SELECT id, projeto, titulo, detalhes, status, criado_em FROM apontamentos ORDER BY id DESC'
-    );
+    const result = this.db.exec(`
+      SELECT id, projeto, task_id, task_ids, titulo, conteudo, prioridade, status, data_fim,
+             criado_em, atualizado_em, convertida_em, origem, observacao, inativado_em
+      FROM apontamentos ORDER BY criado_em DESC, id DESC
+    `);
     if (!result.length) return [];
     return result[0].values.map((row) => this.rowToObject(result[0].columns, row));
   }
 
   getApontamento(id) {
     const statement = this.db.prepare(
-      'SELECT id, projeto, titulo, detalhes, status, criado_em FROM apontamentos WHERE id = ?'
+      `SELECT id, projeto, task_id, task_ids, titulo, conteudo, prioridade, status, data_fim,
+              criado_em, atualizado_em, convertida_em, origem, observacao, inativado_em
+       FROM apontamentos WHERE id = ?`
     );
     statement.bind([id]);
     const value = statement.step() ? this.rowToObject(statement.getColumnNames(), statement.get()) : null;
@@ -67,7 +84,9 @@ class SqliteWasmStore {
   }
 
   rowToObject(columns, row) {
-    return Object.fromEntries(columns.map((column, index) => [column, row[index]]));
+    const result = Object.fromEntries(columns.map((column, index) => [column, row[index]]));
+    if (result.task_ids) result.task_ids = JSON.parse(result.task_ids);
+    return result;
   }
 
   close() {
