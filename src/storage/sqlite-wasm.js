@@ -137,6 +137,16 @@ class SqliteWasmStore {
     return value;
   }
 
+  pauseTimeBlock(block) {
+    const statement = this.db.prepare(
+      `UPDATE time_blocks SET fim = ?, status = ?, duracao_horas = ?, observacao = ? WHERE id = ?`
+    );
+    statement.run([block.fim, block.status, block.duracao_horas, block.observacao, block.id]);
+    statement.free();
+    this.persist();
+    return this.getTimeBlock(block.id);
+  }
+
   saveSession(session) {
     const statement = this.db.prepare(
       `INSERT OR REPLACE INTO sessions
