@@ -38,3 +38,13 @@ Payload mínimo:
 
 O endpoint legado `POST /api/apontamentos` permanece disponível por
 compatibilidade, mas não substitui o writer controlado.
+
+## Aceite técnico inicial
+
+Fixture executada pelo backend:
+
+- `operation_id`: `TEST-REGISTER-001`;
+- primeira execução: `COMMITTED`;
+- apontamento criado: `NOTE-20261201-001`;
+- segunda execução: `REPLAY`;
+- nenhum duplicado criado.
