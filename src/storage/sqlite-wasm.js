@@ -19,6 +19,7 @@ class SqliteWasmStore {
     this.db.run(`
       CREATE TABLE IF NOT EXISTS apontamentos (
         id TEXT PRIMARY KEY,
+        id_origem TEXT,
         projeto TEXT NOT NULL,
         task_id TEXT,
         task_ids TEXT NOT NULL DEFAULT '[]',
@@ -35,6 +36,9 @@ class SqliteWasmStore {
         inativado_em TEXT
       )
     `);
+    const columns = this.db.exec('PRAGMA table_info(apontamentos)')[0]?.values || [];
+    if (!columns.some((row) => row[1] === 'id_origem')) this.db.run('ALTER TABLE apontamentos ADD COLUMN id_origem TEXT');
+    this.db.run('CREATE UNIQUE INDEX IF NOT EXISTS idx_apontamentos_origem_id ON apontamentos (origem, id_origem) WHERE id_origem IS NOT NULL');
     this.persist();
     return this;
   }
@@ -47,12 +51,12 @@ class SqliteWasmStore {
   insertApontamento(note) {
     const statement = this.db.prepare(
       `INSERT INTO apontamentos
-       (id, projeto, task_id, task_ids, titulo, conteudo, prioridade, status, data_fim,
+       (id, id_origem, projeto, task_id, task_ids, titulo, conteudo, prioridade, status, data_fim,
         criado_em, atualizado_em, convertida_em, origem, observacao, inativado_em)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     );
     statement.run([
-      note.id, note.projeto, note.task_id, JSON.stringify(note.task_ids || []), note.titulo,
+      note.id, note.id_origem, note.projeto, note.task_id, JSON.stringify(note.task_ids || []), note.titulo,
       note.conteudo, note.prioridade, note.status, note.data_fim, note.criado_em,
       note.atualizado_em, note.convertida_em, note.origem, note.observacao, note.inativado_em
     ]);
@@ -63,7 +67,7 @@ class SqliteWasmStore {
 
   listApontamentos() {
     const result = this.db.exec(`
-      SELECT id, projeto, task_id, task_ids, titulo, conteudo, prioridade, status, data_fim,
+      SELECT id, id_origem, projeto, task_id, task_ids, titulo, conteudo, prioridade, status, data_fim,
              criado_em, atualizado_em, convertida_em, origem, observacao, inativado_em
       FROM apontamentos ORDER BY criado_em DESC, id DESC
     `);
@@ -73,7 +77,7 @@ class SqliteWasmStore {
 
   getApontamento(id) {
     const statement = this.db.prepare(
-      `SELECT id, projeto, task_id, task_ids, titulo, conteudo, prioridade, status, data_fim,
+      `SELECT id, id_origem, projeto, task_id, task_ids, titulo, conteudo, prioridade, status, data_fim,
               criado_em, atualizado_em, convertida_em, origem, observacao, inativado_em
        FROM apontamentos WHERE id = ?`
     );

@@ -5,17 +5,19 @@
   "target": "asa-slim",
   "writes_to_asa_core": false,
   "writes_to_slim_storage": false,
-  "generated_at": "2026-12-01T13:19:36.898Z",
+  "generated_at": "2026-12-01T13:23:29.122Z",
   "summary": {
     "source_count": 4,
-    "ready_count": 0,
-    "requires_review_count": 4
+    "ready_count": 4,
+    "requires_review_count": 0,
+    "normalized_id_count": 4
   },
   "records": [
     {
-      "status": "REQUIRES_REVIEW",
+      "status": "READY",
       "record": {
-        "id": "NOTE-MOCK-001",
+        "id": "NOTE-20261130-001",
+        "id_origem": "NOTE-MOCK-001",
         "projeto": "core_governance",
         "task_id": "20261130001",
         "task_ids": [
@@ -29,21 +31,22 @@
         "criado_em": "2026-11-30T17:07:00",
         "atualizado_em": null,
         "convertida_em": null,
-        "origem": "mock-listener",
+        "origem": "asa-core.organizer.sandbox",
         "observacao": null,
         "inativado_em": null
       },
       "findings": [
         {
-          "code": "ID_INVALID",
-          "field": "record"
+          "code": "ID_NORMALIZED",
+          "original_id": "NOTE-MOCK-001"
         }
       ]
     },
     {
-      "status": "REQUIRES_REVIEW",
+      "status": "READY",
       "record": {
-        "id": "NOTE-MOCK-002",
+        "id": "NOTE-20261130-002",
+        "id_origem": "NOTE-MOCK-002",
         "projeto": "core_governance",
         "task_id": "20261130001",
         "task_ids": [
@@ -57,21 +60,22 @@
         "criado_em": "2026-11-30T17:07:53",
         "atualizado_em": null,
         "convertida_em": null,
-        "origem": "mock-listener",
+        "origem": "asa-core.organizer.sandbox",
         "observacao": null,
         "inativado_em": null
       },
       "findings": [
         {
-          "code": "ID_INVALID",
-          "field": "record"
+          "code": "ID_NORMALIZED",
+          "original_id": "NOTE-MOCK-002"
         }
       ]
     },
     {
-      "status": "REQUIRES_REVIEW",
+      "status": "READY",
       "record": {
-        "id": "NOTE-MOCK-003",
+        "id": "NOTE-20261130-003",
+        "id_origem": "NOTE-MOCK-003",
         "projeto": "core_governance",
         "task_id": "20261130001",
         "task_ids": [
@@ -85,21 +89,22 @@
         "criado_em": "2026-11-30T17:08:47",
         "atualizado_em": null,
         "convertida_em": null,
-        "origem": "mock-listener",
+        "origem": "asa-core.organizer.sandbox",
         "observacao": null,
         "inativado_em": null
       },
       "findings": [
         {
-          "code": "ID_INVALID",
-          "field": "record"
+          "code": "ID_NORMALIZED",
+          "original_id": "NOTE-MOCK-003"
         }
       ]
     },
     {
-      "status": "REQUIRES_REVIEW",
+      "status": "READY",
       "record": {
-        "id": "NOTE-MOCK-004",
+        "id": "NOTE-20261130-004",
+        "id_origem": "NOTE-MOCK-004",
         "projeto": "core_governance",
         "task_id": "20261130001",
         "task_ids": [
@@ -113,14 +118,14 @@
         "criado_em": "2026-11-30T17:09:19",
         "atualizado_em": null,
         "convertida_em": null,
-        "origem": "mock-listener",
+        "origem": "asa-core.organizer.sandbox",
         "observacao": null,
         "inativado_em": null
       },
       "findings": [
         {
-          "code": "ID_INVALID",
-          "field": "record"
+          "code": "ID_NORMALIZED",
+          "original_id": "NOTE-MOCK-004"
         }
       ]
     }

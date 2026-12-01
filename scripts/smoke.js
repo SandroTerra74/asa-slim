@@ -10,12 +10,14 @@ async function main() {
   const repository = new ApontamentoRepository(store);
   const created = repository.create({
     projeto: 'core_governance',
+    id_origem: 'NOTE-SMOKE-001',
     titulo: 'Smoke test do ASA Core Slim',
     conteudo: 'Registro isolado; não pertence ao asa-core.',
     prioridade: 'P1',
     origem: 'smoke-test'
   });
   const items = repository.list();
+  if (items[0].id_origem !== 'NOTE-SMOKE-001') throw new Error('ID_ORIGEM_PERSISTENCE_FAILED');
   if (items.length !== 1 || items[0].id !== created.id || items[0].conteudo !== 'Registro isolado; não pertence ao asa-core.') throw new Error('SMOKE_ASSERTION_FAILED');
   try { repository.create({ projeto: 'core_governance', titulo: '', conteudo: 'invalid' }); throw new Error('INVALID_PAYLOAD_ACCEPTED'); }
   catch (error) { if (error.message !== 'TITULO_REQUIRED') throw error; }

@@ -8,6 +8,7 @@ class ApontamentoRepository {
   create(input) {
     const note = {
       id: input.id || this.nextId(),
+      id_origem: input.id_origem ?? null,
       projeto: input.projeto,
       task_id: input.task_id ?? null,
       task_ids: input.task_ids || [],

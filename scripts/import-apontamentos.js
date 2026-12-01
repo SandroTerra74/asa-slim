@@ -31,9 +31,16 @@ function readNotes(sourcePath) {
   return notes;
 }
 
-function normalize(note) {
+function canonicalId(note, index) {
+  if (/^NOTE-\d{8}-\d{3}$/.test(String(note.id || ''))) return note.id;
+  const date = String(note.criado_em || '').slice(0, 10).replace(/-/g, '') || '00000000';
+  return `NOTE-${date}-${String(index + 1).padStart(3, '0')}`;
+}
+
+function normalize(note, index) {
   return {
-    id: note.id,
+    id: canonicalId(note, index),
+    id_origem: note.id || null,
     projeto: note.projeto,
     task_id: note.task_id ?? null,
     task_ids: note.task_ids || (note.task_id ? [note.task_id] : []),
@@ -45,17 +52,21 @@ function normalize(note) {
     criado_em: note.criado_em,
     atualizado_em: note.atualizado_em ?? null,
     convertida_em: note.convertida_em ?? null,
-    origem: note.origem || 'asa-core-import',
+    origem: 'asa-core.organizer.sandbox',
     observacao: note.observacao ?? null,
     inativado_em: note.inativado_em ?? null
   };
 }
 
-function inspect(note) {
-  const normalized = normalize(note);
+function inspect(note, index) {
+  const normalized = normalize(note, index);
   try {
     validateApontamento(normalized);
-    return { status: 'READY', record: normalized, findings: [] };
+    return {
+      status: 'READY',
+      record: normalized,
+      findings: normalized.id !== note.id ? [{ code: 'ID_NORMALIZED', original_id: note.id }] : []
+    };
   } catch (error) {
     return {
       status: 'REQUIRES_REVIEW',
@@ -83,7 +94,8 @@ const report = {
   summary: {
     source_count: records.length,
     ready_count: records.filter((item) => item.status === 'READY').length,
-    requires_review_count: records.filter((item) => item.status === 'REQUIRES_REVIEW').length
+    requires_review_count: records.filter((item) => item.status === 'REQUIRES_REVIEW').length,
+    normalized_id_count: records.filter((item) => item.record.id !== item.record.id_origem).length
   },
   records
 };
@@ -96,5 +108,6 @@ console.log(JSON.stringify({
   source_count: report.summary.source_count,
   ready_count: report.summary.ready_count,
   requires_review_count: report.summary.requires_review_count,
+  normalized_id_count: report.summary.normalized_id_count,
   report: reportPath
 }));

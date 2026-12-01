@@ -9,6 +9,7 @@ function requiredText(value, field) {
 function validateApontamento(note) {
   if (!note || typeof note !== 'object') throw new Error('APONTAMENTO_INVALID');
   requiredText(note.id, 'id');
+  if (note.id_origem !== undefined && note.id_origem !== null) requiredText(note.id_origem, 'id_origem');
   requiredText(note.projeto, 'projeto');
   requiredText(note.titulo, 'titulo');
   requiredText(note.conteudo, 'conteudo');
