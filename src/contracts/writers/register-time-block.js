@@ -30,4 +30,9 @@ function validateRegisterTimeBlockCommand(command) {
   return { operation_id: operationId, requested_by: command.requested_by || 'operator-local', block };
 }
 
-module.exports = { validateRegisterTimeBlockCommand };
+function validateRegisterTimeBlockWriteCommand(command) {
+  if (!command || typeof command !== 'object') throw new Error('REGISTER_TIME_BLOCK_INVALID');
+  return validateRegisterTimeBlockCommand({ ...command, mode: 'READ_ONLY_DRY_RUN' });
+}
+
+module.exports = { validateRegisterTimeBlockCommand, validateRegisterTimeBlockWriteCommand };

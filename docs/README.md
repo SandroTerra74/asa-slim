@@ -44,6 +44,7 @@ Este diretório concentra a documentação oficial do projeto.
 - [Contrato e dry-run de status da task](writers/change-task-status-dry-run.md)
 - [Writer change-task-status](writers/change-task-status.md)
 - [Contrato e dry-run de register-time-block](writers/register-time-block-dry-run.md)
+- [Writer register-time-block](writers/register-time-block.md)
 
 ## Aceites
 
