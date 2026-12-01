@@ -37,4 +37,14 @@ function validateRegisterTaskCommand(command) {
   return { operation_id: operationId, requested_by: command.requested_by || 'operator-local', task };
 }
 
-module.exports = { validateRegisterTaskCommand };
+function validateRegisterTaskWriteCommand(command) {
+  if (!command || typeof command !== 'object') throw new Error('REGISTER_TASK_INVALID');
+  const operationId = requiredText(command.operation_id, 'operation_id');
+  if (operationId.length > 120) throw new Error('OPERATION_ID_INVALID');
+  const dryRunCommand = { ...command, mode: 'READ_ONLY_DRY_RUN' };
+  const normalized = validateRegisterTaskCommand(dryRunCommand);
+  normalized.task.origem = command.payload.origem || 'writer:register-task';
+  return normalized;
+}
+
+module.exports = { validateRegisterTaskCommand, validateRegisterTaskWriteCommand };

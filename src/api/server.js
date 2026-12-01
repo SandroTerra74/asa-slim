@@ -10,6 +10,7 @@ const { UpdateApontamentoWriter } = require('../writers/update-apontamento-write
 const { InactivateApontamentoWriter } = require('../writers/inactivate-apontamento-writer');
 const { ConvertApontamentoWriter } = require('../writers/convert-apontamento-writer');
 const { RegisterTaskDryRun } = require('../writers/register-task-dry-run');
+const { RegisterTaskWriter } = require('../writers/register-task-writer');
 
 const port = Number(process.env.ASA_SLIM_PORT || 8788);
 const webIndex = path.resolve(__dirname, '../web/index.html');
@@ -28,6 +29,7 @@ let updateApontamento;
 let inactivateApontamento;
 let convertApontamento;
 let registerTaskDryRun;
+let registerTask;
 
 function sendJson(response, status, body) {
   const payload = JSON.stringify(body);
@@ -160,6 +162,10 @@ async function handler(request, response) {
     if (request.method === 'POST' && url.pathname === '/api/writers/register-task/dry-run') {
       return sendJson(response, 200, registerTaskDryRun.preview(await readJson(request)));
     }
+    if (request.method === 'POST' && url.pathname === '/api/writers/register-task') {
+      const result = registerTask.execute(await readJson(request));
+      return sendJson(response, result.status === 'COMMITTED' ? 201 : 200, result);
+    }
     return sendJson(response, 404, { error: 'NOT_FOUND' });
   } catch (error) {
     const clientErrors = ['OPERATION_PREVIOUSLY_FAILED', 'APONTAMENTO_NOT_FOUND', 'TASK_NOT_FOUND', 'TASK_PROJECT_MISMATCH', 'TASK_ID_ALREADY_EXISTS', 'NOTE_ALREADY_CONVERTED', 'NOTE_NOT_CONVERTIBLE'];
@@ -178,6 +184,7 @@ async function main() {
   inactivateApontamento = new InactivateApontamentoWriter({ store, repository: apontamentos });
   convertApontamento = new ConvertApontamentoWriter({ store, apontamentos, tasks });
   registerTaskDryRun = new RegisterTaskDryRun({ tasks });
+  registerTask = new RegisterTaskWriter({ store, repository: tasks });
   const server = http.createServer((request, response) => { handler(request, response); });
   server.listen(port, '127.0.0.1', () => {
     console.log(`ASA Core Slim listening on http://127.0.0.1:${port}`);

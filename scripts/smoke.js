@@ -12,6 +12,7 @@ const { UpdateApontamentoWriter } = require('../src/writers/update-apontamento-w
 const { InactivateApontamentoWriter } = require('../src/writers/inactivate-apontamento-writer');
 const { ConvertApontamentoWriter } = require('../src/writers/convert-apontamento-writer');
 const { RegisterTaskDryRun } = require('../src/writers/register-task-dry-run');
+const { RegisterTaskWriter } = require('../src/writers/register-task-writer');
 
 async function main() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'asa-slim-smoke-'));
@@ -68,6 +69,11 @@ async function main() {
   const taskDryRun = new RegisterTaskDryRun({ tasks });
   const taskPreview = taskDryRun.preview({ operation_id: 'SMOKE-TASK-DRY-RUN-001', mode: 'READ_ONLY_DRY_RUN', requested_by: 'smoke-test', payload: { id: '20261201999', projeto: 'asa_core_slim', descricao: 'Smoke task dry-run', status: 'PLANEJADO', origem: 'smoke-test' } });
   if (taskPreview.persisted !== false || taskPreview.would_create !== true || taskPreview.task.id !== '20261201999' || tasks.list().length !== taskCountBeforeDryRun) throw new Error('REGISTER_TASK_DRY_RUN_FAILED');
+  const taskWriter = new RegisterTaskWriter({ store, repository: tasks });
+  const taskCommand = { operation_id: 'SMOKE-TASK-REGISTER-001', requested_by: 'smoke-test', payload: { id: '20261201998', projeto: 'asa_core_slim', descricao: 'Smoke register task', status: 'PLANEJADO' } };
+  const taskWritten = taskWriter.execute(taskCommand);
+  const taskReplay = taskWriter.execute(taskCommand);
+  if (taskWritten.status !== 'COMMITTED' || taskReplay.status !== 'REPLAY' || tasks.get('20261201998').descricao !== 'Smoke register task') throw new Error('REGISTER_TASK_WRITER_FAILED');
   const inactivator = new InactivateApontamentoWriter({ store, repository });
   const inactivateCommand = { operation_id: 'SMOKE-INACTIVATE-001', note_id: written.item.id, requested_by: 'smoke-test', motivo: 'Fixture concluída' };
   const inactivated = inactivator.execute(inactivateCommand);
