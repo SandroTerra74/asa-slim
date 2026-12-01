@@ -29,4 +29,9 @@ function validateSaveSessionCommand(command) {
   return { operation_id: operationId, requested_by: command.requested_by || 'operator-local', session };
 }
 
-module.exports = { validateSaveSessionCommand };
+function validateSaveSessionWriteCommand(command) {
+  if (!command || typeof command !== 'object') throw new Error('SAVE_SESSION_INVALID');
+  return validateSaveSessionCommand({ ...command, mode: 'READ_ONLY_DRY_RUN' });
+}
+
+module.exports = { validateSaveSessionCommand, validateSaveSessionWriteCommand };

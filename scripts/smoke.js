@@ -28,6 +28,7 @@ const { CloseTimeBlockWriter } = require('../src/writers/close-time-block-writer
 const { SuspendTimeBlockDryRun } = require('../src/writers/suspend-time-block-dry-run');
 const { SuspendTimeBlockWriter } = require('../src/writers/suspend-time-block-writer');
 const { SaveSessionDryRun } = require('../src/writers/save-session-dry-run');
+const { SaveSessionWriter } = require('../src/writers/save-session-writer');
 
 async function main() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'asa-slim-smoke-'));
@@ -150,6 +151,11 @@ async function main() {
   const sessionDryRun = new SaveSessionDryRun({ sessions, tasks });
   const sessionPreview = sessionDryRun.preview({ operation_id: 'SMOKE-SESSION-DRY-RUN-001', mode: 'READ_ONLY_DRY_RUN', requested_by: 'smoke-test', payload: { schema_version: '1.0.0', timestamp: '2026-12-01T17:00:00Z', estado: 'ATIVO', resumo: 'Sessão candidata', pendencias: ['Validar retomada'], task_ativa: '20261201998', snapshot: 'smoke-session.md', encoding: 'UTF-8-no-BOM', origem: 'smoke-test' } });
   if (sessionPreview.persisted !== false || sessionPreview.after.id !== 'SESSION-CURRENT' || sessionPreview.after.task_ativa !== '20261201998' || sessions.getCurrent().resumo !== 'Smoke test de session') throw new Error('SAVE_SESSION_DRY_RUN_FAILED');
+  const sessionWriter = new SaveSessionWriter({ store, repository: sessions, tasks });
+  const sessionCommand = { operation_id: 'SMOKE-SESSION-001', requested_by: 'smoke-test', payload: { schema_version: '1.0.0', timestamp: '2026-12-01T17:00:00Z', estado: 'ATIVO', resumo: 'Sessão persistida', pendencias: ['Validar retomada'], task_ativa: '20261201998', snapshot: 'smoke-session.md', encoding: 'UTF-8-no-BOM', origem: 'smoke-test' } };
+  const sessionSaved = sessionWriter.execute(sessionCommand);
+  const sessionReplay = sessionWriter.execute(sessionCommand);
+  if (sessionSaved.status !== 'COMMITTED' || sessionReplay.status !== 'REPLAY' || sessions.getCurrent().resumo !== 'Sessão persistida' || sessions.getCurrent().task_ativa !== '20261201998') throw new Error('SAVE_SESSION_WRITER_FAILED');
   const inactivator = new InactivateApontamentoWriter({ store, repository });
   const inactivateCommand = { operation_id: 'SMOKE-INACTIVATE-001', note_id: written.item.id, requested_by: 'smoke-test', motivo: 'Fixture concluída' };
   const inactivated = inactivator.execute(inactivateCommand);
