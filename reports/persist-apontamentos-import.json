@@ -1,0 +1,38 @@
+{
+  "schema": "asa-slim.persist-apontamentos-import.v1",
+  "operation_id": "persist-apontamentos-import-20261201-001",
+  "mode": "CONTROLLED_LOCAL_PERSISTENCE",
+  "source_report": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\reports\\import-apontamentos-simulation.json",
+  "target": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\data\\asa-slim.sqlite",
+  "writes_to_asa_core": false,
+  "backup": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\data\\backups\\persist-apontamentos-import-20261201-001.sqlite",
+  "status": "COMMITTED",
+  "summary": {
+    "source_count": 4,
+    "committed_count": 0,
+    "replay_count": 4
+  },
+  "results": [
+    {
+      "status": "REPLAY",
+      "id": "NOTE-20261130-001",
+      "id_origem": "NOTE-MOCK-001"
+    },
+    {
+      "status": "REPLAY",
+      "id": "NOTE-20261130-002",
+      "id_origem": "NOTE-MOCK-002"
+    },
+    {
+      "status": "REPLAY",
+      "id": "NOTE-20261130-003",
+      "id_origem": "NOTE-MOCK-003"
+    },
+    {
+      "status": "REPLAY",
+      "id": "NOTE-20261130-004",
+      "id_origem": "NOTE-MOCK-004"
+    }
+  ],
+  "generated_at": "2026-12-01T14:10:26.973Z"
+}
