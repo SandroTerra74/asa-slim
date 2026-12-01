@@ -1,9 +1,12 @@
 const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
 const { SqliteWasmStore } = require('../storage/sqlite-wasm');
 const { ApontamentoRepository } = require('../objects/apontamento/apontamento-repository');
 const { KanbanProjection } = require('../projections/kanban/kanban-query');
 
 const port = Number(process.env.ASA_SLIM_PORT || 8788);
+const webIndex = path.resolve(__dirname, '../web/index.html');
 const store = new SqliteWasmStore();
 let apontamentos;
 let kanban;
@@ -33,6 +36,12 @@ function readJson(request) {
 async function handler(request, response) {
   try {
     const url = new URL(request.url, `http://${request.headers.host || 'localhost'}`);
+    if (request.method === 'GET' && url.pathname === '/') {
+      const page = fs.readFileSync(webIndex, 'utf8');
+      response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': Buffer.byteLength(page) });
+      response.end(page);
+      return;
+    }
     if (request.method === 'GET' && url.pathname === '/health') {
       return sendJson(response, 200, { status: 'ok', storage: 'sqlite-wasm' });
     }

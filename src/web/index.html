@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASA Core Slim — Kanban</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0e1a2b; --panel:#172941; --line:#2d4666; --text:#e9f1fb; --muted:#aebed2; --accent:#70c9f4; }
+    * { box-sizing: border-box; } body { margin:0; font:14px system-ui,sans-serif; background:var(--bg); color:var(--text); }
+    main { max-width:1200px; margin:0 auto; padding:24px; } h1 { margin:0 0 6px; font-size:22px; } p { color:var(--muted); }
+    .toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:end; padding:16px; margin:20px 0; background:var(--panel); border:1px solid var(--line); border-radius:8px; }
+    label { display:flex; flex-direction:column; gap:5px; color:var(--muted); font-size:12px; } input,select,button { border:1px solid var(--line); border-radius:6px; padding:9px 11px; background:#102139; color:var(--text); } button { cursor:pointer; background:#173653; }
+    .message { min-height:20px; color:var(--muted); margin:12px 0; } .diagnostics { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 18px; }
+    .badge { padding:6px 9px; border-radius:999px; background:#d9e8f7; color:#132238; font-size:12px; } .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
+    article { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:7px; padding:14px; min-height:150px; } article h2 { margin:0 0 8px; font-size:16px; } .meta { color:var(--muted); font-size:12px; line-height:1.6; } .empty { padding:24px; background:var(--panel); border:1px dashed var(--line); color:var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ASA Core Slim — Kanban</h1>
+    <p>Read model derivado. Esta tela consulta tasks, blocos temporais e apontamentos; não grava nos objetos.</p>
+    <form class="toolbar" id="filters">
+      <label>Projeto<input id="projeto" name="projeto" placeholder="Todos os projetos"></label>
+      <label>Status<select id="status" name="status"><option value="">Todos os status</option><option>PLANEJADO</option><option>EM_ANDAMENTO</option><option>PAUSADO</option><option>CONCLUIDO</option><option>CANCELADO</option></select></label>
+      <label>Limite<input id="limit" name="limit" type="number" min="1" max="1000" value="50"></label>
+      <button type="submit">Atualizar</button>
+    </form>
+    <div class="message" id="message">Carregando...</div><div class="diagnostics" id="diagnostics"></div><section class="cards" id="cards"></section>
+  </main>
+  <script>
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const form = document.getElementById('filters');
+    async function load() {
+      const params = new URLSearchParams(); const projeto = document.getElementById('projeto').value.trim(); const status = document.getElementById('status').value;
+      if (projeto) params.set('projeto', projeto); if (status) params.set('status', status); params.set('limit', document.getElementById('limit').value || '50');
+      const message = document.getElementById('message');
+      try {
+        const response = await fetch('/api/projections/kanban?' + params.toString(), { cache:'no-store' }); const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Falha ao consultar a projeção.');
+        const counts = data.diagnostics.source_counts; document.getElementById('diagnostics').innerHTML = [`Tasks fonte: ${counts.tasks}`,`Blocos: ${counts.time_blocks}`,`Apontamentos: ${counts.apontamentos}`,`Encontradas: ${data.diagnostics.matched_task_count}`,`Exibidas: ${data.diagnostics.returned_task_count}`,data.diagnostics.truncated ? 'Resultado limitado' : 'Resultado completo'].map(item => `<span class="badge">${esc(item)}</span>`).join('');
+        const cards = document.getElementById('cards'); cards.innerHTML = data.items.length ? data.items.map(item => `<article><h2>${esc(item.task_id)} — ${esc(item.descricao)}</h2><div class="meta">Projeto: ${esc(item.projeto)}<br>Status: ${esc(item.status)} · Fase: ${esc(item.fase || '—')} · Gate: ${esc(item.gate || '—')}<br>Blocos: ${item.time_blocks_count} · Horas: ${Number(item.hours_total || 0).toFixed(2)} · Apontamentos: ${item.apontamentos_count}</div></article>`).join('') : '<div class="empty">Nenhuma task encontrada para os filtros informados.</div>';
+        message.textContent = `Atualizado em ${new Date(data.generated_at).toLocaleString('pt-BR')}.`;
+      } catch (error) { message.textContent = error.message; document.getElementById('cards').innerHTML = '<div class="empty">Não foi possível carregar a projeção.</div>'; }
+    }
+    form.addEventListener('submit', event => { event.preventDefault(); load(); }); load();
+  </script>
+</body>
+</html>
