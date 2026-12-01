@@ -4,6 +4,7 @@ const path = require('node:path');
 const { SqliteWasmStore } = require('../storage/sqlite-wasm');
 const { ApontamentoRepository } = require('../objects/apontamento/apontamento-repository');
 const { ProjectionQueryService } = require('../projections/projection-query-service');
+const { RegisterApontamentoWriter } = require('../writers/register-apontamento-writer');
 
 const port = Number(process.env.ASA_SLIM_PORT || 8788);
 const webIndex = path.resolve(__dirname, '../web/index.html');
@@ -13,6 +14,7 @@ const webReports = path.resolve(__dirname, '../web/reports.html');
 const store = new SqliteWasmStore();
 let apontamentos;
 let projectionQuery;
+let registerApontamento;
 
 function sendJson(response, status, body) {
   const payload = JSON.stringify(body);
@@ -102,9 +104,13 @@ async function handler(request, response) {
       const input = await readJson(request);
       return sendJson(response, 201, { item: apontamentos.create(input) });
     }
+    if (request.method === 'POST' && url.pathname === '/api/writers/register-apontamento') {
+      const result = registerApontamento.execute(await readJson(request));
+      return sendJson(response, result.status === 'COMMITTED' ? 201 : 200, result);
+    }
     return sendJson(response, 404, { error: 'NOT_FOUND' });
   } catch (error) {
-    const status = error.message === 'INVALID_JSON' || error.message.endsWith('_REQUIRED') ? 400 : 500;
+    const status = error.message === 'INVALID_JSON' || error.message.endsWith('_REQUIRED') || error.message.endsWith('_INVALID') || error.message === 'OPERATION_PREVIOUSLY_FAILED' ? 400 : 500;
     return sendJson(response, status, { error: error.message });
   }
 }
@@ -113,6 +119,7 @@ async function main() {
   await store.open();
   apontamentos = new ApontamentoRepository(store);
   projectionQuery = new ProjectionQueryService(store);
+  registerApontamento = new RegisterApontamentoWriter({ store, repository: apontamentos });
   const server = http.createServer((request, response) => { handler(request, response); });
   server.listen(port, '127.0.0.1', () => {
     console.log(`ASA Core Slim listening on http://127.0.0.1:${port}`);

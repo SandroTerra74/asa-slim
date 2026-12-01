@@ -90,6 +90,18 @@ class SqliteWasmStore {
         origem TEXT NOT NULL
       )
     `);
+    this.db.run(`
+      CREATE TABLE IF NOT EXISTS operation_journal (
+        operation_id TEXT PRIMARY KEY,
+        writer TEXT NOT NULL,
+        status TEXT NOT NULL,
+        requested_by TEXT NOT NULL,
+        request_json TEXT NOT NULL,
+        response_json TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      )
+    `);
     const columns = this.db.exec('PRAGMA table_info(apontamentos)')[0]?.values || [];
     if (!columns.some((row) => row[1] === 'id_origem')) this.db.run('ALTER TABLE apontamentos ADD COLUMN id_origem TEXT');
     const taskColumns = this.db.exec('PRAGMA table_info(tasks)')[0]?.values || [];
@@ -140,6 +152,26 @@ class SqliteWasmStore {
   getSession(id) {
     const statement = this.db.prepare('SELECT id, id_origem, schema_version, timestamp, estado, resumo, pendencias, task_ativa, snapshot, encoding, origem FROM sessions WHERE id = ?');
     statement.bind([id]);
+    const value = statement.step() ? this.rowToObject(statement.getColumnNames(), statement.get()) : null;
+    statement.free();
+    return value;
+  }
+
+  saveJournal(entry) {
+    const statement = this.db.prepare(
+      `INSERT OR REPLACE INTO operation_journal
+       (operation_id, writer, status, requested_by, request_json, response_json, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+    );
+    statement.run([entry.operation_id, entry.writer, entry.status, entry.requested_by, entry.request_json, entry.response_json, entry.created_at, entry.updated_at]);
+    statement.free();
+    this.persist();
+    return this.getJournal(entry.operation_id);
+  }
+
+  getJournal(operationId) {
+    const statement = this.db.prepare('SELECT operation_id, writer, status, requested_by, request_json, response_json, created_at, updated_at FROM operation_journal WHERE operation_id = ?');
+    statement.bind([operationId]);
     const value = statement.step() ? this.rowToObject(statement.getColumnNames(), statement.get()) : null;
     statement.free();
     return value;

@@ -7,6 +7,7 @@ const { TaskRepository } = require('../src/objects/task/task-repository');
 const { TimeBlockRepository } = require('../src/objects/time-block/time-block-repository');
 const { SessionRepository } = require('../src/objects/session/session-repository');
 const { ProjectionQueryService } = require('../src/projections/projection-query-service');
+const { RegisterApontamentoWriter } = require('../src/writers/register-apontamento-writer');
 
 async function main() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'asa-slim-smoke-'));
@@ -42,6 +43,11 @@ async function main() {
   if (reports.projection_id !== 'reports' || reports.summary.total_blocks !== 1 || reports.items[0].projeto !== 'asa_core_slim') throw new Error('REPORTS_PROJECTION_FAILED');
   const refreshed = projectionQuery.refresh('kanban', { projeto: 'asa_core_slim', limit: 10 });
   if (refreshed.operation !== 'READ_ONLY_REFRESH' || refreshed.persisted !== false) throw new Error('PROJECTION_REFRESH_FAILED');
+  const writer = new RegisterApontamentoWriter({ store, repository });
+  const command = { operation_id: 'SMOKE-REGISTER-001', requested_by: 'smoke-test', payload: { projeto: 'asa_core_slim', titulo: 'Smoke register writer', conteudo: 'Registro idempotente de teste', prioridade: 'P2' } };
+  const written = writer.execute(command);
+  const replay = writer.execute(command);
+  if (written.status !== 'COMMITTED' || replay.status !== 'REPLAY' || items.length !== 1) throw new Error('REGISTER_APONTAMENTO_WRITER_FAILED');
   if (items.length !== 1 || items[0].id !== created.id || items[0].conteudo !== 'Registro isolado; não pertence ao asa-core.') throw new Error('SMOKE_ASSERTION_FAILED');
   try { repository.create({ projeto: 'core_governance', titulo: '', conteudo: 'invalid' }); throw new Error('INVALID_PAYLOAD_ACCEPTED'); }
   catch (error) { if (error.message !== 'TITULO_REQUIRED') throw error; }
