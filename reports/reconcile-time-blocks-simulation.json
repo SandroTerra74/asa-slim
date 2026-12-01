@@ -5,7 +5,7 @@
   "import_report": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\reports\\import-time-blocks-simulation.json",
   "writes_to_asa_core": false,
   "writes_to_slim_storage": false,
-  "generated_at": "2026-12-01T16:53:38.771Z",
+  "generated_at": "2026-12-01T17:00:33.238Z",
   "counts": {
     "source": 475,
     "imported": 475,
@@ -26,9 +26,9 @@
       "SUSPENSO": 2
     }
   },
-  "duplicate_groups": [
+  "source_duplicate_groups": [
     {
-      "id": "TT-20260805-003",
+      "id_origem": "TT-20260805-003",
       "records": [
         {
           "task_id": "20260611002",
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "id": "TT-20260701-003",
+      "id_origem": "TT-20260701-003",
       "records": [
         {
           "task_id": "20260619002",
@@ -66,5 +66,7 @@
       ]
     }
   ],
-  "ready_for_persistence": false
+  "normalized_id_count": 4,
+  "duplicate_groups": [],
+  "ready_for_persistence": true
 }

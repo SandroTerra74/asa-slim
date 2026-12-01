@@ -13,6 +13,11 @@ const sourcePayload = readJson(sourcePath);
 const sourceBlocks = sourcePayload.logs || sourcePayload;
 const importReport = readJson(importPath);
 const records = importReport.records;
+const sourceGrouped = sourceBlocks.reduce((map, block) => { const id = String(block.id); if (!map[id]) map[id] = []; map[id].push(block); return map; }, {});
+const sourceDuplicateGroups = Object.values(sourceGrouped).filter((group) => group.length > 1).map((group) => ({
+  id_origem: String(group[0].id),
+  records: group.map((item) => ({ task_id: String(item.task_id), projeto: item.projeto, inicio: item.inicio, fim: item.fim, status: item.status }))
+}));
 const duplicateGroups = [];
 const grouped = records.reduce((map, entry) => { const id = entry.record.id; if (!map[id]) map[id] = []; map[id].push(entry.record); return map; }, {});
 for (const group of Object.values(grouped)) {
@@ -28,6 +33,8 @@ const report = {
   generated_at: new Date().toISOString(),
   counts: { source: sourceBlocks.length, imported: records.length, ready: importReport.summary.ready_count, requires_review: importReport.summary.requires_review_count },
   distribution: { source_by_status: countsBy(sourceBlocks, (item) => item.status), imported_by_status: countsBy(records, (item) => item.record.status) },
+  source_duplicate_groups: sourceDuplicateGroups,
+  normalized_id_count: importReport.summary.normalized_id_count || 0,
   duplicate_groups: duplicateGroups,
   ready_for_persistence: duplicateGroups.length === 0 && importReport.summary.requires_review_count === 0
 };

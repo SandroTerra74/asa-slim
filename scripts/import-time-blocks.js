@@ -13,9 +13,9 @@ function readJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, ''));
 }
 
-function normalize(block) {
+function normalize(block, canonicalId) {
   return {
-    id: String(block.id),
+    id: canonicalId,
     id_origem: String(block.id),
     task_id: String(block.task_id || ''),
     projeto: block.projeto,
@@ -30,8 +30,8 @@ function normalize(block) {
   };
 }
 
-function inspect(block) {
-  const record = normalize(block);
+function inspect(block, canonicalId) {
+  const record = normalize(block, canonicalId);
   try {
     validateTimeBlock(record);
     return { status: 'READY', record, findings: [] };
@@ -45,7 +45,13 @@ const reportPath = path.resolve(argument('--report', path.join(__dirname, '..', 
 const payload = readJson(source);
 const blocks = payload.logs || payload;
 if (!Array.isArray(blocks)) throw new Error('SOURCE_TIME_BLOCKS_ARRAY_REQUIRED');
-const records = blocks.map(inspect);
+const groups = blocks.reduce((map, block, index) => { const id = String(block.id); if (!map[id]) map[id] = []; map[id].push({ block, index }); return map; }, {});
+const canonicalByIndex = new Map();
+for (const [sourceId, group] of Object.entries(groups)) {
+  if (group.length === 1) canonicalByIndex.set(group[0].index, sourceId);
+  else group.sort((a, b) => String(a.block.inicio || '').localeCompare(String(b.block.inicio || ''))).forEach((item, index) => canonicalByIndex.set(item.index, `${sourceId}-${String(index + 1).padStart(3, '0')}`));
+}
+const records = blocks.map((block, index) => inspect(block, canonicalByIndex.get(index)));
 const ids = records.map((entry) => entry.record.id);
 const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
 const report = {
@@ -60,7 +66,8 @@ const report = {
     source_count: records.length,
     ready_count: records.filter((item) => item.status === 'READY').length,
     requires_review_count: records.filter((item) => item.status === 'REQUIRES_REVIEW').length,
-    duplicate_id_count: [...new Set(duplicateIds)].length
+    duplicate_id_count: [...new Set(duplicateIds)].length,
+    normalized_id_count: records.filter((item) => item.record.id !== item.record.id_origem).length
   },
   records
 };
