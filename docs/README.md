@@ -33,3 +33,4 @@ Este diretório concentra a documentação oficial do projeto.
 ## Aceites
 
 - [Aceite do piloto de apontamentos](acceptance/apontamento-piloto-20261201.md)
+- [Aceite da importação parcial de tasks](acceptance/task-importacao-parcial-20261201.md)
