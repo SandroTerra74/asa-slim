@@ -33,7 +33,7 @@ const record = {
 
 const report = {
   schema: 'asa-slim.import-session-state.v1',
-  mode: 'READ_ONLY_INVENTORY',
+  mode: 'READ_ONLY_DRY_RUN',
   source: sourcePath,
   target: 'asa-slim',
   writes_to_asa_core: false,
