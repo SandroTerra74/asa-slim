@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asa.local/contracts/time-block-v1.schema.json",
+  "title": "ASA Core Slim - Time Block v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "task_id", "projeto", "inicio", "status"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "id_origem": { "type": ["string", "null"], "minLength": 1 },
+    "task_id": { "type": "string", "minLength": 1 },
+    "projeto": { "type": "string", "minLength": 1 },
+    "tarefa": { "type": ["string", "null"] },
+    "data": { "type": ["string", "null"] },
+    "inicio": { "type": "string", "minLength": 1 },
+    "fim": { "type": ["string", "null"] },
+    "status": { "enum": ["EM_ANDAMENTO", "PAUSADO", "CONCLUIDO", "SUSPENSO"] },
+    "duracao_horas": { "type": ["number", "null"] },
+    "observacao": { "type": ["string", "null"] },
+    "origem": { "type": "string", "minLength": 1 }
+  }
+}

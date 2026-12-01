@@ -59,6 +59,22 @@ class SqliteWasmStore {
         observacao TEXT
       )
     `);
+    this.db.run(`
+      CREATE TABLE IF NOT EXISTS time_blocks (
+        id TEXT PRIMARY KEY,
+        id_origem TEXT,
+        task_id TEXT NOT NULL,
+        projeto TEXT NOT NULL,
+        tarefa TEXT,
+        data TEXT,
+        inicio TEXT NOT NULL,
+        fim TEXT,
+        status TEXT NOT NULL,
+        duracao_horas REAL,
+        observacao TEXT,
+        origem TEXT NOT NULL
+      )
+    `);
     const columns = this.db.exec('PRAGMA table_info(apontamentos)')[0]?.values || [];
     if (!columns.some((row) => row[1] === 'id_origem')) this.db.run('ALTER TABLE apontamentos ADD COLUMN id_origem TEXT');
     const taskColumns = this.db.exec('PRAGMA table_info(tasks)')[0]?.values || [];
@@ -66,6 +82,32 @@ class SqliteWasmStore {
     this.db.run('CREATE UNIQUE INDEX IF NOT EXISTS idx_apontamentos_origem_id ON apontamentos (origem, id_origem) WHERE id_origem IS NOT NULL');
     this.persist();
     return this;
+  }
+
+  insertTimeBlock(block) {
+    const statement = this.db.prepare(
+      `INSERT INTO time_blocks
+       (id, id_origem, task_id, projeto, tarefa, data, inicio, fim, status, duracao_horas, observacao, origem)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    );
+    statement.run([block.id, block.id_origem, block.task_id, block.projeto, block.tarefa, block.data, block.inicio, block.fim, block.status, block.duracao_horas, block.observacao, block.origem]);
+    statement.free();
+    this.persist();
+    return this.getTimeBlock(block.id);
+  }
+
+  listTimeBlocks() {
+    const result = this.db.exec('SELECT id, id_origem, task_id, projeto, tarefa, data, inicio, fim, status, duracao_horas, observacao, origem FROM time_blocks ORDER BY inicio DESC, id DESC');
+    if (!result.length) return [];
+    return result[0].values.map((row) => this.rowToObject(result[0].columns, row));
+  }
+
+  getTimeBlock(id) {
+    const statement = this.db.prepare('SELECT id, id_origem, task_id, projeto, tarefa, data, inicio, fim, status, duracao_horas, observacao, origem FROM time_blocks WHERE id = ?');
+    statement.bind([id]);
+    const value = statement.step() ? this.rowToObject(statement.getColumnNames(), statement.get()) : null;
+    statement.free();
+    return value;
   }
 
   insertTask(task) {
