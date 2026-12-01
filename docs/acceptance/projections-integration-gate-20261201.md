@@ -24,6 +24,23 @@ Viewer.
 O resultado automatizado foi `APPROVED`. O relatório completo está em
 `reports/projections-integration-gate-20261201.json`.
 
+## Aceite visual do operador
+
+Aceite confirmado em 01/12/2026:
+
+- Kanban: filtros de status testados, inclusive resultado vazio quando
+  aplicável;
+- Daily: consulta por data validada, com blocos, horas, apontamentos,
+  atividade em andamento e pendências exibidos;
+- KI Viewer: filtros `CONCLUIDO` e `PLANEJADO` validados, com sessão, task
+  ativa, bloco ativo e cards coerentes;
+- Relatórios: filtro `SUSPENSO` validado, com 2 blocos, 3,23 horas e 2
+  projetos agregados.
+
+No KI Viewer, o indicador geral de tasks permanece representando a fonte
+completa; o filtro restringe os cards retornados. Isso é comportamento
+intencional e diferente da contagem de itens filtrados.
+
 Nenhuma projeção foi persistida como tabela derivada e nenhuma fonte do
 `asa-core` foi alterada. As telas permanecem somente leitura; writers e
 controles operacionais continuam separados.
