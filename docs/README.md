@@ -39,6 +39,7 @@ Este diretório concentra a documentação oficial do projeto.
 - [Contrato do project v1](contracts/project-v1.md)
 - [Consulta de projetos v1](contracts/project-query-v1.md)
 - [Auditor de manifestos de projetos v1](contracts/project-manifest-audit-v1.md)
+- [Gate do auditor de manifestos](acceptance/project-manifest-audit-gate-20261202.md)
 
 ## Writers
 
