@@ -5,7 +5,7 @@
   "target": "asa-slim",
   "writes_to_asa_core": false,
   "writes_to_slim_storage": false,
-  "generated_at": "2026-12-02T13:21:45.788Z",
+  "generated_at": "2026-12-02T14:09:26.817Z",
   "status": "READY_FOR_CONTRACT",
   "findings": [],
   "summary": {
@@ -14,6 +14,627 @@
     "traceability_actions": 9,
     "wave_bindings": 4,
     "finding_count": 0
+  },
+  "records": {
+    "dependencies": {
+      "schema_version": "0.1",
+      "dependencies": [
+        {
+          "dependency_id": "DEP-20261021-001",
+          "source_ref": "phase:F5.2",
+          "target_ref": "phase:F5.3",
+          "dependency_type": "REQUIRES",
+          "status": "RESOLVED",
+          "scope": "A F5.3 depende da aprovação documental da F5.2.",
+          "wave_context_source": "ASA",
+          "wave_context_target": "ASA",
+          "valid_from": "2026-10-20T20:16:23Z",
+          "valid_to": "2026-10-20T20:16:23Z",
+          "transition_reason": "F5.2 aceita pela DEC-20261020-003.",
+          "idempotency_key": "dependency:phase-F5.2:phase-F5.3:v1",
+          "source_event_id": "EVT-20261020-F52-ACCEPTED",
+          "created_at": "2026-10-21T14:30:00Z",
+          "updated_at": "2026-10-21T14:30:00Z",
+          "evidence_paths": [
+            "projects/asa-wcc/1-Documentacao/Modelagem/contrato-dependencias-f5.3-2026-10-20.md",
+            "projects/asa-wcc/1-Documentacao/Decisoes/DEC-20261020-003-aceite-f52.md"
+          ]
+        }
+      ]
+    },
+    "traceability": {
+      "schema_version": "1.0",
+      "document_id": "TRACE-CORE-GOVERNANCE-20260813-001",
+      "project_id": "core_governance",
+      "wbs_root": "2.5.11",
+      "status": "EM_ANALISE",
+      "purpose": "Relacionar projeto, WBS, tickets, tasks e evidências sem duplicar suas fontes autoritativas.",
+      "authorities": {
+        "project": "projects/core_governance/manifest.json",
+        "wbs": "projects/core_governance/wbs.md",
+        "tickets": "dev-desk/blackboard.md",
+        "tasks": "registry/global/tarefas_core.json",
+        "evidence": "projects/core_governance/analises/"
+      },
+      "rules": [
+        "Este arquivo é uma relação de rastreabilidade; não substitui nenhuma fonte autoritativa.",
+        "task_ids deve conter somente IDs existentes em registry/global/tarefas_core.json.",
+        "Um ticket pode estar relacionado a várias tasks.",
+        "Uma task pode atender mais de um ticket quando isso for explicitamente registrado.",
+        "Ausência de task_ids significa que o ticket ainda não foi convertido em execução formal.",
+        "O validador deve detectar referências inexistentes e divergências, mas não corrigir fontes automaticamente."
+      ],
+      "items": [
+        {
+          "ticket_id": "TICKET-20261001-001",
+          "summary": "Normalizar retorno da pesquisa DOU e validar wave com achado relevante",
+          "wbs_id": null,
+          "task_ids": [
+            "20261001001"
+          ],
+          "blocking": false,
+          "status": "EM_ANALISE",
+          "evidence_paths": [
+            "scripts/governance-api-test.ps1",
+            "dev-desk/dev-docs/kanban.html",
+            "projects/core_governance_analysis/general/subprojects/wave-2026.09"
+          ],
+          "analysis_status": "EM_EXECUCAO",
+          "analysis_note": "Ticket aberto para separar conclusao operacional, aviso tecnico e falha real e conduzir teste controlado da wave.",
+          "last_reviewed_at": "2026-10-01T00:00:00Z"
+        },
+        {
+          "ticket_id": "TICKET-20260813-001",
+          "summary": "Corrigir falso positivo de duplicidade no validador federado",
+          "wbs_id": "2.5.11.4",
+          "task_ids": [
+            "20260929003"
+          ],
+          "blocking": true,
+          "status": "RESOLVIDO",
+          "evidence_paths": [
+            "scripts/validate-tasklists.ps1",
+            "registry/global/tarefas_core.json",
+            "registry/master_tasklist.json",
+            "registry/time_tracking.json"
+          ],
+          "analysis_status": "IMPLEMENTADO_VALIDADO",
+          "analysis_note": "Validação final concluída após a correção do validador: validate-tasklists.ps1 passou com 105 tasks e 105 IDs únicos; fontes global e master foram tratadas separadamente; a conferência do time_tracking não encontrou referências desconhecidas; last_sync_status=SUCCESS. O falso positivo entre fonte autoritativa e master derivado está resolvido.",
+          "last_reviewed_at": "2026-09-29T14:55:26Z"
+        },
+        {
+          "ticket_id": "TICKET-20260813-002",
+          "summary": "Harmonizar os protocolos do ciclo de governança",
+          "wbs_id": "2.5.11.3",
+          "task_ids": [
+            "20260929004"
+          ],
+          "blocking": false,
+          "status": "RESOLVIDO",
+          "evidence_paths": [
+            "governance/config/verbs.json",
+            "governance/protocolos/pausa-sistema.md",
+            "governance/governance-control.md",
+            "dev-desk/dev-docs/manual_tecnico_v1_1.md"
+          ],
+          "analysis_status": "IMPLEMENTADO_VALIDADO",
+          "analysis_note": "Harmonização concluída e revisada: governance/config/verbs.json e os protocolos distinguem governance:pausa, governance:parar, governance:resume e governance:retomar; aliases inconsistentes foram removidos; a validação confirmou a task concluída e não há dispatcher dependente de alias legado. Fechamento documental realizado sem nova alteração de comportamento.",
+          "last_reviewed_at": "2026-09-29T14:59:36Z"
+        },
+        {
+          "ticket_id": "TICKET-20260813-003",
+          "summary": "Definir o papel do estado de sessão e dos snapshots",
+          "wbs_id": "2.5.11.2",
+          "task_ids": [
+            "20260904001"
+          ],
+          "blocking": false,
+          "status": "RESOLVIDO",
+          "evidence_paths": [
+            "registry/session-state.json",
+            "registry/time_tracking.json",
+            "registry/task_details.json",
+            "registry/governance-log.json",
+            "dev-desk/dev-memories/last_session.md",
+            "projects/core_governance_analysis/general/subprojects/wave-2026.02/contract-operational.md",
+            "projects/core_governance_analysis/general/subprojects/wave-2026.02/evidence/2026-09-04-ticket-20260813-003-objetos-teste-pse.md",
+            "projects/core_governance_analysis/general/subprojects/wave-2026.02/evidence/2026-09-09-sandbox-state.md"
+          ],
+          "analysis_status": "TRATADO_TASK_CONCLUIDA",
+          "analysis_note": "A task 20260904001 foi concluida; o contrato operacional definiu session-state.json como fonte canonica da continuidade, time_tracking.json como fonte da execucao temporal, last_session.md e snapshots como derivados narrativos e governance-log.json como historico auditavel. O PSE compara as fontes, alerta sobre diferencas explicaveis e nao autocorrige. O parecer humano foi APROVADO e a wave-2026.02 foi encerrada documentalmente sem promocao.",
+          "last_reviewed_at": "2026-09-29T13:56:00Z"
+        },
+        {
+          "ticket_id": "TICKET-20260813-004",
+          "summary": "Criar conferência unificada pós-operação dos painéis",
+          "wbs_id": "2.5.11.5",
+          "task_ids": [
+            "20260929005"
+          ],
+          "blocking": true,
+          "status": "RESOLVIDO",
+          "evidence_paths": [
+            "dev-desk/dev-docs/kanban.html",
+            "dev-desk/dev-docs/ki_viewer.html"
+          ],
+          "analysis_status": "IMPLEMENTADO_VALIDADO",
+          "analysis_note": "A task 20260929005 integrou o gate PAINEL ao kanban.html, manteve o ki_viewer.html como consumidor do mesmo gate e criou o protocolo conferencia-pos-operacao-paineis.md. A conferencia e somente leitura, classifica LIBERADO, ALERTA ou BLOQUEADO e encaminha achados sem autocorrecao silenciosa. Validacao do gate executada com validator_exit 0; o estado atual e ALERTA_REFERENCIA por evidencia ausente, sem bloqueios.",
+          "last_reviewed_at": "2026-09-29T14:10:16Z"
+        },
+        {
+          "ticket_id": "TICKET-20260813-005",
+          "summary": "Atualizar o manifesto de reconstrução e o contexto do ASA-Core",
+          "wbs_id": "2.5.11.6",
+          "task_ids": [
+            "20260929006"
+          ],
+          "blocking": true,
+          "status": "RESOLVIDO",
+          "evidence_paths": [
+            "dev-desk/dev-docs/bootstrapper_manifest.md",
+            ".asa_context"
+          ],
+          "analysis_status": "IMPLEMENTADO_VALIDADO",
+          "analysis_note": "A task 20260929006 atualizou bootstrapper_manifest.md e .asa_context para a topologia vigente, fontes autoritativas, derivados, scripts canonicos, ordem de restauracao, backup, rollback e limites de promocao. Os dois arquivos foram validados em UTF-8 sem BOM; session-state e tasklists foram validados com sucesso e o sync federado foi concluido.",
+          "last_reviewed_at": "2026-09-29T14:26:00Z"
+        },
+        {
+          "ticket_id": "TICKET-20260813-006",
+          "summary": "Reformar o Protocolo de Sincronização de Estado",
+          "wbs_id": "2.5.11.2",
+          "task_ids": [
+            "20260813003"
+          ],
+          "blocking": true,
+          "status": "RESOLVIDO",
+          "evidence_paths": [
+            "governance/protocolos/pse.md",
+            "governance/protocolos/pausa-sistema.md"
+          ],
+          "analysis_status": "TRATADO_TASK_CONCLUIDA",
+          "analysis_note": "A task 20260813003 reformou e canonizou o PSE. O protocolo define fontes, ordem de leitura, classificações, salvaguarda de contexto, detecção de drift, bloqueio de retomada e sync obrigatório. A pausa-sistema.md está alinhada; resume-session.ps1 valida session-state, registra falha de sync como RESUME_SYNC_FAILED e preserva a sessão ATIVO. Todas as evidências declaradas existem e as validações atuais passaram.",
+          "last_reviewed_at": "2026-09-29T14:45:00Z"
+        },
+        {
+          "ticket_id": "TICKET-20260813-007",
+          "summary": "Criar sandbox replicável e isolada",
+          "wbs_id": "2.5.11.7",
+          "task_ids": [
+            "20260929007"
+          ],
+          "blocking": true,
+          "status": "RESOLVIDO",
+          "evidence_paths": [
+            ".sandbox/core-governance-replicable-20260929/MANIFEST.json",
+            ".sandbox/core-governance-replicable-20260929/README.md",
+            ".sandbox/core-governance-replicable-20260929/scripts/validate-sandbox.ps1",
+            ".sandbox/core-governance-replicable-20260929/registry/"
+          ],
+          "analysis_status": "IMPLEMENTADO_VALIDADO",
+          "analysis_note": "Sandbox canonica implementada em .sandbox/core-governance-replicable-20260929. MANIFEST.json define raiz remapeavel, fontes de autoridade, fixtures, politica SANDBOX_ONLY e promotion_authorized=false. O validador somente-leitura retornou PASS para 6 fixtures; comparacao SHA256 antes/depois nao encontrou diferencas nas fontes reais. Restauração permanece manual e a promocao nao foi autorizada.",
+          "last_reviewed_at": "2026-09-29T14:49:48Z"
+        },
+        {
+          "ticket_id": "TICKET-20260813-008",
+          "summary": "Criar ADR, protocolo e convenção de rastreabilidade WBS x tasks/tickets/cards",
+          "wbs_id": "2.5.11.8.1",
+          "task_ids": [
+            "20260813002",
+            "20260910001",
+            "20260910003",
+            "20260910004"
+          ],
+          "blocking": true,
+          "status": "RESOLVIDO",
+          "evidence_paths": [
+            "projects/core_governance/registro-decisoes.md",
+            "projects/core_governance/wbs.md",
+            "governance/adrs/ADR-085.md",
+            "scripts/validate-traceability.ps1",
+            "scripts/run-traceability-gate.ps1",
+            "dev-desk/blackboard.md"
+          ],
+          "analysis_status": "RECONCILIADO_DOCUMENTALMENTE",
+          "analysis_note": "Revisão de retomada concluída. As quatro tasks vinculadas estão CONCLUIDO; a ADR-085 está ACEITA; o blackboard já registra este ticket como RESOLVIDO desde 11/09/2026; o gate ASSOCIACAO executou em modo somente-leitura com validator_exit=0 e sem bloqueios. Permanece um alerta não bloqueante de evidência histórica ausente em caminho externo de backup, pertencente a outro item do índice, não às evidências deste ticket.",
+          "last_reviewed_at": "2026-09-29T17:54:59Z"
+        },
+        {
+          "ticket_id": "TICKET-20260910-002",
+          "summary": "Projetar manual operacional de federação de tickets, waves e versionamento",
+          "wbs_id": "2.5.11.8.5",
+          "task_ids": [
+            "20260910005"
+          ],
+          "blocking": false,
+          "status": "RESOLVIDO",
+          "evidence_paths": [
+            "governance/protocolos/manual-federacao-tickets-waves-versionamento.md",
+            "governance/adrs/ADR-085.md",
+            "projects/core_governance/analises/planos-e-handoffs/contrato-rastreabilidade-wbs-tickets-tasks-20260909.md",
+            "scripts/validate-traceability.ps1",
+            "scripts/run-traceability-gate.ps1"
+          ],
+          "analysis_status": "IMPLEMENTADO_VALIDADO",
+          "analysis_note": "Manual operacional revisado e publicado. O cabeçalho documental foi alinhado de EM_ELABORACAO para PUBLICADO; a task 20260910005 está CONCLUIDO; o blackboard registra o ticket como RESOLVIDO; o gate ASSOCIACAO executou em modo somente-leitura com validator_exit=0 e sem bloqueios. Permanece o mesmo alerta não bloqueante de evidência histórica externa ausente, fora das evidências específicas deste ticket.",
+          "last_reviewed_at": "2026-09-29T18:06:31Z"
+        },
+        {
+          "ticket_id": "TICKET-20260911-001",
+          "summary": "Consolidar e validar o motor de atualização do ASA-Core",
+          "wbs_id": "2.5.11.8.6",
+          "task_ids": [
+            "20260911001"
+          ],
+          "blocking": false,
+          "status": "RESOLVIDO",
+          "evidence_paths": [
+            "projects/core_governance_analysis/general/subprojects/wave-2026.07/documents/motor-contract-v0.1.md",
+            "projects/core_governance_analysis/general/subprojects/wave-2026.07/evidence/motor-executor-test-20260911.md",
+            "projects/core_governance_analysis/general/subprojects/wave-2026.07/promotion-package-v0.1.3/promotion-manifest-v0.1.3.json",
+            "runtime/update-engine/motor-executor.ps1"
+          ]
+        },
+        {
+          "ticket_id": "TICKET-20260911-002",
+          "summary": "Inventariar e reconciliar estados de tickets e waves e enriquecer visão operacional",
+          "wbs_id": "2.5.11.9",
+          "task_ids": [
+            "20260911002"
+          ],
+          "blocking": true,
+          "status": "RESOLVIDO",
+          "evidence_paths": [
+            "dev-desk/blackboard.md",
+            "registry/projects/core_governance/rastreabilidade-tickets-tasks.json",
+            "dev-desk/dev-docs/blackboard_tickets.html"
+          ]
+        },
+        {
+          "ticket_id": "TICKET-20260911-003",
+          "summary": "Promover oficialmente o motor de atualização do ASA-Core",
+          "wbs_id": "2.5.11.8.7",
+          "task_ids": [
+            "20260911003"
+          ],
+          "blocking": false,
+          "status": "RESOLVIDO",
+          "evidence_paths": [
+            "projects/core_governance_analysis/general/subprojects/wave-2026.07/promotion-package-v0.1.3/promotion-manifest-v0.1.3.json",
+            "runtime/update-engine/promote-official.ps1",
+            "runtime/update-engine/motor-executor.ps1",
+            "C:/Users/sandro.terra/AppData/Local/asa-bkp/BAK-20260911163227322/backup-manifest.json"
+          ]
+        },
+        {
+          "ticket_id": "TICKET-20261020-005",
+          "summary": "Cardinalidade e vinculacao entre tickets, tasks e waves",
+          "wbs_id": null,
+          "task_ids": [
+            "20261019002",
+            "20261026002"
+          ],
+          "blocking": false,
+          "status": "RESOLVIDO",
+          "evidence_paths": [
+            "projects/core_governance/analises/planos-e-handoffs/matriz-cardinalidade-ticket-task-wave-2026-10-20.md",
+            "projects/core_governance/analises/schemas-e-compatibilidade/schema-wave-bindings-v0.1-20261020.json",
+            "registry/projects/core_governance/wave_bindings.json",
+            "projects/core_governance_analysis/general/subprojects/wave-2026.10/wave-manifest.json",
+            "projects/core_governance_analysis/general/subprojects/wave-2026.11/wave-manifest.json"
+          ],
+          "analysis_status": "IMPLEMENTADO_VALIDADO",
+          "analysis_note": "Escopo original da F4.3 validado; evolução asa-traceability em andamento na wave-2026.11, com binding PLANNING e promoção condicionada ao gate F0.",
+          "last_reviewed_at": "2026-10-26T12:34:03Z"
+        },
+        {
+          "ticket_id": "TICKET-20261119-001",
+          "summary": "Criar camada própria de observabilidade e diagnóstico do ASA",
+          "wbs_id": null,
+          "task_ids": [],
+          "blocking": false,
+          "status": "ABERTO",
+          "evidence_paths": [
+            "projects/core_governance/1-Documentacao/Planejamento/ticket-asa-observability-2026-11-19.md",
+            "dev-desk/blackboard.md"
+          ],
+          "analysis_status": "PLANEJADO",
+          "analysis_note": "Ticket transversal relacionado ao TICKET-20261112-001. Deve fornecer contrato e instrumentacao minima para diagnosticar writers, gateway e sync, sem alterar a prioridade da task 20261119001 e sem introduzir integracoes externas. Requisito evolutivo acrescentado: identificar a primeira divergencia, categorizar causa raiz, separar sintomas e fatores contribuintes e acompanhar validacao sem autocorrecao silenciosa.",
+          "last_reviewed_at": "2026-11-26T14:15:00-03:00"
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "2.5.11.1",
+          "title": "Baseline do estado atual",
+          "parent_wbs_id": "2.5.11",
+          "task_ids": [
+            "20260813001"
+          ],
+          "ticket_ids": [],
+          "status": "CONCLUIDO",
+          "objective": "Consolidar tasks, fontes de verdade, tickets, evidências e divergências conhecidas.",
+          "deliverables": [
+            "projects/core_governance/analises/baseline-estado-atual-20260813.md"
+          ],
+          "acceptance_criteria": [
+            "Tasks do projeto classificadas sem reclassificação automática.",
+            "Fontes autoritativas e derivadas identificadas.",
+            "Tickets e evidências mapeados.",
+            "Divergências conhecidas registradas para decisão posterior."
+          ]
+        },
+        {
+          "action_id": "2.5.11.8.1",
+          "title": "Contrato de rastreabilidade por ação do WBS",
+          "parent_wbs_id": "2.5.11.8",
+          "task_ids": [
+            "20260813002"
+          ],
+          "ticket_ids": [
+            "TICKET-20260813-008"
+          ],
+          "status": "CONCLUIDO",
+          "objective": "Definir JSON canônico, schemas, Markdown complementar e regras de validação e sincronização.",
+          "deliverables": [
+            "governance/adrs/ADR-085.md",
+            "projects/core_governance_analysis/general/subprojects/wave-2026.03/documents/contract-rastreabilidade-v0.3.md",
+            "projects/core_governance_analysis/general/subprojects/wave-2026.03/documents/schema-rastreabilidade-v0.3.json",
+            "projects/core_governance_analysis/general/subprojects/wave-2026.03/documents/semantic-rules-v0.3.md",
+            "projects/core_governance_analysis/general/subprojects/wave-2026.03/evidence/gates-run-20260910.md",
+            "scripts/validate-traceability.ps1",
+            "scripts/run-traceability-gate.ps1",
+            "dev-desk/dev-docs/ki_viewer.html"
+          ],
+          "acceptance_criteria": [
+            "ADR e protocolo definidos.",
+            "Modelos de rastreabilidade aprovados.",
+            "Regras de sincronização e auditoria especificadas."
+          ]
+        },
+        {
+          "action_id": "2.5.11.2",
+          "title": "Reforma do Protocolo de Sincronização de Estado",
+          "parent_wbs_id": "2.5.11",
+          "task_ids": [
+            "20260813003"
+          ],
+          "ticket_ids": [
+            "TICKET-20260813-006"
+          ],
+          "status": "PLANEJADO",
+          "objective": "Definir o contrato mínimo de coerência entre sessão, tasks, blocos, fontes federadas, painéis, sync e Daily.",
+          "deliverables": [],
+          "acceptance_criteria": [
+            "Ordem de leitura e fontes autoritativas definidas.",
+            "Critérios de drift e divergência definidos.",
+            "Fronteiras entre pausa, retomada, parada e fechamento do dia definidas.",
+            "Papel do check core e dos painéis definido.",
+            "Nenhuma alteração automática de fontes sem confirmação explícita."
+          ]
+        },
+        {
+          "action_id": "2.5.11.8.2",
+          "title": "Pacote de aplicação controlada e rollback por wave",
+          "parent_wbs_id": "2.5.11.8",
+          "task_ids": [
+            "20260910001"
+          ],
+          "ticket_ids": [
+            "TICKET-20260813-008"
+          ],
+          "status": "CONCLUIDO",
+          "objective": "Implementar a aplicação controlada de objetos aprovados por wave, com manifesto, preflight, backups, hashes, rollback e validação pós-promoção.",
+          "deliverables": [],
+          "acceptance_criteria": [
+            "apply-manifest definido e validado.",
+            "Preflight e backup obrigatórios.",
+            "Aplicação orientada por caminhos e hashes.",
+            "Rollback documentado e testado.",
+            "Validação pós-promoção registrada.",
+            "Nenhuma aplicação sem aprovação explícita."
+          ]
+        },
+        {
+          "action_id": "2.5.11.8.3",
+          "title": "Prontidão produtiva e integração do painel",
+          "parent_wbs_id": "2.5.11.8",
+          "task_ids": [
+            "20260910003"
+          ],
+          "ticket_ids": [
+            "TICKET-20260813-008"
+          ],
+          "status": "CONCLUIDO",
+          "objective": "Completar o fluxo controlado em sandbox e integrar a rastreabilidade de tickets e waves ao painel.",
+          "deliverables": [
+            "projects/core_governance_analysis/general/subprojects/wave-2026.05"
+          ],
+          "acceptance_criteria": [
+            "Ciclo controlado validado.",
+            "Painel de Tickets e Waves testado.",
+            "Promoção produtiva permanece separada."
+          ]
+        },
+        {
+          "action_id": "2.5.11.8.4",
+          "title": "Promoção produtiva piloto",
+          "parent_wbs_id": "2.5.11.8",
+          "task_ids": [
+            "20260910004"
+          ],
+          "ticket_ids": [
+            "TICKET-20260813-008"
+          ],
+          "status": "PLANEJADO",
+          "objective": "Preparar e executar uma promoção produtiva piloto com alvo, gates, backup, rollback e pós-validação.",
+          "deliverables": [
+            "projects/core_governance_analysis/general/subprojects/wave-2026.06"
+          ],
+          "acceptance_criteria": [
+            "Alvo autorizado.",
+            "Preflight produtivo liberado.",
+            "Backup e rollback confirmados.",
+            "Pós-validação registrada.",
+            "Nenhuma promoção sem aprovação explícita."
+          ]
+        },
+        {
+          "action_id": "2.5.11.8.5",
+          "title": "Manual de federação de tickets, waves e versionamento",
+          "parent_wbs_id": "2.5.11.8",
+          "task_ids": [
+            "20260910005"
+          ],
+          "ticket_ids": [
+            "TICKET-20260910-002"
+          ],
+          "status": "PLANEJADO",
+          "objective": "Projetar e documentar o ciclo operacional de tickets, tasks, WBS, waves, pacotes de promoção, aprovação, rollback e versionamento do ASA-Core.",
+          "deliverables": [
+            "governance/protocolos/manual-federacao-tickets-waves-versionamento.md"
+          ],
+          "acceptance_criteria": [
+            "Manual cobre o ciclo completo e seus papéis.",
+            "Fontes autoritativas e derivados estão identificados.",
+            "Relação ticket-task-wave-pacote está definida.",
+            "Aprovação, promoção e rollback estão separados.",
+            "Manual não cria autoridade concorrente nem autoriza promoção automática."
+          ]
+        },
+        {
+          "action_id": "2.5.11.8.6",
+          "title": "Consolidação do motor de atualização",
+          "parent_wbs_id": "2.5.11.8",
+          "task_ids": [
+            "20260911001"
+          ],
+          "ticket_ids": [
+            "TICKET-20260911-001"
+          ],
+          "status": "PLANEJADO",
+          "objective": "Consolidar a primeira implementação controlada por wave em um motor reutilizável, com contrato, diagnóstico, idempotência, logs, backup, rollback e preparação para futura integração ao bootstrapper.",
+          "deliverables": [
+            "governance/protocolos/manual-federacao-tickets-waves-versionamento.md",
+            "projects/core_governance_analysis/general/subprojects/wave-2026.07"
+          ],
+          "acceptance_criteria": [
+            "Contrato interno definido.",
+            "Execução idempotente e orientada por manifesto.",
+            "Preflight, backup, rollback e pós-validação preservados.",
+            "Falhas e logs testados em sandbox.",
+            "Nenhuma promoção produtiva automática.",
+            "Integração futura ao bootstrapper explicitamente delimitada."
+          ]
+        },
+        {
+          "action_id": "2.5.11.9",
+          "title": "Controle federado de estados de tickets e waves",
+          "parent_wbs_id": "2.5.11",
+          "task_ids": [
+            "20260911002"
+          ],
+          "ticket_ids": [
+            "TICKET-20260911-002"
+          ],
+          "status": "PLANEJADO",
+          "objective": "Criar snapshot, matriz e reconciliação auditável dos estados e exibir relações ticket-task-WBS-wave no painel.",
+          "deliverables": [
+            "projects/core_governance_analysis/general/subprojects/wave-2026.08",
+            "dev-desk/dev-docs/blackboard_tickets.html"
+          ],
+          "acceptance_criteria": [
+            "Snapshot inicial registrado.",
+            "Fontes e estados separados.",
+            "Drift diagnosticado sem autocorreção silenciosa.",
+            "Reconciliação confirmada e auditável.",
+            "Relações ticket-task-WBS-wave exibidas.",
+            "Badges, filtros e paginação testados."
+          ]
+        }
+      ],
+      "validation": {
+        "unlinked_ticket_policy": "WARNING",
+        "missing_task_policy": "ERROR",
+        "invalid_wbs_policy": "ERROR",
+        "status_conflict_policy": "WARNING",
+        "read_only": true
+      }
+    },
+    "wave_bindings": {
+      "schema_version": "0.1",
+      "wave_bindings": [
+        {
+          "binding_id": "WB-20261020-001",
+          "task_id": "20261019002",
+          "wave_id": "wave-2026.10",
+          "status": "HISTORICAL",
+          "relation_type": "HISTORICAL",
+          "scope": "F4.3 - consulta historica de tasks vinculadas e modelagem do vinculo task-wave",
+          "valid_from": "2026-10-20T16:00:00-03:00",
+          "valid_to": "2026-10-20T16:14:00-03:00",
+          "transition_reason": "F4 concluída e validada integralmente; execução encerrada e vigência histórica preservada. Nenhuma promoção produtiva foi executada.",
+          "idempotency_key": "wave-binding:20261019002:wave-2026.10:F4.3:v1",
+          "source_event_id": "EVT-20261020-WAVE-001",
+          "evidence_paths": [
+            "projects/asa-wcc/1-Documentacao/Requisitos/contrato-painel-comandos-f4.3-2026-10-20.md",
+            "projects/core_governance/analises/planos-e-handoffs/matriz-cardinalidade-ticket-task-wave-2026-10-20.md",
+            "projects/core_governance_analysis/general/subprojects/wave-2026.10/wave-manifest.json"
+          ],
+          "created_at": "2026-10-20T16:00:00-03:00",
+          "updated_at": "2026-10-20T16:14:00-03:00"
+        },
+        {
+          "binding_id": "WB-20261026-001",
+          "task_id": "20261026002",
+          "wave_id": "wave-2026.11",
+          "status": "HISTORICAL",
+          "relation_type": "HISTORICAL",
+          "scope": "MVP de rastreabilidade entre ticket, task e wave",
+          "valid_from": "2026-10-26T09:31:14-03:00",
+          "valid_to": "2026-10-26T10:44:33-03:00",
+          "transition_reason": "Reconciliacao do vinculo inicial F0; WB-20261026-002 permanece como vinculo vigente da F3.",
+          "idempotency_key": "wave-binding:20261026002:wave-2026.11:F0:v1",
+          "source_event_id": "EVT-20261026-TRACEABILITY-001",
+          "created_at": "2026-10-26T09:31:14-03:00",
+          "updated_at": "2026-10-26T10:44:33-03:00"
+        },
+        {
+          "binding_id": "WB-20261026-002",
+          "task_id": "20261026002",
+          "wave_id": "wave-2026.11",
+          "status": "ACTIVE",
+          "relation_type": "EXECUTION",
+          "scope": "asa-traceability:F3",
+          "valid_from": "2026-10-26T10:40:03-03:00",
+          "valid_to": null,
+          "transition_reason": "Promoção controlada após validação do preflight",
+          "idempotency_key": "wcc:f3:real-preview:f4d009bb-5c7c-4f83-a9ee-b25332a93a8c",
+          "source_event_id": "wcc-f3-preview-20261026103620",
+          "created_at": "2026-10-26T10:40:03-03:00",
+          "updated_at": "2026-11-03T20:26:55.505Z"
+        },
+        {
+          "binding_id": "WB-20261116-001",
+          "task_id": "20261109001",
+          "wave_id": "wave-2026.12",
+          "status": "ACTIVE",
+          "relation_type": "EXECUTION",
+          "scope": "asa-wcc:wave-2026.12",
+          "valid_from": "2026-11-16T17:43:36-03:00",
+          "valid_to": null,
+          "transition_reason": "Promo??o controlada autorizada da wave 2026.12",
+          "idempotency_key": "wave-binding:20261109001:wave-2026.12:planning-v1",
+          "source_event_id": "W12-BINDING-20261116-001",
+          "created_at": "2026-11-16T17:43:36-03:00",
+          "updated_at": "2026-11-16T20:49:46.529Z"
+        }
+      ]
+    }
+  },
+  "presentation": {
+    "encoding": "UTF-8",
+    "repaired_mojibake_strings": 68,
+    "source_unchanged": true
   },
   "source_refs": [
     "registry/projects/core_governance/dependencies.json",

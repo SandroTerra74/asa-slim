@@ -6,6 +6,7 @@ const { ApontamentoRepository } = require('../objects/apontamento/apontamento-re
 const { TaskRepository } = require('../objects/task/task-repository');
 const { ProjectionQueryService } = require('../projections/projection-query-service');
 const { ProjectQueryService } = require('../queries/project-query-service');
+const { GovernanceQueryService } = require('../queries/governance-query-service');
 const { RegisterApontamentoWriter } = require('../writers/register-apontamento-writer');
 const { UpdateApontamentoWriter } = require('../writers/update-apontamento-writer');
 const { InactivateApontamentoWriter } = require('../writers/inactivate-apontamento-writer');
@@ -36,6 +37,7 @@ const webDaily = path.resolve(__dirname, '../web/daily.html');
 const webKiViewer = path.resolve(__dirname, '../web/ki-viewer.html');
 const webReports = path.resolve(__dirname, '../web/reports.html');
 const webProjects = path.resolve(__dirname, '../web/projects.html');
+const webGovernance = path.resolve(__dirname, '../web/governance.html');
 const webApontamentos = path.resolve(__dirname, '../web/apontamentos.html');
 const webApontamentoEditar = path.resolve(__dirname, '../web/apontamentos-editar.html');
 const webApontamentoInativar = path.resolve(__dirname, '../web/apontamentos-inativar.html');
@@ -44,6 +46,7 @@ const store = new SqliteWasmStore();
 let apontamentos;
 let projectionQuery;
 let projectQuery;
+let governanceQuery;
 let registerApontamento;
 let updateApontamento;
 let inactivateApontamento;
@@ -123,6 +126,12 @@ async function handler(request, response) {
       response.end(page);
       return;
     }
+    if (request.method === 'GET' && url.pathname === '/governance') {
+      const page = fs.readFileSync(webGovernance, 'utf8');
+      response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': Buffer.byteLength(page) });
+      response.end(page);
+      return;
+    }
     if (request.method === 'GET' && url.pathname === '/apontamentos') {
       const page = fs.readFileSync(webApontamentos, 'utf8');
       response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': Buffer.byteLength(page) });
@@ -156,6 +165,9 @@ async function handler(request, response) {
     if (request.method === 'GET' && url.pathname === '/api/projects') {
       const limitParam = url.searchParams.get('limit');
       return sendJson(response, 200, projectQuery.query({ status: url.searchParams.get('status') || null, reconciliacao_status: url.searchParams.get('reconciliacao_status') || null, limit: limitParam ? Number(limitParam) : 100 }));
+    }
+    if (request.method === 'GET' && url.pathname === '/api/governance') {
+      return sendJson(response, 200, governanceQuery.query());
     }
     if (request.method === 'GET' && url.pathname === '/api/projections/kanban') {
       const limitParam = url.searchParams.get('limit');
@@ -286,6 +298,7 @@ async function main() {
   const tasks = new TaskRepository(store);
   projectionQuery = new ProjectionQueryService(store);
   projectQuery = new ProjectQueryService(store);
+  governanceQuery = new GovernanceQueryService();
   registerApontamento = new RegisterApontamentoWriter({ store, repository: apontamentos });
   updateApontamento = new UpdateApontamentoWriter({ store, repository: apontamentos });
   inactivateApontamento = new InactivateApontamentoWriter({ store, repository: apontamentos });
