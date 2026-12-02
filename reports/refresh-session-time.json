@@ -1,0 +1,51 @@
+{
+  "schema": "asa-slim.refresh-session-time.v1",
+  "operation_id": "session-time-refresh-20261202-002",
+  "mode": "CONTROLLED_REFRESH",
+  "status": "COMMITTED",
+  "persisted": true,
+  "source_refs": [
+    "asa-core.registry.session-state",
+    "asa-core.registry.time_tracking"
+  ],
+  "target": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\data\\asa-slim.sqlite",
+  "writes_to_asa_core": false,
+  "backup": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\data\\backups\\session-time-refresh-20261202-002.sqlite",
+  "summary": {
+    "session_count": 1,
+    "block_count": 1,
+    "synchronized_stale_blocks": 1,
+    "preserved_previous_blocks": true,
+    "replay_count": 0
+  },
+  "refreshed_session": {
+    "id": "SESSION-CURRENT",
+    "id_origem": "registry/session-state.json",
+    "schema_version": "1.0.0",
+    "timestamp": "2026-12-02T16:48:50Z",
+    "estado": "ATIVO",
+    "resumo": "Task 20261201001 aberta com o bloco TT-20261202-002 pelo fluxo operacional.",
+    "pendencias": [
+      "Retomar a task 20261201001 somente quando necessario; validar proximo objeto do slim."
+    ],
+    "task_ativa": "20261201001",
+    "snapshot": "20261202T144402_session.md",
+    "encoding": "UTF-8-no-BOM",
+    "origem": "asa-core.registry.session-state"
+  },
+  "refreshed_block": {
+    "id": "TT-20261202-002",
+    "id_origem": "TT-20261202-002",
+    "task_id": "20261201001",
+    "projeto": "asa_core_slim",
+    "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+    "data": "02/12/2026",
+    "inicio": "02/12/2026 13:48",
+    "fim": null,
+    "status": "EM_ANDAMENTO",
+    "duracao_horas": null,
+    "observacao": "Continuidade da task asa_core_slim após validação da consulta persistida de core_governance.",
+    "origem": "asa-core.registry.time_tracking"
+  },
+  "generated_at": "2026-12-02T17:43:37.777Z"
+}

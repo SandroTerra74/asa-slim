@@ -1,0 +1,116 @@
+{
+  "schema": "asa-slim.reconcile-session-time-alignment.v1",
+  "mode": "READ_ONLY_DRY_RUN",
+  "operation_id": "session-time-alignment-20261202-001",
+  "persisted": false,
+  "status": "READY_FOR_GATE",
+  "source_refs": [
+    "sessions",
+    "tasks",
+    "time_blocks"
+  ],
+  "summary": {
+    "sessions": 1,
+    "tasks": 272,
+    "time_blocks": 477,
+    "active_blocks": 1,
+    "findings": 0,
+    "observations": 2
+  },
+  "findings": [],
+  "observations": [
+    {
+      "code": "SESSION_SOURCE",
+      "id": "SESSION-CURRENT",
+      "estado": "ATIVO",
+      "task_ativa": "20261201001",
+      "snapshot": "20261202T144402_session.md"
+    },
+    {
+      "code": "CANONICAL_COMPARISON",
+      "canonical_session": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\session-state.json",
+      "canonical_active_block_id": "TT-20261202-002",
+      "slim_active_block_id": "TT-20261202-002"
+    }
+  ],
+  "session": {
+    "id": "SESSION-CURRENT",
+    "id_origem": "registry/session-state.json",
+    "schema_version": "1.0.0",
+    "timestamp": "2026-12-02T16:48:50Z",
+    "estado": "ATIVO",
+    "resumo": "Task 20261201001 aberta com o bloco TT-20261202-002 pelo fluxo operacional.",
+    "pendencias": "[\"Retomar a task 20261201001 somente quando necessario; validar proximo objeto do slim.\"]",
+    "task_ativa": "20261201001",
+    "snapshot": "20261202T144402_session.md",
+    "encoding": "UTF-8-no-BOM",
+    "origem": "asa-core.registry.session-state"
+  },
+  "active_task": {
+    "id": "20261201001",
+    "id_origem": "20261201001",
+    "projeto": "asa_core_slim",
+    "descricao": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+    "status": "EM_ANDAMENTO",
+    "tipo": "CANONICA",
+    "tipo_fluxo": "NOVA_FUNCIONALIDADE",
+    "continuidade": "TEMPORARIA",
+    "fase": "F0",
+    "gate": "demanda_classificada",
+    "wbs_id": null,
+    "parent_task_id": null,
+    "ticket_ref": null,
+    "data_inclusao": "01/12/2026",
+    "inicio": null,
+    "fim": null,
+    "origem": "asa-core.registry.master_tasklist",
+    "observacao": null,
+    "reconciliacao_status": "NORMALIZADA"
+  },
+  "active_blocks": [
+    {
+      "id": "TT-20261202-002",
+      "id_origem": "TT-20261202-002",
+      "task_id": "20261201001",
+      "projeto": "asa_core_slim",
+      "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+      "data": "02/12/2026",
+      "inicio": "02/12/2026 13:48",
+      "fim": null,
+      "status": "EM_ANDAMENTO",
+      "duracao_horas": null,
+      "observacao": "Continuidade da task asa_core_slim após validação da consulta persistida de core_governance.",
+      "origem": "asa-core.registry.time_tracking"
+    }
+  ],
+  "canonical_session": {
+    "schema_version": "1.0.0",
+    "timestamp": "2026-12-02T16:48:50Z",
+    "estado": "ATIVO",
+    "resumo": "Task 20261201001 aberta com o bloco TT-20261202-002 pelo fluxo operacional.",
+    "pendencias": [
+      "Retomar a task 20261201001 somente quando necessario; validar proximo objeto do slim."
+    ],
+    "task_ativa": "20261201001",
+    "snapshot": "20261202T144402_session.md",
+    "encoding": "UTF-8-no-BOM"
+  },
+  "canonical_active_blocks": [
+    {
+      "id": "TT-20261202-002",
+      "task_id": "20261201001",
+      "projeto": "asa_core_slim",
+      "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+      "data": "02/12/2026",
+      "inicio": "02/12/2026 13:48",
+      "status": "EM_ANDAMENTO",
+      "observacao": "Continuidade da task asa_core_slim após validação da consulta persistida de core_governance."
+    }
+  ],
+  "policy": {
+    "read_only": true,
+    "auto_correction": false,
+    "active_session_requires_one_aligned_open_block": true,
+    "paused_session_requires_no_open_block": true
+  }
+}

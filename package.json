@@ -29,6 +29,8 @@
     "reconcile:governance-waves": "node scripts/reconcile-governance-waves.js",
     "reconcile:tasks": "node scripts/reconcile-tasks.js",
     "reconcile:time-blocks": "node scripts/reconcile-time-blocks.js",
+    "reconcile:session-time": "node scripts/reconcile-session-time-alignment.js",
+    "refresh:session-time": "node scripts/refresh-session-time.js",
     "inventory:projections": "node scripts/inventory-projections.js",
     "validate:projections": "node scripts/validate-projections-gate.js",
     "start": "node src/api/server.js"

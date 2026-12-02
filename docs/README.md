@@ -95,3 +95,4 @@ Este diretório concentra a documentação oficial do projeto.
 - [Gate de autoridade dos waves de governance](acceptance/governance-wave-authority-gate-20261202.md)
 - [Gate de reconciliação das tasks](acceptance/task-reconciliation-gate-20261202.md)
 - [Gate de reconciliação dos time-blocks](acceptance/time-block-reconciliation-gate-20261202.md)
+- [Gate de alinhamento session-time-block](acceptance/session-time-alignment-gate-20261202.md)
