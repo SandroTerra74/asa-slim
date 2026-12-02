@@ -5,6 +5,7 @@ const { SqliteWasmStore } = require('../storage/sqlite-wasm');
 const { ApontamentoRepository } = require('../objects/apontamento/apontamento-repository');
 const { TaskRepository } = require('../objects/task/task-repository');
 const { ProjectionQueryService } = require('../projections/projection-query-service');
+const { ProjectQueryService } = require('../queries/project-query-service');
 const { RegisterApontamentoWriter } = require('../writers/register-apontamento-writer');
 const { UpdateApontamentoWriter } = require('../writers/update-apontamento-writer');
 const { InactivateApontamentoWriter } = require('../writers/inactivate-apontamento-writer');
@@ -41,6 +42,7 @@ const webApontamentoConverter = path.resolve(__dirname, '../web/apontamentos-con
 const store = new SqliteWasmStore();
 let apontamentos;
 let projectionQuery;
+let projectQuery;
 let registerApontamento;
 let updateApontamento;
 let inactivateApontamento;
@@ -143,6 +145,10 @@ async function handler(request, response) {
     }
     if (request.method === 'GET' && url.pathname === '/api/apontamentos') {
       return sendJson(response, 200, { items: store.listApontamentos() });
+    }
+    if (request.method === 'GET' && url.pathname === '/api/projects') {
+      const limitParam = url.searchParams.get('limit');
+      return sendJson(response, 200, projectQuery.query({ status: url.searchParams.get('status') || null, reconciliacao_status: url.searchParams.get('reconciliacao_status') || null, limit: limitParam ? Number(limitParam) : 100 }));
     }
     if (request.method === 'GET' && url.pathname === '/api/projections/kanban') {
       const limitParam = url.searchParams.get('limit');
@@ -272,6 +278,7 @@ async function main() {
   apontamentos = new ApontamentoRepository(store);
   const tasks = new TaskRepository(store);
   projectionQuery = new ProjectionQueryService(store);
+  projectQuery = new ProjectQueryService(store);
   registerApontamento = new RegisterApontamentoWriter({ store, repository: apontamentos });
   updateApontamento = new UpdateApontamentoWriter({ store, repository: apontamentos });
   inactivateApontamento = new InactivateApontamentoWriter({ store, repository: apontamentos });
