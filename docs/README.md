@@ -90,3 +90,4 @@ Este diretório concentra a documentação oficial do projeto.
 - [Gate visual da consulta de Governança](acceptance/governance-query-ui-gate-20261202.md)
 - [Contrato de persistência do domínio governance](contracts/governance-persistence-v1.md)
 - [Gate de persistência do domínio governance](acceptance/governance-persistence-gate-20261202.md)
+- [Gate da consulta persistida de governance](acceptance/governance-persisted-query-gate-20261202.md)

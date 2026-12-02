@@ -298,7 +298,7 @@ async function main() {
   const tasks = new TaskRepository(store);
   projectionQuery = new ProjectionQueryService(store);
   projectQuery = new ProjectQueryService(store);
-  governanceQuery = new GovernanceQueryService();
+  governanceQuery = new GovernanceQueryService(store);
   registerApontamento = new RegisterApontamentoWriter({ store, repository: apontamentos });
   updateApontamento = new UpdateApontamentoWriter({ store, repository: apontamentos });
   inactivateApontamento = new InactivateApontamentoWriter({ store, repository: apontamentos });
