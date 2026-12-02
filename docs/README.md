@@ -6,6 +6,8 @@ Este diretório concentra a documentação oficial do projeto.
 
 - [Importador de apontamentos](migration/import-apontamentos.md)
 
+- [Processo GitFlow](governance/gitflow-process.md)
+
 - [Arquitetura do ASA Core Slim](architecture/asa-slim-architecture.md)
 - [Estratégia de migração](architecture/migration-strategy.md)
 - [Inventário inicial do asa-core](inventory/asa-core-inventory-20261201.md)
@@ -73,3 +75,4 @@ Este diretório concentra a documentação oficial do projeto.
 - [Gate dos writers de time-block](acceptance/time-block-writers-gate-20261201.md)
 - [Gate do save-session](acceptance/save-session-gate-20261201.md)
 - [Gate do reconcile-session diagnóstico](acceptance/reconcile-session-diagnostic-gate-20261201.md)
+- [Gate da política do reconcile-session](acceptance/reconcile-session-policy-gate-20261202.md)

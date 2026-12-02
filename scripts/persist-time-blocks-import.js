@@ -35,7 +35,14 @@ async function main() {
       const block = entry.record;
       const prior = existing.get(block.id);
       if (prior) {
-        results.push({ status: 'REPLAY', id: prior.id, id_origem: prior.id_origem });
+        const same = JSON.stringify(prior) === JSON.stringify(block);
+        if (same) {
+          results.push({ status: 'REPLAY', id: prior.id, id_origem: prior.id_origem });
+        } else {
+          const updated = repository.update(block);
+          existing.set(updated.id, updated);
+          results.push({ status: 'UPDATED', id: updated.id, id_origem: updated.id_origem });
+        }
         continue;
       }
       const created = repository.create(block);
@@ -55,6 +62,7 @@ async function main() {
     summary: {
       source_count: results.length,
       committed_count: results.filter((item) => item.status === 'COMMITTED').length,
+      updated_count: results.filter((item) => item.status === 'UPDATED').length,
       replay_count: results.filter((item) => item.status === 'REPLAY').length,
       requires_review_count: results.filter((item) => item.status === 'REQUIRES_REVIEW').length,
       normalized_id_count: importReport.summary.normalized_id_count || 0

@@ -24,6 +24,14 @@ class TimeBlockRepository {
 
   get(id) { return this.store.getTimeBlock(String(id)); }
 
+  update(input) {
+    const current = this.get(input.id);
+    if (!current) throw new Error('TIME_BLOCK_NOT_FOUND');
+    const block = { ...current, ...input, id: current.id };
+    validateTimeBlock(block);
+    return this.store.updateTimeBlock(block);
+  }
+
   pause(id, input) {
     const current = this.get(id);
     if (!current) throw new Error('TIME_BLOCK_NOT_FOUND');

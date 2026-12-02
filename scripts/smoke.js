@@ -163,7 +163,7 @@ async function main() {
   if (sessionSaved.status !== 'COMMITTED' || sessionReplay.status !== 'REPLAY' || sessions.getCurrent().resumo !== 'Sessão persistida' || sessions.getCurrent().task_ativa !== '20261201998') throw new Error('SAVE_SESSION_WRITER_FAILED');
   const sessionReconcile = new ReconcileSessionDryRun({ sessions, tasks, blocks });
   const reconciliation = sessionReconcile.preview({ operation_id: 'SMOKE-SESSION-RECONCILE-DRY-RUN-001', mode: 'READ_ONLY_DRY_RUN', requested_by: 'smoke-test' });
-  if (reconciliation.persisted !== false || reconciliation.status !== 'REQUIRES_REVIEW' || !reconciliation.issues.includes('SESSION_ACTIVE_TASK_WITHOUT_ACTIVE_BLOCK')) throw new Error('RECONCILE_SESSION_DRY_RUN_FAILED');
+  if (reconciliation.persisted !== false || reconciliation.status !== 'REQUIRES_REVIEW' || reconciliation.policy.decision !== 'BLOCKED' || reconciliation.policy.auto_correction !== false || !reconciliation.issues.includes('SESSION_ACTIVE_TASK_WITHOUT_ACTIVE_BLOCK')) throw new Error('RECONCILE_SESSION_DRY_RUN_FAILED');
   const inactivator = new InactivateApontamentoWriter({ store, repository });
   const inactivateCommand = { operation_id: 'SMOKE-INACTIVATE-001', note_id: written.item.id, requested_by: 'smoke-test', motivo: 'Fixture concluída' };
   const inactivated = inactivator.execute(inactivateCommand);

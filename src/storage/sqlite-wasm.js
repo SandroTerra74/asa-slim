@@ -137,6 +137,16 @@ class SqliteWasmStore {
     return value;
   }
 
+  updateTimeBlock(block) {
+    const statement = this.db.prepare(
+      `UPDATE time_blocks SET id_origem = ?, task_id = ?, projeto = ?, tarefa = ?, data = ?, inicio = ?, fim = ?, status = ?, duracao_horas = ?, observacao = ?, origem = ? WHERE id = ?`
+    );
+    statement.run([block.id_origem, block.task_id, block.projeto, block.tarefa, block.data, block.inicio, block.fim, block.status, block.duracao_horas, block.observacao, block.origem, block.id]);
+    statement.free();
+    this.persist();
+    return this.getTimeBlock(block.id);
+  }
+
   pauseTimeBlock(block) {
     const statement = this.db.prepare(
       `UPDATE time_blocks SET fim = ?, status = ?, duracao_horas = ?, observacao = ? WHERE id = ?`
