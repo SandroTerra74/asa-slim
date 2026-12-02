@@ -1,0 +1,439 @@
+{
+  "schema": "asa-slim.project-manifest-audit.v1",
+  "mode": "READ_ONLY_AUDIT",
+  "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects",
+  "writes_to_asa_core": false,
+  "writes_to_slim_storage": false,
+  "generated_at": "2026-12-02T13:18:46.609Z",
+  "summary": {
+    "project_directories": 40,
+    "audited_count": 12,
+    "requires_review_count": 26,
+    "missing_manifest_count": 21,
+    "governance_domain_count": 1,
+    "empty_unclassified_count": 1
+  },
+  "records": [
+    {
+      "directory": "#1126",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": true,
+      "manifest_path": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\#1126\\manifest.json",
+      "findings": [
+        {
+          "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
+        },
+        {
+          "code": "PROJECT_ID_MISSING"
+        },
+        {
+          "code": "PROJECT_NAME_MISSING"
+        }
+      ]
+    },
+    {
+      "directory": "4388",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "4629",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "4867_termolar",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "6658",
+      "status": "AUDITED",
+      "manifest_exists": true,
+      "manifest_path": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\6658\\manifest.json",
+      "findings": []
+    },
+    {
+      "directory": "7285-gateway-sefaz",
+      "status": "AUDITED",
+      "manifest_exists": true,
+      "manifest_path": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\7285-gateway-sefaz\\manifest.json",
+      "findings": []
+    },
+    {
+      "directory": "7533_assets",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "7622",
+      "status": "AUDITED",
+      "manifest_exists": true,
+      "manifest_path": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\7622\\manifest.json",
+      "findings": []
+    },
+    {
+      "directory": "8008-e-8029",
+      "status": "AUDITED",
+      "manifest_exists": true,
+      "manifest_path": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\8008-e-8029\\manifest.json",
+      "findings": []
+    },
+    {
+      "directory": "api_polling",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "api_reversa_correios",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "asa-backup-governance",
+      "status": "AUDITED",
+      "manifest_exists": true,
+      "manifest_path": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\asa-backup-governance\\manifest.json",
+      "findings": []
+    },
+    {
+      "directory": "asa-daily",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "asa-kanban-observability",
+      "status": "AUDITED",
+      "manifest_exists": true,
+      "manifest_path": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\asa-kanban-observability\\manifest.json",
+      "findings": []
+    },
+    {
+      "directory": "asa-platform-foundation",
+      "status": "AUDITED",
+      "manifest_exists": true,
+      "manifest_path": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\asa-platform-foundation\\manifest.json",
+      "findings": []
+    },
+    {
+      "directory": "asa-traceability",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "asa-wcc",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "asa_core_slim",
+      "status": "AUDITED",
+      "manifest_exists": true,
+      "manifest_path": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\asa_core_slim\\manifest.json",
+      "findings": []
+    },
+    {
+      "directory": "Assets",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "core_governance",
+      "status": "GOVERNANCE_DOMAIN",
+      "manifest_exists": false,
+      "special_case": "GOVERNANCE_DOMAIN",
+      "checks": {
+        "dependencies": true,
+        "traceability": true,
+        "wave_bindings": true
+      },
+      "findings": [
+        {
+          "code": "SPECIAL_GOVERNANCE_DOMAIN",
+          "recommendation": "Migrar por contrato próprio de governança; não tratar como project."
+        }
+      ]
+    },
+    {
+      "directory": "FaaSReleaseNotes",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "fixture-f6-2",
+      "status": "AUDITED",
+      "manifest_exists": true,
+      "manifest_path": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\fixture-f6-2\\manifest.json",
+      "findings": []
+    },
+    {
+      "directory": "fixture-repair-positive",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": true,
+      "manifest_path": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\fixture-repair-positive\\manifest.json",
+      "findings": [
+        {
+          "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
+        }
+      ]
+    },
+    {
+      "directory": "fixture-repair-positive-02",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": true,
+      "manifest_path": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\fixture-repair-positive-02\\manifest.json",
+      "findings": [
+        {
+          "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
+        }
+      ]
+    },
+    {
+      "directory": "fixture-test",
+      "status": "AUDITED",
+      "manifest_exists": true,
+      "manifest_path": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\fixture-test\\manifest.json",
+      "findings": []
+    },
+    {
+      "directory": "fluxo_analise_redmine",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "gestao",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "insucessos_infoar",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "IVA",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "iva_frigelar",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "Java_to_Angular",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "java_to_faas_revisao",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "mercato2349701",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "nova_funcionalidade",
+      "status": "NAO_CLASSIFICADO_VAZIO",
+      "manifest_exists": false,
+      "special_case": "EMPTY_DIRECTORY",
+      "findings": [
+        {
+          "code": "EMPTY_PROJECT_DIRECTORY",
+          "recommendation": "Manter fora da importação até identificar finalidade histórica."
+        }
+      ]
+    },
+    {
+      "directory": "Planilhas-VTEX-USAFLEX",
+      "status": "AUDITED",
+      "manifest_exists": true,
+      "manifest_path": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\Planilhas-VTEX-USAFLEX\\manifest.json",
+      "findings": []
+    },
+    {
+      "directory": "romaneio_itinerante",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "SIMULADO-01",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": true,
+      "manifest_path": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\SIMULADO-01\\manifest.json",
+      "findings": [
+        {
+          "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
+        },
+        {
+          "code": "PROJECT_ID_MISSING"
+        },
+        {
+          "code": "PROJECT_NAME_MISSING"
+        },
+        {
+          "code": "TASKLIST_PATH_INVALID",
+          "path": "registry/projects/nova_funcionalidade/tasklist.json"
+        }
+      ]
+    },
+    {
+      "directory": "TESTE001",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": true,
+      "manifest_path": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\TESTE001\\manifest.json",
+      "findings": [
+        {
+          "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
+        },
+        {
+          "code": "PROJECT_ID_MISSING"
+        },
+        {
+          "code": "PROJECT_NAME_MISSING"
+        }
+      ]
+    },
+    {
+      "directory": "tracking_harman",
+      "status": "REQUIRES_REVIEW",
+      "manifest_exists": false,
+      "findings": [
+        {
+          "code": "MANIFEST_MISSING",
+          "recommendation": "Criar ou localizar manifesto antes da migração."
+        }
+      ]
+    },
+    {
+      "directory": "usaflex-implementacao",
+      "status": "AUDITED",
+      "manifest_exists": true,
+      "manifest_path": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\usaflex-implementacao\\manifest.json",
+      "findings": []
+    }
+  ]
+}

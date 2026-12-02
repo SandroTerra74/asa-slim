@@ -1,0 +1,23 @@
+{
+  "schema": "asa-slim.import-governance-domain.v1",
+  "mode": "READ_ONLY_SIMULATION",
+  "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\core_governance",
+  "target": "asa-slim",
+  "writes_to_asa_core": false,
+  "writes_to_slim_storage": false,
+  "generated_at": "2026-12-02T13:21:45.788Z",
+  "status": "READY_FOR_CONTRACT",
+  "findings": [],
+  "summary": {
+    "dependencies": 1,
+    "traceability_items": 15,
+    "traceability_actions": 9,
+    "wave_bindings": 4,
+    "finding_count": 0
+  },
+  "source_refs": [
+    "registry/projects/core_governance/dependencies.json",
+    "registry/projects/core_governance/rastreabilidade-tickets-tasks.json",
+    "registry/projects/core_governance/wave_bindings.json"
+  ]
+}

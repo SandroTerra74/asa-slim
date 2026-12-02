@@ -16,6 +16,9 @@ Este diretório concentra a documentação oficial do projeto.
 ## Domínios
 
 - [Governança](domains/governance.md)
+- [Inventário do domínio core_governance](domains/governance-inventory.md)
+- [Contrato do domínio governance v1](contracts/governance-domain-v1.md)
+- [Gate do inventário do domínio governance](acceptance/governance-domain-inventory-gate-20261202.md)
 - [Registro de trabalho](domains/work-records.md)
 - [Tempo](domains/time.md)
 - [Writers](domains/writers.md)
@@ -35,6 +38,7 @@ Este diretório concentra a documentação oficial do projeto.
 - [Contrato da task v1](contracts/task-v1.md)
 - [Contrato do project v1](contracts/project-v1.md)
 - [Consulta de projetos v1](contracts/project-query-v1.md)
+- [Auditor de manifestos de projetos v1](contracts/project-manifest-audit-v1.md)
 
 ## Writers
 
