@@ -1,0 +1,265 @@
+{
+  "schema": "asa-slim.reconcile-governance-cross-domain.v1",
+  "mode": "READ_ONLY_DRY_RUN",
+  "operation_id": "governance-cross-domain-reconciliation-20261202-001",
+  "persisted": false,
+  "status": "READY_FOR_GATE",
+  "source_refs": [
+    "governance_traceability_items",
+    "governance_traceability_actions",
+    "governance_wave_bindings",
+    "tasks"
+  ],
+  "summary": {
+    "tasks": 272,
+    "traceability_items": 15,
+    "traceability_actions": 9,
+    "wave_bindings": 4,
+    "task_references": 31,
+    "missing_task_references": 0,
+    "equivalent_statuses": 17,
+    "status_semantics_not_comparable": 1,
+    "status_divergences": 0,
+    "finding_count": 0
+  },
+  "findings": [],
+  "observations": [
+    {
+      "code": "STATUS_SEMANTICS_NOT_COMPARABLE",
+      "source_id": "TICKET-20261001-001",
+      "task_id": "20261001001",
+      "governance_status": "EM_ANALISE",
+      "task_status": "CONCLUIDO",
+      "reason": "Governance status describes ticket analysis; task status describes execution lifecycle."
+    }
+  ],
+  "references": [
+    {
+      "source_table": "governance_traceability_items",
+      "source_id": "TICKET-20261001-001",
+      "field": "task_ids",
+      "task_id": "20261001001",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_items",
+      "source_id": "TICKET-20260813-001",
+      "field": "task_ids",
+      "task_id": "20260929003",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_items",
+      "source_id": "TICKET-20260813-002",
+      "field": "task_ids",
+      "task_id": "20260929004",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_items",
+      "source_id": "TICKET-20260813-003",
+      "field": "task_ids",
+      "task_id": "20260904001",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_items",
+      "source_id": "TICKET-20260813-004",
+      "field": "task_ids",
+      "task_id": "20260929005",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_items",
+      "source_id": "TICKET-20260813-005",
+      "field": "task_ids",
+      "task_id": "20260929006",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_items",
+      "source_id": "TICKET-20260813-006",
+      "field": "task_ids",
+      "task_id": "20260813003",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_items",
+      "source_id": "TICKET-20260813-007",
+      "field": "task_ids",
+      "task_id": "20260929007",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_items",
+      "source_id": "TICKET-20260813-008",
+      "field": "task_ids",
+      "task_id": "20260813002",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_items",
+      "source_id": "TICKET-20260813-008",
+      "field": "task_ids",
+      "task_id": "20260910001",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_items",
+      "source_id": "TICKET-20260813-008",
+      "field": "task_ids",
+      "task_id": "20260910003",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_items",
+      "source_id": "TICKET-20260813-008",
+      "field": "task_ids",
+      "task_id": "20260910004",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_items",
+      "source_id": "TICKET-20260910-002",
+      "field": "task_ids",
+      "task_id": "20260910005",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_items",
+      "source_id": "TICKET-20260911-001",
+      "field": "task_ids",
+      "task_id": "20260911001",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_items",
+      "source_id": "TICKET-20260911-002",
+      "field": "task_ids",
+      "task_id": "20260911002",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_items",
+      "source_id": "TICKET-20260911-003",
+      "field": "task_ids",
+      "task_id": "20260911003",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_items",
+      "source_id": "TICKET-20261020-005",
+      "field": "task_ids",
+      "task_id": "20261019002",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_items",
+      "source_id": "TICKET-20261020-005",
+      "field": "task_ids",
+      "task_id": "20261026002",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_actions",
+      "source_id": "2.5.11.1",
+      "field": "task_ids",
+      "task_id": "20260813001",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_actions",
+      "source_id": "2.5.11.8.1",
+      "field": "task_ids",
+      "task_id": "20260813002",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_actions",
+      "source_id": "2.5.11.2",
+      "field": "task_ids",
+      "task_id": "20260813003",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_actions",
+      "source_id": "2.5.11.8.2",
+      "field": "task_ids",
+      "task_id": "20260910001",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_actions",
+      "source_id": "2.5.11.8.3",
+      "field": "task_ids",
+      "task_id": "20260910003",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_actions",
+      "source_id": "2.5.11.8.4",
+      "field": "task_ids",
+      "task_id": "20260910004",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_actions",
+      "source_id": "2.5.11.8.5",
+      "field": "task_ids",
+      "task_id": "20260910005",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_actions",
+      "source_id": "2.5.11.8.6",
+      "field": "task_ids",
+      "task_id": "20260911001",
+      "exists": true
+    },
+    {
+      "source_table": "governance_traceability_actions",
+      "source_id": "2.5.11.9",
+      "field": "task_ids",
+      "task_id": "20260911002",
+      "exists": true
+    },
+    {
+      "source_table": "governance_wave_bindings",
+      "source_id": "WB-20261020-001",
+      "field": "task_id",
+      "task_id": "20261019002",
+      "exists": true
+    },
+    {
+      "source_table": "governance_wave_bindings",
+      "source_id": "WB-20261026-001",
+      "field": "task_id",
+      "task_id": "20261026002",
+      "exists": true
+    },
+    {
+      "source_table": "governance_wave_bindings",
+      "source_id": "WB-20261026-002",
+      "field": "task_id",
+      "task_id": "20261026002",
+      "exists": true
+    },
+    {
+      "source_table": "governance_wave_bindings",
+      "source_id": "WB-20261116-001",
+      "field": "task_id",
+      "task_id": "20261109001",
+      "exists": true
+    }
+  ],
+  "policy": {
+    "read_only": true,
+    "auto_correction": false,
+    "missing_task_reference": "ERROR",
+    "status_equivalence": [
+      "RESOLVIDO=CONCLUIDO"
+    ],
+    "status_semantics_not_comparable": "OBSERVATION",
+    "wave_authority_reconciliation": "DEFERRED"
+  }
+}

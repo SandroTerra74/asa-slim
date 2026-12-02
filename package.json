@@ -25,6 +25,7 @@
     "import:governance": "node scripts/import-governance-domain.js",
     "dry-run:governance-persistence": "node scripts/dry-run-governance-persistence.js",
     "persist:governance": "node scripts/persist-governance-domain.js",
+    "reconcile:governance": "node scripts/reconcile-governance-cross-domain.js",
     "inventory:projections": "node scripts/inventory-projections.js",
     "validate:projections": "node scripts/validate-projections-gate.js",
     "start": "node src/api/server.js"
