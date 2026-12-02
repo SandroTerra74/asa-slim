@@ -81,3 +81,4 @@ Este diretório concentra a documentação oficial do projeto.
 - [Gate da política do reconcile-session](acceptance/reconcile-session-policy-gate-20261202.md)
 - [Gate de reconciliação do project](acceptance/project-reconciliation-gate-20261202.md)
 - [Gate da consulta de projetos](acceptance/project-query-gate-20261202.md)
+- [Gate visual da consulta de projetos](acceptance/project-query-ui-gate-20261202.md)

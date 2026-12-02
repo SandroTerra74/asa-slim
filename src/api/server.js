@@ -35,6 +35,7 @@ const webIndex = path.resolve(__dirname, '../web/index.html');
 const webDaily = path.resolve(__dirname, '../web/daily.html');
 const webKiViewer = path.resolve(__dirname, '../web/ki-viewer.html');
 const webReports = path.resolve(__dirname, '../web/reports.html');
+const webProjects = path.resolve(__dirname, '../web/projects.html');
 const webApontamentos = path.resolve(__dirname, '../web/apontamentos.html');
 const webApontamentoEditar = path.resolve(__dirname, '../web/apontamentos-editar.html');
 const webApontamentoInativar = path.resolve(__dirname, '../web/apontamentos-inativar.html');
@@ -112,6 +113,12 @@ async function handler(request, response) {
     }
     if (request.method === 'GET' && url.pathname === '/reports') {
       const page = fs.readFileSync(webReports, 'utf8');
+      response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': Buffer.byteLength(page) });
+      response.end(page);
+      return;
+    }
+    if (request.method === 'GET' && url.pathname === '/projects') {
+      const page = fs.readFileSync(webProjects, 'utf8');
       response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': Buffer.byteLength(page) });
       response.end(page);
       return;
