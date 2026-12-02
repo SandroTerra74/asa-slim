@@ -1,0 +1,121 @@
+{
+  "schema": "asa-slim.persist-projects-import.v1",
+  "operation_id": "persist-projects-import-20261202-001",
+  "mode": "CONTROLLED_PARTIAL_PERSISTENCE",
+  "source_report": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\reports\\import-projects-simulation.json",
+  "target": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\data\\asa-slim.sqlite",
+  "writes_to_asa_core": false,
+  "backup": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\data\\backups\\persist-projects-import-20261202-001.sqlite",
+  "status": "COMMITTED_WITH_REVIEW_ITEMS",
+  "summary": {
+    "source_count": 17,
+    "committed_count": 12,
+    "replay_count": 0,
+    "requires_review_count": 5
+  },
+  "results": [
+    {
+      "status": "REQUIRES_REVIEW",
+      "id": null,
+      "findings": [
+        {
+          "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
+        },
+        {
+          "code": "ID_REQUIRED"
+        }
+      ]
+    },
+    {
+      "status": "COMMITTED",
+      "id": "6658"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "7285-gateway-sefaz"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "7622"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "8008-e-8029"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "asa-backup-governance"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "asa-kanban-observability"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "asa-platform-foundation"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "asa_core_slim"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "fixture-f6-2"
+    },
+    {
+      "status": "REQUIRES_REVIEW",
+      "id": "fixture-repair-positive",
+      "findings": [
+        {
+          "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
+        }
+      ]
+    },
+    {
+      "status": "REQUIRES_REVIEW",
+      "id": "fixture-repair-positive-02",
+      "findings": [
+        {
+          "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
+        }
+      ]
+    },
+    {
+      "status": "COMMITTED",
+      "id": "fixture-test"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "Planilhas-VTEX-USAFLEX"
+    },
+    {
+      "status": "REQUIRES_REVIEW",
+      "id": null,
+      "findings": [
+        {
+          "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
+        },
+        {
+          "code": "ID_REQUIRED"
+        }
+      ]
+    },
+    {
+      "status": "REQUIRES_REVIEW",
+      "id": null,
+      "findings": [
+        {
+          "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
+        },
+        {
+          "code": "ID_REQUIRED"
+        }
+      ]
+    },
+    {
+      "status": "COMMITTED",
+      "id": "usaflex-implementacao"
+    }
+  ],
+  "generated_at": "2026-12-02T12:42:05.906Z"
+}

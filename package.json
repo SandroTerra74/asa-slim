@@ -20,6 +20,7 @@
     "persist:session": "node scripts/persist-session-state.js",
     "import:projects": "node scripts/import-projects.js",
     "reconcile:projects": "node scripts/reconcile-projects.js",
+    "persist:projects": "node scripts/persist-projects-import.js",
     "inventory:projections": "node scripts/inventory-projections.js",
     "validate:projections": "node scripts/validate-projections-gate.js",
     "start": "node src/api/server.js"
