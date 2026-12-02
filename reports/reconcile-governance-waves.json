@@ -1,0 +1,36 @@
+{
+  "schema": "asa-slim.reconcile-governance-waves.v1",
+  "mode": "READ_ONLY_DRY_RUN",
+  "operation_id": "governance-wave-authority-reconciliation-20261202-001",
+  "persisted": false,
+  "status": "READY_FOR_GATE",
+  "source_refs": [
+    "governance_wave_bindings",
+    "tasks"
+  ],
+  "summary": {
+    "bindings": 4,
+    "active": 2,
+    "historical": 2,
+    "task_references": 4,
+    "findings": 0,
+    "observations": 1
+  },
+  "findings": [],
+  "observations": [
+    {
+      "code": "WAVE_AUTHORITY_SOURCE",
+      "source": "asa-core.registry.projects.core_governance.wave_bindings.json",
+      "persisted_count": 4,
+      "active_count": 2,
+      "historical_count": 2
+    }
+  ],
+  "policy": {
+    "read_only": true,
+    "auto_correction": false,
+    "one_active_binding_per_task": true,
+    "active_requires_open_interval": true,
+    "historical_requires_closed_interval": true
+  }
+}
