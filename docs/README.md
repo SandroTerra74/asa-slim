@@ -93,3 +93,4 @@ Este diretório concentra a documentação oficial do projeto.
 - [Gate da consulta persistida de governance](acceptance/governance-persisted-query-gate-20261202.md)
 - [Gate de reconciliação cross-domain de governance](acceptance/governance-cross-domain-reconciliation-gate-20261202.md)
 - [Gate de autoridade dos waves de governance](acceptance/governance-wave-authority-gate-20261202.md)
+- [Gate de reconciliação das tasks](acceptance/task-reconciliation-gate-20261202.md)

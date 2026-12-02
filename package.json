@@ -27,6 +27,7 @@
     "persist:governance": "node scripts/persist-governance-domain.js",
     "reconcile:governance": "node scripts/reconcile-governance-cross-domain.js",
     "reconcile:governance-waves": "node scripts/reconcile-governance-waves.js",
+    "reconcile:tasks": "node scripts/reconcile-tasks.js",
     "inventory:projections": "node scripts/inventory-projections.js",
     "validate:projections": "node scripts/validate-projections-gate.js",
     "start": "node src/api/server.js"
