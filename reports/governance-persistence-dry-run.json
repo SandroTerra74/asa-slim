@@ -1,0 +1,52 @@
+{
+  "schema": "asa-slim.governance-persistence-dry-run.v1",
+  "mode": "READ_ONLY_DRY_RUN",
+  "operation_id": "governance-persistence-20261202-001",
+  "writer": "persist-governance-domain",
+  "persisted": false,
+  "status": "READY_FOR_PERSISTENCE",
+  "source_snapshot": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\reports\\import-governance-domain-simulation.json",
+  "target": "asa-slim.sqlite",
+  "source_unchanged": true,
+  "findings": [],
+  "source_refs": [
+    {
+      "table": "governance_dependencies",
+      "source_count": 1,
+      "target_count": 1,
+      "id_field": "dependency_id",
+      "duplicate_ids": []
+    },
+    {
+      "table": "governance_traceability_items",
+      "source_count": 15,
+      "target_count": 15,
+      "id_field": "ticket_id",
+      "duplicate_ids": []
+    },
+    {
+      "table": "governance_traceability_actions",
+      "source_count": 9,
+      "target_count": 9,
+      "id_field": "action_id",
+      "duplicate_ids": []
+    },
+    {
+      "table": "governance_wave_bindings",
+      "source_count": 4,
+      "target_count": 4,
+      "id_field": "binding_id",
+      "duplicate_ids": []
+    }
+  ],
+  "deferred_checks": [
+    "cross_domain_task_references",
+    "wave_authority_reconciliation"
+  ],
+  "policy": {
+    "transaction": true,
+    "backup_required": true,
+    "rollback_required": true,
+    "replay_by_operation_id": true
+  }
+}

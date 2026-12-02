@@ -97,6 +97,39 @@ class SqliteWasmStore {
         tasklist_path TEXT NOT NULL, scope_path TEXT, observations TEXT NOT NULL DEFAULT '[]', origem TEXT NOT NULL
       )
     `);
+    this.db.run(`
+      CREATE TABLE IF NOT EXISTS governance_dependencies (
+        id TEXT PRIMARY KEY, id_origem TEXT NOT NULL, origem TEXT NOT NULL, snapshot_ref TEXT NOT NULL,
+        source_ref TEXT, target_ref TEXT, dependency_type TEXT, status TEXT, scope TEXT,
+        wave_context_source TEXT, wave_context_target TEXT, valid_from TEXT, valid_to TEXT,
+        transition_reason TEXT, idempotency_key TEXT, source_event_id TEXT, created_at TEXT,
+        updated_at TEXT, evidence_paths TEXT NOT NULL DEFAULT '[]', source_payload TEXT NOT NULL
+      )
+    `);
+    this.db.run(`
+      CREATE TABLE IF NOT EXISTS governance_traceability_items (
+        id TEXT PRIMARY KEY, id_origem TEXT NOT NULL, origem TEXT NOT NULL, snapshot_ref TEXT NOT NULL,
+        ticket_id TEXT, summary TEXT, wbs_id TEXT, blocking INTEGER, status TEXT,
+        analysis_status TEXT, analysis_note TEXT, last_reviewed_at TEXT,
+        task_ids TEXT NOT NULL DEFAULT '[]', evidence_paths TEXT NOT NULL DEFAULT '[]', source_payload TEXT NOT NULL
+      )
+    `);
+    this.db.run(`
+      CREATE TABLE IF NOT EXISTS governance_traceability_actions (
+        id TEXT PRIMARY KEY, id_origem TEXT NOT NULL, origem TEXT NOT NULL, snapshot_ref TEXT NOT NULL,
+        action_id TEXT, title TEXT, parent_wbs_id TEXT, status TEXT, objective TEXT,
+        task_ids TEXT NOT NULL DEFAULT '[]', ticket_ids TEXT NOT NULL DEFAULT '[]',
+        deliverables TEXT NOT NULL DEFAULT '[]', acceptance_criteria TEXT NOT NULL DEFAULT '[]', source_payload TEXT NOT NULL
+      )
+    `);
+    this.db.run(`
+      CREATE TABLE IF NOT EXISTS governance_wave_bindings (
+        id TEXT PRIMARY KEY, id_origem TEXT NOT NULL, origem TEXT NOT NULL, snapshot_ref TEXT NOT NULL,
+        binding_id TEXT, task_id TEXT, wave_id TEXT, status TEXT, relation_type TEXT, scope TEXT,
+        valid_from TEXT, valid_to TEXT, transition_reason TEXT, idempotency_key TEXT,
+        source_event_id TEXT, created_at TEXT, updated_at TEXT, evidence_paths TEXT NOT NULL DEFAULT '[]', source_payload TEXT NOT NULL
+      )
+    `);
     const projectColumns = this.db.exec('PRAGMA table_info(projects)')[0]?.values || [];
     if (!projectColumns.some((row) => row[1] === 'reconciliacao_status')) this.db.run("ALTER TABLE projects ADD COLUMN reconciliacao_status TEXT NOT NULL DEFAULT 'NORMALIZADA'");
     this.db.run(`
