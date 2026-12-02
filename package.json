@@ -18,6 +18,8 @@
     "import:session": "node scripts/import-session-state.js",
     "dry-run:session": "node scripts/import-session-state.js",
     "persist:session": "node scripts/persist-session-state.js",
+    "import:projects": "node scripts/import-projects.js",
+    "reconcile:projects": "node scripts/reconcile-projects.js",
     "inventory:projections": "node scripts/inventory-projections.js",
     "validate:projections": "node scripts/validate-projections-gate.js",
     "start": "node src/api/server.js"

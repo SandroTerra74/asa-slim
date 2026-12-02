@@ -1,0 +1,219 @@
+{
+  "schema": "asa-slim.reconcile-projects.v1",
+  "mode": "READ_ONLY_RECONCILIATION",
+  "source_report": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\reports\\import-projects-simulation.json",
+  "source_root": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core",
+  "writes_to_asa_core": false,
+  "writes_to_slim_storage": false,
+  "generated_at": "2026-12-02T12:38:36.179Z",
+  "summary": {
+    "source_count": 17,
+    "reconciled_count": 12,
+    "requires_review_count": 5
+  },
+  "records": [
+    {
+      "status": "REQUIRES_REVIEW",
+      "id": null,
+      "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\#1126\\manifest.json",
+      "checks": {
+        "manifest_exists": true,
+        "tasklist_exists": true
+      },
+      "findings": [
+        {
+          "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
+        },
+        {
+          "code": "ID_REQUIRED"
+        }
+      ]
+    },
+    {
+      "status": "RECONCILED",
+      "id": "6658",
+      "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\6658\\manifest.json",
+      "checks": {
+        "manifest_exists": true,
+        "tasklist_exists": true
+      },
+      "findings": []
+    },
+    {
+      "status": "RECONCILED",
+      "id": "7285-gateway-sefaz",
+      "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\7285-gateway-sefaz\\manifest.json",
+      "checks": {
+        "manifest_exists": true,
+        "tasklist_exists": true
+      },
+      "findings": []
+    },
+    {
+      "status": "RECONCILED",
+      "id": "7622",
+      "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\7622\\manifest.json",
+      "checks": {
+        "manifest_exists": true,
+        "tasklist_exists": true
+      },
+      "findings": []
+    },
+    {
+      "status": "RECONCILED",
+      "id": "8008-e-8029",
+      "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\8008-e-8029\\manifest.json",
+      "checks": {
+        "manifest_exists": true,
+        "tasklist_exists": true
+      },
+      "findings": []
+    },
+    {
+      "status": "RECONCILED",
+      "id": "asa-backup-governance",
+      "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\asa-backup-governance\\manifest.json",
+      "checks": {
+        "manifest_exists": true,
+        "tasklist_exists": true
+      },
+      "findings": []
+    },
+    {
+      "status": "RECONCILED",
+      "id": "asa-kanban-observability",
+      "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\asa-kanban-observability\\manifest.json",
+      "checks": {
+        "manifest_exists": true,
+        "tasklist_exists": true
+      },
+      "findings": []
+    },
+    {
+      "status": "RECONCILED",
+      "id": "asa-platform-foundation",
+      "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\asa-platform-foundation\\manifest.json",
+      "checks": {
+        "manifest_exists": true,
+        "tasklist_exists": true
+      },
+      "findings": []
+    },
+    {
+      "status": "RECONCILED",
+      "id": "asa_core_slim",
+      "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\asa_core_slim\\manifest.json",
+      "checks": {
+        "manifest_exists": true,
+        "tasklist_exists": true
+      },
+      "findings": []
+    },
+    {
+      "status": "RECONCILED",
+      "id": "fixture-f6-2",
+      "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\fixture-f6-2\\manifest.json",
+      "checks": {
+        "manifest_exists": true,
+        "tasklist_exists": true
+      },
+      "findings": []
+    },
+    {
+      "status": "REQUIRES_REVIEW",
+      "id": "fixture-repair-positive",
+      "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\fixture-repair-positive\\manifest.json",
+      "checks": {
+        "manifest_exists": true,
+        "tasklist_exists": true
+      },
+      "findings": [
+        {
+          "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
+        }
+      ]
+    },
+    {
+      "status": "REQUIRES_REVIEW",
+      "id": "fixture-repair-positive-02",
+      "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\fixture-repair-positive-02\\manifest.json",
+      "checks": {
+        "manifest_exists": true,
+        "tasklist_exists": true
+      },
+      "findings": [
+        {
+          "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
+        }
+      ]
+    },
+    {
+      "status": "RECONCILED",
+      "id": "fixture-test",
+      "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\fixture-test\\manifest.json",
+      "checks": {
+        "manifest_exists": true,
+        "tasklist_exists": true
+      },
+      "findings": []
+    },
+    {
+      "status": "RECONCILED",
+      "id": "Planilhas-VTEX-USAFLEX",
+      "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\Planilhas-VTEX-USAFLEX\\manifest.json",
+      "checks": {
+        "manifest_exists": true,
+        "tasklist_exists": true
+      },
+      "findings": []
+    },
+    {
+      "status": "REQUIRES_REVIEW",
+      "id": null,
+      "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\SIMULADO-01\\manifest.json",
+      "checks": {
+        "manifest_exists": true,
+        "tasklist_exists": false
+      },
+      "findings": [
+        {
+          "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
+        },
+        {
+          "code": "ID_REQUIRED"
+        },
+        {
+          "code": "TASKLIST_PATH_MISSING",
+          "path": "registry/projects/nova_funcionalidade/tasklist.json"
+        }
+      ]
+    },
+    {
+      "status": "REQUIRES_REVIEW",
+      "id": null,
+      "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\TESTE001\\manifest.json",
+      "checks": {
+        "manifest_exists": true,
+        "tasklist_exists": true
+      },
+      "findings": [
+        {
+          "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
+        },
+        {
+          "code": "ID_REQUIRED"
+        }
+      ]
+    },
+    {
+      "status": "RECONCILED",
+      "id": "usaflex-implementacao",
+      "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\usaflex-implementacao\\manifest.json",
+      "checks": {
+        "manifest_exists": true,
+        "tasklist_exists": true
+      },
+      "findings": []
+    }
+  ]
+}

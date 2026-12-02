@@ -27,11 +27,13 @@ Este diretório concentra a documentação oficial do projeto.
 - [Task](objects/task.md)
 - [Bloco temporal](objects/time-block.md)
 - [Sessão](objects/session.md)
+- [Projeto](objects/project.md)
 
 ## Contratos
 
 - [Contrato do apontamento v1](contracts/apontamento-v1.md)
 - [Contrato da task v1](contracts/task-v1.md)
+- [Contrato do project v1](contracts/project-v1.md)
 
 ## Writers
 
@@ -76,3 +78,4 @@ Este diretório concentra a documentação oficial do projeto.
 - [Gate do save-session](acceptance/save-session-gate-20261201.md)
 - [Gate do reconcile-session diagnóstico](acceptance/reconcile-session-diagnostic-gate-20261201.md)
 - [Gate da política do reconcile-session](acceptance/reconcile-session-policy-gate-20261202.md)
+- [Gate de reconciliação do project](acceptance/project-reconciliation-gate-20261202.md)
