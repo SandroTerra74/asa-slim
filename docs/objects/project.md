@@ -18,7 +18,7 @@ e projeções, mas não substitui inicialmente os manifestos de origem.
 - `scope_path`, `priority`, `flow_type` e `observations` são metadados opcionais.
 
 Manifestos sem o contrato `asa-core.project-manifest` v1 não são descartados,
-mas entram como `REQUIRES_REVIEW`.
+mas entram como `QUARENTENA`, com `reconciliacao_status` explícito.
 
 ## Ferramenta futura de depuração
 

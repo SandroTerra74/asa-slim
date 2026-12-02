@@ -9,61 +9,68 @@
   "status": "COMMITTED_WITH_REVIEW_ITEMS",
   "summary": {
     "source_count": 17,
-    "committed_count": 12,
-    "replay_count": 0,
-    "requires_review_count": 5
+    "committed_count": 0,
+    "committed_quarantine_count": 5,
+    "replay_count": 12,
+    "requires_review_count": 0
   },
   "results": [
     {
-      "status": "REQUIRES_REVIEW",
-      "id": null,
+      "status": "COMMITTED_QUARANTINE",
+      "id": "QUARENTENA:#1126",
       "findings": [
         {
           "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
-        },
-        {
-          "code": "ID_REQUIRED"
         }
       ]
     },
     {
-      "status": "COMMITTED",
-      "id": "6658"
+      "status": "REPLAY",
+      "id": "6658",
+      "reconciliacao_status": "NORMALIZADA"
     },
     {
-      "status": "COMMITTED",
-      "id": "7285-gateway-sefaz"
+      "status": "REPLAY",
+      "id": "7285-gateway-sefaz",
+      "reconciliacao_status": "NORMALIZADA"
     },
     {
-      "status": "COMMITTED",
-      "id": "7622"
+      "status": "REPLAY",
+      "id": "7622",
+      "reconciliacao_status": "NORMALIZADA"
     },
     {
-      "status": "COMMITTED",
-      "id": "8008-e-8029"
+      "status": "REPLAY",
+      "id": "8008-e-8029",
+      "reconciliacao_status": "NORMALIZADA"
     },
     {
-      "status": "COMMITTED",
-      "id": "asa-backup-governance"
+      "status": "REPLAY",
+      "id": "asa-backup-governance",
+      "reconciliacao_status": "NORMALIZADA"
     },
     {
-      "status": "COMMITTED",
-      "id": "asa-kanban-observability"
+      "status": "REPLAY",
+      "id": "asa-kanban-observability",
+      "reconciliacao_status": "NORMALIZADA"
     },
     {
-      "status": "COMMITTED",
-      "id": "asa-platform-foundation"
+      "status": "REPLAY",
+      "id": "asa-platform-foundation",
+      "reconciliacao_status": "NORMALIZADA"
     },
     {
-      "status": "COMMITTED",
-      "id": "asa_core_slim"
+      "status": "REPLAY",
+      "id": "asa_core_slim",
+      "reconciliacao_status": "NORMALIZADA"
     },
     {
-      "status": "COMMITTED",
-      "id": "fixture-f6-2"
+      "status": "REPLAY",
+      "id": "fixture-f6-2",
+      "reconciliacao_status": "NORMALIZADA"
     },
     {
-      "status": "REQUIRES_REVIEW",
+      "status": "COMMITTED_QUARANTINE",
       "id": "fixture-repair-positive",
       "findings": [
         {
@@ -72,7 +79,7 @@
       ]
     },
     {
-      "status": "REQUIRES_REVIEW",
+      "status": "COMMITTED_QUARANTINE",
       "id": "fixture-repair-positive-02",
       "findings": [
         {
@@ -81,41 +88,38 @@
       ]
     },
     {
-      "status": "COMMITTED",
-      "id": "fixture-test"
+      "status": "REPLAY",
+      "id": "fixture-test",
+      "reconciliacao_status": "NORMALIZADA"
     },
     {
-      "status": "COMMITTED",
-      "id": "Planilhas-VTEX-USAFLEX"
+      "status": "REPLAY",
+      "id": "Planilhas-VTEX-USAFLEX",
+      "reconciliacao_status": "NORMALIZADA"
     },
     {
-      "status": "REQUIRES_REVIEW",
-      "id": null,
+      "status": "COMMITTED_QUARANTINE",
+      "id": "QUARENTENA:SIMULADO-01",
       "findings": [
         {
           "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
-        },
-        {
-          "code": "ID_REQUIRED"
         }
       ]
     },
     {
-      "status": "REQUIRES_REVIEW",
-      "id": null,
+      "status": "COMMITTED_QUARANTINE",
+      "id": "QUARENTENA:TESTE001",
       "findings": [
         {
           "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
-        },
-        {
-          "code": "ID_REQUIRED"
         }
       ]
     },
     {
-      "status": "COMMITTED",
-      "id": "usaflex-implementacao"
+      "status": "REPLAY",
+      "id": "usaflex-implementacao",
+      "reconciliacao_status": "NORMALIZADA"
     }
   ],
-  "generated_at": "2026-12-02T12:42:05.906Z"
+  "generated_at": "2026-12-02T12:46:10.139Z"
 }

@@ -22,11 +22,10 @@ async function main() {
   const results = [];
   try {
     for (const entry of importReport.records) {
-      if (entry.status !== 'READY') { results.push({ status: 'REQUIRES_REVIEW', id: entry.record.id || null, findings: entry.findings }); continue; }
       const project = entry.record;
       const prior = existing.get(project.id);
-      if (prior) { results.push({ status: 'REPLAY', id: prior.id }); continue; }
-      const created = repository.create(project); existing.set(created.id, created); results.push({ status: 'COMMITTED', id: created.id });
+      if (prior) { results.push({ status: 'REPLAY', id: prior.id, reconciliacao_status: prior.reconciliacao_status }); continue; }
+      const created = repository.create(project); existing.set(created.id, created); results.push({ status: entry.status === 'READY' ? 'COMMITTED' : 'COMMITTED_QUARANTINE', id: created.id, findings: entry.findings });
     }
   } finally { store.close(); }
   const report = {
@@ -34,7 +33,7 @@ async function main() {
     mode: 'CONTROLLED_PARTIAL_PERSISTENCE', source_report: sourceReport, target: dataPath,
     writes_to_asa_core: false, backup: fs.existsSync(backupPath) ? backupPath : null,
     status: 'COMMITTED_WITH_REVIEW_ITEMS',
-    summary: { source_count: results.length, committed_count: results.filter((item) => item.status === 'COMMITTED').length, replay_count: results.filter((item) => item.status === 'REPLAY').length, requires_review_count: results.filter((item) => item.status === 'REQUIRES_REVIEW').length },
+    summary: { source_count: results.length, committed_count: results.filter((item) => item.status === 'COMMITTED').length, committed_quarantine_count: results.filter((item) => item.status === 'COMMITTED_QUARANTINE').length, replay_count: results.filter((item) => item.status === 'REPLAY').length, requires_review_count: results.filter((item) => item.status === 'REQUIRES_REVIEW').length },
     results, generated_at: new Date().toISOString()
   };
   writeJson(outputPath, report);

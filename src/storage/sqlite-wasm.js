@@ -92,11 +92,13 @@ class SqliteWasmStore {
     `);
     this.db.run(`
       CREATE TABLE IF NOT EXISTS projects (
-        id TEXT PRIMARY KEY, id_origem TEXT NOT NULL, name TEXT NOT NULL, type TEXT NOT NULL,
+        id TEXT PRIMARY KEY, id_origem TEXT, reconciliacao_status TEXT NOT NULL DEFAULT 'NORMALIZADA', name TEXT NOT NULL, type TEXT NOT NULL,
         status TEXT NOT NULL, priority TEXT, flow_type TEXT, manifest_path TEXT NOT NULL,
         tasklist_path TEXT NOT NULL, scope_path TEXT, observations TEXT NOT NULL DEFAULT '[]', origem TEXT NOT NULL
       )
     `);
+    const projectColumns = this.db.exec('PRAGMA table_info(projects)')[0]?.values || [];
+    if (!projectColumns.some((row) => row[1] === 'reconciliacao_status')) this.db.run("ALTER TABLE projects ADD COLUMN reconciliacao_status TEXT NOT NULL DEFAULT 'NORMALIZADA'");
     this.db.run(`
       CREATE TABLE IF NOT EXISTS operation_journal (
         operation_id TEXT PRIMARY KEY,
@@ -197,18 +199,18 @@ class SqliteWasmStore {
   }
 
   insertProject(project) {
-    const statement = this.db.prepare(`INSERT INTO projects (id, id_origem, name, type, status, priority, flow_type, manifest_path, tasklist_path, scope_path, observations, origem) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
-    statement.run([project.id, project.id_origem, project.name, project.type, project.status, project.priority, project.flow_type, project.manifest_path, project.tasklist_path, project.scope_path, JSON.stringify(project.observations || []), project.origem]);
+    const statement = this.db.prepare(`INSERT INTO projects (id, id_origem, reconciliacao_status, name, type, status, priority, flow_type, manifest_path, tasklist_path, scope_path, observations, origem) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+    statement.run([project.id, project.id_origem, project.reconciliacao_status || 'NORMALIZADA', project.name, project.type, project.status, project.priority, project.flow_type, project.manifest_path, project.tasklist_path, project.scope_path, JSON.stringify(project.observations || []), project.origem]);
     statement.free(); this.persist(); return this.getProject(project.id);
   }
 
   getProject(id) {
-    const statement = this.db.prepare('SELECT id, id_origem, name, type, status, priority, flow_type, manifest_path, tasklist_path, scope_path, observations, origem FROM projects WHERE id = ?');
+    const statement = this.db.prepare('SELECT id, id_origem, reconciliacao_status, name, type, status, priority, flow_type, manifest_path, tasklist_path, scope_path, observations, origem FROM projects WHERE id = ?');
     statement.bind([id]); const value = statement.step() ? this.rowToObject(statement.getColumnNames(), statement.get()) : null; statement.free(); return value;
   }
 
   listProjects() {
-    const result = this.db.exec('SELECT id, id_origem, name, type, status, priority, flow_type, manifest_path, tasklist_path, scope_path, observations, origem FROM projects ORDER BY id');
+    const result = this.db.exec('SELECT id, id_origem, reconciliacao_status, name, type, status, priority, flow_type, manifest_path, tasklist_path, scope_path, observations, origem FROM projects ORDER BY id');
     if (!result.length) return []; return result[0].values.map((row) => this.rowToObject(result[0].columns, row));
   }
 

@@ -18,5 +18,8 @@ writer de criação, alteração ou conclusão de projetos nesta etapa.
 }
 ```
 
-O importador preserva o ID original, não cria projetos ausentes e não infere
-identidade para manifestos legados sem contrato reconhecido.
+O importador preserva o ID original. Registros incompletos são persistidos
+somente como `QUARENTENA`; quando não há ID no manifesto, a chave técnica
+`QUARENTENA:<diretório>` é usada, sem ser considerada identidade canônica.
+O `id_origem` desses casos preserva o caminho do manifesto como referência
+técnica, não como identidade do projeto.

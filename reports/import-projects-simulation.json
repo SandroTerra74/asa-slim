@@ -5,7 +5,7 @@
   "target": "asa-slim",
   "writes_to_asa_core": false,
   "writes_to_slim_storage": false,
-  "generated_at": "2026-12-02T12:34:20.181Z",
+  "generated_at": "2026-12-02T12:46:07.354Z",
   "summary": {
     "source_count": 17,
     "ready_count": 12,
@@ -17,21 +17,23 @@
       "status": "REQUIRES_REVIEW",
       "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\#1126\\manifest.json",
       "record": {
-        "status": "",
+        "id": "QUARENTENA:#1126",
+        "id_origem": "manifest:registry/projects/#1126/manifest.json",
+        "name": "Quarentena #1126",
+        "type": "DESCONHECIDO",
+        "status": "DRAFT",
         "priority": null,
         "flow_type": null,
         "manifest_path": "registry/projects/#1126/manifest.json",
         "tasklist_path": "registry/projects/#1126/tasklist.json",
         "scope_path": null,
         "observations": [],
-        "origem": "asa-core.registry.projects.manifest"
+        "origem": "asa-core.registry.projects.manifest",
+        "reconciliacao_status": "QUARENTENA"
       },
       "findings": [
         {
           "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
-        },
-        {
-          "code": "ID_REQUIRED"
         }
       ]
     },
@@ -40,6 +42,7 @@
       "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\6658\\manifest.json",
       "record": {
         "id": "6658",
+        "id_origem": "6658",
         "name": "Integrações iFood",
         "type": "correcao-ajuste",
         "status": "PLANEJADO",
@@ -51,7 +54,8 @@
         "observations": [
           "Teste teste teste novo novo novo"
         ],
-        "origem": "asa-core.registry.projects.manifest"
+        "origem": "asa-core.registry.projects.manifest",
+        "reconciliacao_status": "NORMALIZADA"
       },
       "findings": []
     },
@@ -60,6 +64,7 @@
       "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\7285-gateway-sefaz\\manifest.json",
       "record": {
         "id": "7285-gateway-sefaz",
+        "id_origem": "7285-gateway-sefaz",
         "name": "7285_gateway_sefaz",
         "type": "integracao",
         "status": "PLANEJADO",
@@ -71,7 +76,8 @@
         "observations": [
           "## Projeto de alta prioridade.\n\nTrata-se de implementar o envio/recebimento de notas fiscais direto no SEFAZ.\nComo cada cliente possui seu certificado e credenciais para transmissão/recepção dos documentos, precisa levar isso em consideração.\nÉ esperado que fique vinculado ao Banco de Arquivos (ainda não definido, mas em resumo, é o mesmo Banco de Imagens).\nTodo o processo é amplamente detalhado e está disponível nos repositórios oficiais do site da SEFAZ.\nVai demandar uma definição inicial dos fluxos a serem efetivamente implementados, para a devida recolha de documentações, layouts, etc.\n\n--- \n\n## Objetivos macro do módulo:\n\nPuxar documentos fiscais emitidos contra nossos clientes\nClassificar os documentos por natureza, cfop, e outras características\nArmazenar no Storage S3 acessível pelo banco de imagens criando visualizações significativas de cada documento\nDocumentos relacionados a movimentação de cargas deverão ser enviados ao Simfrete (NF-e, NFS-e, CT-e)\nGeração de manifestação de documentos (MDF-e)\nEnvio e validação na SEFAZ dos documentos de MDF-e"
         ],
-        "origem": "asa-core.registry.projects.manifest"
+        "origem": "asa-core.registry.projects.manifest",
+        "reconciliacao_status": "NORMALIZADA"
       },
       "findings": []
     },
@@ -80,6 +86,7 @@
       "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\7622\\manifest.json",
       "record": {
         "id": "7622",
+        "id_origem": "7622",
         "name": "7622 - API Faturas Correios",
         "type": "integracao",
         "status": "PLANEJADO",
@@ -91,7 +98,8 @@
         "observations": [
           "Dor do Cliente\n\nAtualmente, a consulta e a importação das faturas dos Correios no Simfrete são realizadas por meio de planilhas, tornando o processo operacional mais lento e suscetível a erros humanos.\n\nEntretanto, os Correios disponibilizam uma API que permite consultar as faturas vinculadas aos contratos dos clientes, além de possibilitar a solicitação e a importação dos arquivos correspondentes.\n\nDiante disso, propõe-se a implementação dessa integração no Simfrete, com o objetivo de automatizar o processo, reduzir a necessidade de operações manuais e aumentar a eficiência e a confiabilidade das informações importadas.\n\nRegra de Negócio\n\nO sistema deverá permitir a consulta das faturas emitidas pelos Correios com base nos contratos vinculados ao cliente, utilizando a API disponibilizada pela própria empresa.\n\nA integração deverá possibilitar a consulta das faturas por contrato e período, bem como a solicitação, o acompanhamento e o download dos arquivos necessários para a importação e a conferência das informações.\n\nCom essa implementação, espera-se eliminar ou reduzir a dependência da importação manual de planilhas, tornando o processo mais ágil, seguro e automatizado.\n\nPasso a passo do problema\n\nNão se trata de um problema funcional, mas de uma solicitação de melhoria na integração entre os Correios e o Simfrete.\n\nAtualmente, o processo depende da utilização de planilhas para consultar e importar as faturas. A proposta consiste em disponibilizar uma integração direta com a API dos Correios, automatizando as etapas de consulta e obtenção dos arquivos necessários."
         ],
-        "origem": "asa-core.registry.projects.manifest"
+        "origem": "asa-core.registry.projects.manifest",
+        "reconciliacao_status": "NORMALIZADA"
       },
       "findings": []
     },
@@ -100,6 +108,7 @@
       "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\8008-e-8029\\manifest.json",
       "record": {
         "id": "8008-e-8029",
+        "id_origem": "8008-e-8029",
         "name": "8008_e_8029",
         "type": "integracao",
         "status": "PLANEJADO",
@@ -111,7 +120,8 @@
         "observations": [
           "Acessar a documentação inicial (Questionamentos.md), analisar a proposta, aplicar a análise conforme instruções do documento.\nGerar documentação separada para cada card. \nUtilizar contexto geral sobre conhecimentos IVA."
         ],
-        "origem": "asa-core.registry.projects.manifest"
+        "origem": "asa-core.registry.projects.manifest",
+        "reconciliacao_status": "NORMALIZADA"
       },
       "findings": []
     },
@@ -120,6 +130,7 @@
       "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\asa-backup-governance\\manifest.json",
       "record": {
         "id": "asa-backup-governance",
+        "id_origem": "asa-backup-governance",
         "name": "ASA Backup Governance — contrato, rollback e sanitização",
         "type": "melhoria",
         "status": "PLANEJADO",
@@ -131,7 +142,8 @@
         "observations": [
           "Projeto derivado do core_governance para implementar contrato de backup, rollback, retenção e sanitização segura."
         ],
-        "origem": "asa-core.registry.projects.manifest"
+        "origem": "asa-core.registry.projects.manifest",
+        "reconciliacao_status": "NORMALIZADA"
       },
       "findings": []
     },
@@ -140,6 +152,7 @@
       "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\asa-kanban-observability\\manifest.json",
       "record": {
         "id": "asa-kanban-observability",
+        "id_origem": "asa-kanban-observability",
         "name": "Observabilidade dos cards do Kanban",
         "type": "melhoria",
         "status": "PLANEJADO",
@@ -151,7 +164,8 @@
         "observations": [
           "Projeto derivado do TICKET-20261026-003. Corrigir a visualizacao dos cards Conferencia e Core, com carregamento assincrono, estados claros, cache do ultimo resultado valido e testes de timeout/indisponibilidade."
         ],
-        "origem": "asa-core.registry.projects.manifest"
+        "origem": "asa-core.registry.projects.manifest",
+        "reconciliacao_status": "NORMALIZADA"
       },
       "findings": []
     },
@@ -160,6 +174,7 @@
       "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\asa-platform-foundation\\manifest.json",
       "record": {
         "id": "asa-platform-foundation",
+        "id_origem": "asa-platform-foundation",
         "name": "ASA Platform Foundation - Provisioning, Runtime e Suporte Técnico",
         "type": "nova-funcionalidade",
         "status": "PLANEJADO",
@@ -171,7 +186,8 @@
         "observations": [
           "Repositório oficial da fundação de provisioning, runtime, inventário, dependências, health-check e suporte técnico do ASA-Core."
         ],
-        "origem": "asa-core.registry.projects.manifest"
+        "origem": "asa-core.registry.projects.manifest",
+        "reconciliacao_status": "NORMALIZADA"
       },
       "findings": []
     },
@@ -180,6 +196,7 @@
       "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\asa_core_slim\\manifest.json",
       "record": {
         "id": "asa_core_slim",
+        "id_origem": "asa_core_slim",
         "name": "ASA Core Slim",
         "type": "INTERNO",
         "status": "PLANEJADO",
@@ -194,7 +211,8 @@
           "Migra��o hist�rica n�o autorizada nesta etapa.",
           "Acompanhamento operacional pelo Kanban do asa-core."
         ],
-        "origem": "asa-core.registry.projects.manifest"
+        "origem": "asa-core.registry.projects.manifest",
+        "reconciliacao_status": "NORMALIZADA"
       },
       "findings": []
     },
@@ -203,6 +221,7 @@
       "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\fixture-f6-2\\manifest.json",
       "record": {
         "id": "fixture-f6-2",
+        "id_origem": "fixture-f6-2",
         "name": "lifecycle",
         "type": "integracao",
         "status": "PLANEJADO",
@@ -214,7 +233,8 @@
         "observations": [
           "teste 01.01"
         ],
-        "origem": "asa-core.registry.projects.manifest"
+        "origem": "asa-core.registry.projects.manifest",
+        "reconciliacao_status": "NORMALIZADA"
       },
       "findings": []
     },
@@ -223,6 +243,7 @@
       "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\fixture-repair-positive\\manifest.json",
       "record": {
         "id": "fixture-repair-positive",
+        "id_origem": "fixture-repair-positive",
         "name": "Fixture Repair Positive",
         "type": "correcao-ajuste",
         "status": "PLANEJADO",
@@ -234,7 +255,8 @@
         "observations": [
           "Fixture controlada para validar project:repair em cenário positivo."
         ],
-        "origem": "asa-core.registry.projects.manifest"
+        "origem": "asa-core.registry.projects.manifest",
+        "reconciliacao_status": "QUARENTENA"
       },
       "findings": [
         {
@@ -247,6 +269,7 @@
       "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\fixture-repair-positive-02\\manifest.json",
       "record": {
         "id": "fixture-repair-positive-02",
+        "id_origem": "fixture-repair-positive-02",
         "name": "Fixture Repair Positive 02",
         "type": "correcao-ajuste",
         "status": "PLANEJADO",
@@ -258,7 +281,8 @@
         "observations": [
           "Fixture controlada para validar project:repair após reinicialização."
         ],
-        "origem": "asa-core.registry.projects.manifest"
+        "origem": "asa-core.registry.projects.manifest",
+        "reconciliacao_status": "QUARENTENA"
       },
       "findings": [
         {
@@ -271,6 +295,7 @@
       "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\fixture-test\\manifest.json",
       "record": {
         "id": "fixture-test",
+        "id_origem": "fixture-test",
         "name": "fixture-test",
         "type": "correcao-ajuste",
         "status": "PLANEJADO",
@@ -282,7 +307,8 @@
         "observations": [
           "Teste controlado v2 do manifesto enriquecido de backup e rollback."
         ],
-        "origem": "asa-core.registry.projects.manifest"
+        "origem": "asa-core.registry.projects.manifest",
+        "reconciliacao_status": "NORMALIZADA"
       },
       "findings": []
     },
@@ -291,6 +317,7 @@
       "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\Planilhas-VTEX-USAFLEX\\manifest.json",
       "record": {
         "id": "Planilhas-VTEX-USAFLEX",
+        "id_origem": "Planilhas-VTEX-USAFLEX",
         "name": "Planilhas-VTEX-USAFLEX",
         "type": "customizacao",
         "status": "PLANEJADO",
@@ -302,7 +329,8 @@
         "observations": [
           "Essa análise vai partir de uma documentação prévia, preparada após várias reuniões de levantamento e requisitos com o cliente.\nDocumento preparado pela gerente de projetos e sendo revisada por analista de negócios.\nA primeira rodada será analisar o documento preparado por ela, para identificar possíveis gaps e indicar correções, ajustes e complementar com diagramas de fluxo.\nApós validado pela equipe, ficarei como responsável por produzir os demais artefatos de análise."
         ],
-        "origem": "asa-core.registry.projects.manifest"
+        "origem": "asa-core.registry.projects.manifest",
+        "reconciliacao_status": "NORMALIZADA"
       },
       "findings": []
     },
@@ -310,21 +338,23 @@
       "status": "REQUIRES_REVIEW",
       "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\SIMULADO-01\\manifest.json",
       "record": {
-        "status": "",
+        "id": "QUARENTENA:SIMULADO-01",
+        "id_origem": "manifest:registry/projects/SIMULADO-01/manifest.json",
+        "name": "Quarentena SIMULADO-01",
+        "type": "DESCONHECIDO",
+        "status": "DRAFT",
         "priority": null,
         "flow_type": null,
         "manifest_path": "registry/projects/SIMULADO-01/manifest.json",
         "tasklist_path": "registry/projects/nova_funcionalidade/tasklist.json",
         "scope_path": null,
         "observations": [],
-        "origem": "asa-core.registry.projects.manifest"
+        "origem": "asa-core.registry.projects.manifest",
+        "reconciliacao_status": "QUARENTENA"
       },
       "findings": [
         {
           "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
-        },
-        {
-          "code": "ID_REQUIRED"
         }
       ]
     },
@@ -332,21 +362,23 @@
       "status": "REQUIRES_REVIEW",
       "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\TESTE001\\manifest.json",
       "record": {
-        "status": "",
+        "id": "QUARENTENA:TESTE001",
+        "id_origem": "manifest:registry/projects/TESTE001/manifest.json",
+        "name": "Quarentena TESTE001",
+        "type": "DESCONHECIDO",
+        "status": "DRAFT",
         "priority": null,
         "flow_type": null,
         "manifest_path": "registry/projects/TESTE001/manifest.json",
         "tasklist_path": "registry/projects/TESTE001/tasklist.json",
         "scope_path": null,
         "observations": [],
-        "origem": "asa-core.registry.projects.manifest"
+        "origem": "asa-core.registry.projects.manifest",
+        "reconciliacao_status": "QUARENTENA"
       },
       "findings": [
         {
           "code": "MANIFEST_CONTRACT_REQUIRES_REVIEW"
-        },
-        {
-          "code": "ID_REQUIRED"
         }
       ]
     },
@@ -355,6 +387,7 @@
       "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\projects\\usaflex-implementacao\\manifest.json",
       "record": {
         "id": "usaflex-implementacao",
+        "id_origem": "usaflex-implementacao",
         "name": "USAFLEX_Implementacao",
         "type": "implantacao_cliente",
         "status": "PLANEJADO",
@@ -366,7 +399,8 @@
         "observations": [
           "Seguir as orientações do cabeçalho do arquivo."
         ],
-        "origem": "asa-core.registry.projects.manifest"
+        "origem": "asa-core.registry.projects.manifest",
+        "reconciliacao_status": "NORMALIZADA"
       },
       "findings": []
     }

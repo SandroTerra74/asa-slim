@@ -14,10 +14,11 @@ function readJson(filePath) { return JSON.parse(fs.readFileSync(filePath, 'utf8'
 function normalize(manifestPath, manifest, projectDir) {
   const source = manifest.project || {};
   return {
-    id: source.id,
-    name: source.name,
-    type: source.type,
-    status: String(source.status || '').toUpperCase(),
+    id: source.id || `QUARENTENA:${projectDir}`,
+    id_origem: source.id || `manifest:registry/projects/${projectDir}/manifest.json`,
+    name: source.name || `Quarentena ${projectDir}`,
+    type: source.type || 'DESCONHECIDO',
+    status: String(source.status || 'DRAFT').toUpperCase(),
     priority: source.priority ?? null,
     flow_type: source.flow_type ?? null,
     manifest_path: path.relative(path.resolve(DEFAULT_ROOT, '..', '..'), manifestPath).replaceAll(path.sep, '/'),
@@ -42,6 +43,7 @@ const records = manifestPaths.map((manifestPath) => {
   const findings = [];
   if (manifest.contract !== 'asa-core.project-manifest' || manifest.version !== '1.0.0') findings.push({ code: 'MANIFEST_CONTRACT_REQUIRES_REVIEW' });
   try { validateProject(record); } catch (error) { findings.push({ code: error.message }); }
+  record.reconciliacao_status = findings.length ? 'QUARENTENA' : 'NORMALIZADA';
   return { status: findings.length ? 'REQUIRES_REVIEW' : 'READY', source: manifestPath, record, findings };
 });
 

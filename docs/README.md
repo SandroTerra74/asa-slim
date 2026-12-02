@@ -34,6 +34,7 @@ Este diretório concentra a documentação oficial do projeto.
 - [Contrato do apontamento v1](contracts/apontamento-v1.md)
 - [Contrato da task v1](contracts/task-v1.md)
 - [Contrato do project v1](contracts/project-v1.md)
+- [Consulta de projetos v1](contracts/project-query-v1.md)
 
 ## Writers
 
@@ -79,3 +80,4 @@ Este diretório concentra a documentação oficial do projeto.
 - [Gate do reconcile-session diagnóstico](acceptance/reconcile-session-diagnostic-gate-20261201.md)
 - [Gate da política do reconcile-session](acceptance/reconcile-session-policy-gate-20261202.md)
 - [Gate de reconciliação do project](acceptance/project-reconciliation-gate-20261202.md)
+- [Gate da consulta de projetos](acceptance/project-query-gate-20261202.md)
