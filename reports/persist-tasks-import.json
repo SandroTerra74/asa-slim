@@ -10,8 +10,8 @@
   "summary": {
     "source_count": 271,
     "committed_count": 0,
-    "committed_quarantine_count": 7,
-    "replay_count": 264,
+    "committed_quarantine_count": 0,
+    "replay_count": 271,
     "requires_review_count": 0
   },
   "results": [
@@ -551,32 +551,32 @@
       "projeto": "core_governance"
     },
     {
-      "status": "COMMITTED_QUARANTINE",
+      "status": "REPLAY",
       "id": "1",
       "projeto": "QUARENTENA"
     },
     {
-      "status": "COMMITTED_QUARANTINE",
+      "status": "REPLAY",
       "id": "2",
       "projeto": "QUARENTENA"
     },
     {
-      "status": "COMMITTED_QUARANTINE",
+      "status": "REPLAY",
       "id": "3",
       "projeto": "QUARENTENA"
     },
     {
-      "status": "COMMITTED_QUARANTINE",
+      "status": "REPLAY",
       "id": "4",
       "projeto": "QUARENTENA"
     },
     {
-      "status": "COMMITTED_QUARANTINE",
+      "status": "REPLAY",
       "id": "5",
       "projeto": "QUARENTENA"
     },
     {
-      "status": "COMMITTED_QUARANTINE",
+      "status": "REPLAY",
       "id": "6",
       "projeto": "QUARENTENA"
     },
@@ -1326,7 +1326,7 @@
       "projeto": "romaneio_itinerante"
     },
     {
-      "status": "COMMITTED_QUARANTINE",
+      "status": "REPLAY",
       "id": "INIT-001",
       "projeto": "QUARENTENA"
     },
@@ -1371,5 +1371,5 @@
       "projeto": "usaflex-implementacao"
     }
   ],
-  "generated_at": "2026-12-01T14:38:00.770Z"
+  "generated_at": "2026-12-02T11:55:01.567Z"
 }

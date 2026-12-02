@@ -5,7 +5,7 @@
   "target": "asa-slim",
   "writes_to_asa_core": false,
   "writes_to_slim_storage": false,
-  "generated_at": "2026-12-01T14:37:42.542Z",
+  "generated_at": "2026-12-02T11:54:46.199Z",
   "summary": {
     "source_count": 271,
     "ready_count": 264,
