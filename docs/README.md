@@ -12,6 +12,7 @@ Este diretório concentra a documentação oficial do projeto.
 - [Estratégia de migração](architecture/migration-strategy.md)
 - [Inventário inicial do asa-core](inventory/asa-core-inventory-20261201.md)
 - [Matriz de dependências por objeto](inventory/object-dependency-matrix-20261201.md)
+- [Inventário das transições de sessão no asa-core](inventory/session-transitions-20261207.md)
 
 ## Domínios
 
