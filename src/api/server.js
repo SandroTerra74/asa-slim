@@ -6,6 +6,7 @@ const { ApontamentoRepository } = require('../objects/apontamento/apontamento-re
 const { TaskRepository } = require('../objects/task/task-repository');
 const { ProjectionQueryService } = require('../projections/projection-query-service');
 const { ProjectQueryService } = require('../queries/project-query-service');
+const { ProjectStatusQueryService } = require('../queries/project-status-query-service');
 const { GovernanceQueryService } = require('../queries/governance-query-service');
 const { RegisterApontamentoWriter } = require('../writers/register-apontamento-writer');
 const { UpdateApontamentoWriter } = require('../writers/update-apontamento-writer');
@@ -37,6 +38,7 @@ const webDaily = path.resolve(__dirname, '../web/daily.html');
 const webKiViewer = path.resolve(__dirname, '../web/ki-viewer.html');
 const webReports = path.resolve(__dirname, '../web/reports.html');
 const webProjects = path.resolve(__dirname, '../web/projects.html');
+const webProjectStatus = path.resolve(__dirname, '../web/project-status.html');
 const webGovernance = path.resolve(__dirname, '../web/governance.html');
 const webApontamentos = path.resolve(__dirname, '../web/apontamentos.html');
 const webApontamentoEditar = path.resolve(__dirname, '../web/apontamentos-editar.html');
@@ -46,6 +48,7 @@ const store = new SqliteWasmStore();
 let apontamentos;
 let projectionQuery;
 let projectQuery;
+let projectStatusQuery;
 let governanceQuery;
 let registerApontamento;
 let updateApontamento;
@@ -126,6 +129,12 @@ async function handler(request, response) {
       response.end(page);
       return;
     }
+    if (request.method === 'GET' && url.pathname === '/project-status') {
+      const page = fs.readFileSync(webProjectStatus, 'utf8');
+      response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': Buffer.byteLength(page) });
+      response.end(page);
+      return;
+    }
     if (request.method === 'GET' && url.pathname === '/governance') {
       const page = fs.readFileSync(webGovernance, 'utf8');
       response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': Buffer.byteLength(page) });
@@ -165,6 +174,9 @@ async function handler(request, response) {
     if (request.method === 'GET' && url.pathname === '/api/projects') {
       const limitParam = url.searchParams.get('limit');
       return sendJson(response, 200, projectQuery.query({ status: url.searchParams.get('status') || null, reconciliacao_status: url.searchParams.get('reconciliacao_status') || null, limit: limitParam ? Number(limitParam) : 100 }));
+    }
+    if (request.method === 'GET' && url.pathname === '/api/project-status') {
+      return sendJson(response, 200, projectStatusQuery.query({ status: url.searchParams.get('status') || null, administrative_status: url.searchParams.get('administrative_status') || null, limit: url.searchParams.get('limit') ? Number(url.searchParams.get('limit')) : 100 }));
     }
     if (request.method === 'GET' && url.pathname === '/api/governance') {
       return sendJson(response, 200, governanceQuery.query());
@@ -298,6 +310,7 @@ async function main() {
   const tasks = new TaskRepository(store);
   projectionQuery = new ProjectionQueryService(store);
   projectQuery = new ProjectQueryService(store);
+  projectStatusQuery = new ProjectStatusQueryService(store);
   governanceQuery = new GovernanceQueryService(store);
   registerApontamento = new RegisterApontamentoWriter({ store, repository: apontamentos });
   updateApontamento = new UpdateApontamentoWriter({ store, repository: apontamentos });

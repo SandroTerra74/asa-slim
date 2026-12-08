@@ -98,6 +98,41 @@ class SqliteWasmStore {
       )
     `);
     this.db.run(`
+      CREATE TABLE IF NOT EXISTS project_status_state (
+        project_id TEXT PRIMARY KEY,
+        status TEXT,
+        administrative_status TEXT NOT NULL,
+        last_activity_at TEXT,
+        last_transition_at TEXT,
+        last_event TEXT,
+        source_task_id TEXT,
+        policy_version TEXT NOT NULL,
+        alert_json TEXT,
+        source_status TEXT,
+        observations_json TEXT NOT NULL DEFAULT '{}',
+        administrative_reason TEXT,
+        origem TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      )
+    `);
+    this.db.run(`
+      CREATE TABLE IF NOT EXISTS project_status_history (
+        id TEXT PRIMARY KEY,
+        project_id TEXT NOT NULL,
+        event TEXT NOT NULL,
+        status_from TEXT,
+        status_to TEXT,
+        administrative_status_from TEXT,
+        administrative_status_to TEXT,
+        effective_at TEXT NOT NULL,
+        actor TEXT NOT NULL,
+        rationale TEXT,
+        operation_id TEXT,
+        source_ref TEXT,
+        created_at TEXT NOT NULL
+      )
+    `);
+    this.db.run(`
       CREATE TABLE IF NOT EXISTS governance_dependencies (
         id TEXT PRIMARY KEY, id_origem TEXT NOT NULL, origem TEXT NOT NULL, snapshot_ref TEXT NOT NULL,
         source_ref TEXT, target_ref TEXT, dependency_type TEXT, status TEXT, scope TEXT,
@@ -245,6 +280,56 @@ class SqliteWasmStore {
   listProjects() {
     const result = this.db.exec('SELECT id, id_origem, reconciliacao_status, name, type, status, priority, flow_type, manifest_path, tasklist_path, scope_path, observations, origem FROM projects ORDER BY id');
     if (!result.length) return []; return result[0].values.map((row) => this.rowToObject(result[0].columns, row));
+  }
+
+  upsertProjectStatusState(state) {
+    const statement = this.db.prepare(`
+      INSERT INTO project_status_state
+      (project_id, status, administrative_status, last_activity_at, last_transition_at, last_event, source_task_id, policy_version, alert_json, source_status, observations_json, administrative_reason, origem, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(project_id) DO UPDATE SET status=excluded.status, administrative_status=excluded.administrative_status,
+      last_activity_at=excluded.last_activity_at, last_transition_at=excluded.last_transition_at, last_event=excluded.last_event,
+      source_task_id=excluded.source_task_id, policy_version=excluded.policy_version, alert_json=excluded.alert_json,
+      source_status=excluded.source_status, observations_json=excluded.observations_json, administrative_reason=excluded.administrative_reason,
+      origem=excluded.origem, updated_at=excluded.updated_at
+    `);
+    statement.run([state.project_id, state.status, state.administrative_status, state.last_activity_at, state.last_transition_at, state.last_event, state.source_task_id, state.policy_version, JSON.stringify(state.alert || null), state.source_status, JSON.stringify(state.observations || {}), state.administrative_reason, state.origem || 'asa-core-project-status', state.updated_at || new Date().toISOString()]);
+    statement.free();
+    this.persist();
+    return this.getProjectStatusState(state.project_id);
+  }
+
+  getProjectStatusState(projectId) {
+    const statement = this.db.prepare('SELECT * FROM project_status_state WHERE project_id = ?');
+    statement.bind([projectId]);
+    const value = statement.step() ? this.rowToObject(statement.getColumnNames(), statement.get()) : null;
+    statement.free();
+    if (value) { value.alert = JSON.parse(value.alert_json || 'null'); value.observations = JSON.parse(value.observations_json || '{}'); }
+    return value;
+  }
+
+  listProjectStatusStates() {
+    const result = this.db.exec('SELECT * FROM project_status_state ORDER BY project_id');
+    if (!result.length) return [];
+    return result[0].values.map((row) => this.getProjectStatusState(row[0]));
+  }
+
+  insertProjectStatusHistory(event) {
+    const statement = this.db.prepare(`INSERT INTO project_status_history
+      (id, project_id, event, status_from, status_to, administrative_status_from, administrative_status_to, effective_at, actor, rationale, operation_id, source_ref, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+    statement.run([event.id, event.project_id, event.event, event.status_from, event.status_to, event.administrative_status_from, event.administrative_status_to, event.effective_at, event.actor, event.rationale, event.operation_id, event.source_ref, event.created_at || new Date().toISOString()]);
+    statement.free();
+    this.persist();
+  }
+
+  listProjectStatusHistory(projectId) {
+    const statement = this.db.prepare('SELECT * FROM project_status_history WHERE project_id = ? ORDER BY effective_at DESC, id DESC');
+    statement.bind([projectId]);
+    const values = [];
+    while (statement.step()) values.push(this.rowToObject(statement.getColumnNames(), statement.get()));
+    statement.free();
+    return values;
   }
 
   getSession(id) {
