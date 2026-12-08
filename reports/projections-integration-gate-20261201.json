@@ -2,7 +2,7 @@
   "schema": "asa-slim.projections-integration-gate.v1",
   "gate": "PROJECTIONS_INTEGRATION",
   "mode": "READ_ONLY_VALIDATION",
-  "generated_at": "2026-12-01T18:23:50.587Z",
+  "generated_at": "2026-12-08T18:49:22.443Z",
   "date": "2026-12-01",
   "writes_to_asa_core": false,
   "writes_to_slim_storage": false,
@@ -36,7 +36,7 @@
   "sources": {
     "kanban": {
       "projection_id": "kanban",
-      "generated_at": "2026-12-01T18:23:50.508Z",
+      "generated_at": "2026-12-08T18:49:22.320Z",
       "source_refs": [
         "tasks",
         "time_blocks",
@@ -1334,6 +1334,17 @@
           "time_blocks_count": 4,
           "hours_total": 9.07,
           "apontamentos_count": 0
+        },
+        {
+          "task_id": "20261201002",
+          "projeto": "asa_core_slim",
+          "descricao": "Teste do writer register",
+          "status": "PLANEJADO",
+          "fase": null,
+          "gate": null,
+          "time_blocks_count": 0,
+          "hours_total": 0,
+          "apontamentos_count": 1
         },
         {
           "task_id": "INIT-001",
@@ -2810,6 +2821,17 @@
           "apontamentos_count": 0
         },
         {
+          "task_id": "20261202001",
+          "projeto": "api_reversa_correios",
+          "descricao": "Reunião para alinhamento de levantamento de requisitos",
+          "status": "PAUSADO",
+          "fase": null,
+          "gate": null,
+          "time_blocks_count": 0,
+          "hours_total": 0,
+          "apontamentos_count": 0
+        },
+        {
           "task_id": "20260902002",
           "projeto": "gestao",
           "descricao": "Definições Marketplace",
@@ -2871,8 +2893,8 @@
           "status": "EM_ANDAMENTO",
           "fase": "F0",
           "gate": "demanda_classificada",
-          "time_blocks_count": 3,
-          "hours_total": 2.15,
+          "time_blocks_count": 5,
+          "hours_total": 9.65,
           "apontamentos_count": 0
         },
         {
@@ -3032,18 +3054,18 @@
       ],
       "diagnostics": {
         "source_counts": {
-          "tasks": 271,
-          "time_blocks": 475,
-          "apontamentos": 4
+          "tasks": 273,
+          "time_blocks": 477,
+          "apontamentos": 6
         },
-        "matched_task_count": 271,
-        "returned_task_count": 271,
+        "matched_task_count": 273,
+        "returned_task_count": 273,
         "truncated": false
       }
     },
     "daily": {
       "projection_id": "daily",
-      "generated_at": "2026-12-01T18:23:50.527Z",
+      "generated_at": "2026-12-08T18:49:22.347Z",
       "date": "2026-12-01",
       "source_refs": [
         "tasks",
@@ -3057,8 +3079,8 @@
       },
       "summary": {
         "blocks": 4,
-        "hours": 3.48,
-        "events": 4,
+        "hours": 7.630000000000001,
+        "events": 6,
         "tasks_in_progress": 1
       },
       "items": [
@@ -3090,15 +3112,15 @@
         }
       ],
       "pendencias": [
-        "Retomar task somente quando necessário; writers permanecem em task própria."
+        "Retomar a task 20261201001 somente quando necessario; validar proximo objeto do slim."
       ],
-      "proxima_acao": "Retomar task somente quando necessário; writers permanecem em task própria.",
+      "proxima_acao": "Retomar a task 20261201001 somente quando necessario; validar proximo objeto do slim.",
       "diagnostics": {
         "source_counts": {
-          "tasks": 271,
-          "time_blocks": 475,
+          "tasks": 273,
+          "time_blocks": 477,
           "sessions": 1,
-          "apontamentos": 4
+          "apontamentos": 6
         },
         "returned_done_count": 1,
         "returned_in_progress_count": 1,
@@ -3107,7 +3129,7 @@
     },
     "ki_viewer": {
       "projection_id": "ki-viewer",
-      "generated_at": "2026-12-01T18:23:50.548Z",
+      "generated_at": "2026-12-08T18:49:22.374Z",
       "source_refs": [
         "tasks",
         "time_blocks",
@@ -4289,6 +4311,16 @@
           "gate": "contexto_confirmado",
           "time_blocks_count": 4,
           "hours_total": 9.07
+        },
+        {
+          "task_id": "20261201002",
+          "projeto": "asa_core_slim",
+          "descricao": "Teste do writer register",
+          "status": "PLANEJADO",
+          "fase": null,
+          "gate": null,
+          "time_blocks_count": 0,
+          "hours_total": 0
         },
         {
           "task_id": "INIT-001",
@@ -5631,6 +5663,16 @@
           "hours_total": 14.75
         },
         {
+          "task_id": "20261202001",
+          "projeto": "api_reversa_correios",
+          "descricao": "Reunião para alinhamento de levantamento de requisitos",
+          "status": "PAUSADO",
+          "fase": null,
+          "gate": null,
+          "time_blocks_count": 0,
+          "hours_total": 0
+        },
+        {
           "task_id": "20260902002",
           "projeto": "gestao",
           "descricao": "Definições Marketplace",
@@ -5687,8 +5729,8 @@
           "status": "EM_ANDAMENTO",
           "fase": "F0",
           "gate": "demanda_classificada",
-          "time_blocks_count": 3,
-          "hours_total": 2.15
+          "time_blocks_count": 5,
+          "hours_total": 9.65
         },
         {
           "task_id": "20261001005",
@@ -5834,42 +5876,42 @@
       "session": {
         "id": "SESSION-CURRENT",
         "estado": "ATIVO",
-        "timestamp": "2026-12-01T16:47:01Z",
+        "timestamp": "2026-12-02T16:48:50Z",
         "task_ativa": "20261201001",
-        "resumo": "Task 20261201001 aberta com o bloco TT-20261201-004 pelo fluxo operacional."
+        "resumo": "Task 20261201001 aberta com o bloco TT-20261202-002 pelo fluxo operacional."
       },
       "active_blocks": [
         {
-          "id": "TT-20261201-004",
+          "id": "TT-20261202-002",
           "task_id": "20261201001",
           "projeto": "asa_core_slim",
-          "inicio": "01/12/2026 13:46",
+          "inicio": "02/12/2026 13:48",
           "status": "EM_ANDAMENTO"
         }
       ],
       "summary": {
-        "tasks": 271,
-        "matched_tasks": 271,
+        "tasks": 273,
+        "matched_tasks": 273,
         "active_tasks": 1,
         "active_blocks": 1,
-        "hours": 782.2196000000005,
-        "apontamentos": 4
+        "hours": 789.7196000000005,
+        "apontamentos": 6
       },
       "diagnostics": {
         "issues": [],
-        "returned_task_count": 271,
+        "returned_task_count": 273,
         "truncated": false,
         "source_counts": {
-          "tasks": 271,
-          "time_blocks": 475,
+          "tasks": 273,
+          "time_blocks": 477,
           "sessions": 1,
-          "apontamentos": 4
+          "apontamentos": 6
         }
       }
     },
     "reports": {
       "projection_id": "reports",
-      "generated_at": "2026-12-01T18:23:50.577Z",
+      "generated_at": "2026-12-08T18:49:22.415Z",
       "source_refs": [
         "time_blocks",
         "tasks"
@@ -6016,6 +6058,15 @@
           "suspensos": 0
         },
         {
+          "projeto": "asa_core_slim",
+          "blocks": 5,
+          "hours": 9.65,
+          "em_andamento": 1,
+          "pausados": 4,
+          "concluidos": 0,
+          "suspensos": 0
+        },
+        {
           "projeto": "asa-platform-foundation",
           "blocks": 7,
           "hours": 7.64,
@@ -6056,15 +6107,6 @@
           "blocks": 2,
           "hours": 3.11,
           "em_andamento": 0,
-          "pausados": 2,
-          "concluidos": 0,
-          "suspensos": 0
-        },
-        {
-          "projeto": "asa_core_slim",
-          "blocks": 3,
-          "hours": 2.15,
-          "em_andamento": 1,
           "pausados": 2,
           "concluidos": 0,
           "suspensos": 0
@@ -6152,15 +6194,15 @@
         }
       ],
       "summary": {
-        "total_hours": 782.2196000000005,
-        "total_blocks": 475,
+        "total_hours": 789.7196000000005,
+        "total_blocks": 477,
         "projects": 30,
         "active_blocks": 1,
-        "tasks": 271
+        "tasks": 273
       },
       "distribution": {
         "by_status": {
-          "PAUSADO": 283,
+          "PAUSADO": 285,
           "CONCLUIDO": 189,
           "SUSPENSO": 2,
           "EM_ANDAMENTO": 1
@@ -6168,8 +6210,8 @@
       },
       "diagnostics": {
         "source_counts": {
-          "tasks": 271,
-          "time_blocks": 475
+          "tasks": 273,
+          "time_blocks": 477
         },
         "returned_project_count": 30,
         "truncated": false
@@ -6181,30 +6223,30 @@
       "id": "SESSION-CURRENT",
       "id_origem": "registry/session-state.json",
       "schema_version": "1.0.0",
-      "timestamp": "2026-12-01T16:47:01Z",
+      "timestamp": "2026-12-02T16:48:50Z",
       "estado": "ATIVO",
-      "resumo": "Task 20261201001 aberta com o bloco TT-20261201-004 pelo fluxo operacional.",
+      "resumo": "Task 20261201001 aberta com o bloco TT-20261202-002 pelo fluxo operacional.",
       "pendencias": [
-        "Retomar task somente quando necessário; writers permanecem em task própria."
+        "Retomar a task 20261201001 somente quando necessario; validar proximo objeto do slim."
       ],
       "task_ativa": "20261201001",
-      "snapshot": "20261127T145636_session.md",
+      "snapshot": "20261202T144402_session.md",
       "encoding": "UTF-8-no-BOM",
       "origem": "asa-core.registry.session-state"
     },
     "active_blocks": [
       {
-        "id": "TT-20261201-004",
-        "id_origem": "TT-20261201-004",
+        "id": "TT-20261202-002",
+        "id_origem": "TT-20261202-002",
         "task_id": "20261201001",
         "projeto": "asa_core_slim",
         "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
-        "data": "01/12/2026",
-        "inicio": "01/12/2026 13:46",
+        "data": "02/12/2026",
+        "inicio": "02/12/2026 13:48",
         "fim": null,
         "status": "EM_ANDAMENTO",
         "duracao_horas": null,
-        "observacao": "Nova sessão da implementação do objeto time-block após rotação deliberada do bloco anterior.",
+        "observacao": "Continuidade da task asa_core_slim após validação da consulta persistida de core_governance.",
         "origem": "asa-core.registry.time_tracking"
       }
     ]

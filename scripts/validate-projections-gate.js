@@ -13,7 +13,7 @@ const outputPath = path.join(root, 'reports', 'projections-integration-gate-2026
 function writeJson(filePath, value) { fs.mkdirSync(path.dirname(filePath), { recursive: true }); fs.writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`, 'utf8'); }
 
 async function main() {
-  const store = await new SqliteWasmStore().open();
+  const store = await new SqliteWasmStore({ persistOnOpen: false }).open();
   try {
     const kanban = new KanbanProjection(store).query({ limit: 1000 });
     const daily = new DailyProjection(store).query({ date, limit: 1000 });
