@@ -8,7 +8,7 @@ Este documento corrige o inventario preliminar que comparava apenas as tasklists
 
 | Classificacao | Quantidade | Tratamento |
 |---|---:|---|
-| `GLOBAL_SOURCE_PROJECT_TASKLIST_GAP` | 96 | Preservar o vinculo com `core_governance`; manter a fonte global ate eventual migracao para tasklist propria |
+| `SOURCE_AND_TARGET` | 96 | Tasklist propria de `core_governance` materializada e validada |
 | `SLIM_SCOPE_TASKLIST_GAP` | 1 | Preservar como task do escopo asa_core_slim |
 | `HISTORICAL_RECURRING_TRACKING` | 1 | Preservar como historico recorrente do projeto Assets |
 | `GESTAO_ACTIVITY_SCOPE` | 10 | Preservar como atividade do escopo gestao |
@@ -18,7 +18,7 @@ Este documento corrige o inventario preliminar que comparava apenas as tasklists
 
 ## Regra aplicada as 96 tasks
 
-As 96 tasks continuam pertencendo a `core_governance`. A classificacao nao altera IDs, descricoes, status, datas ou referencias. Ela apenas registra que a origem fisica e a fonte global e que falta a tasklist propria do projeto.
+As 96 tasks continuam pertencendo a `core_governance`. A migracao materializou a tasklist propria, preservando IDs, descricoes, status, datas e referencias. A fonte global nao possui mais tasks de `core_governance`.
 
 As 12 tasks inicialmente classificadas de forma generica como `TARGET_ONLY_LEGACY` foram contextualizadas: uma pertence ao Slim, uma e historico recorrente de `Assets` e dez pertencem ao escopo administrativo `gestao`.
 
@@ -26,4 +26,4 @@ O SQLite recebeu somente a classificacao auxiliar na tabela `task_reconciliation
 
 ## Pendencia posterior
 
-As 12 tasks nao devem mais ser tratadas como um conjunto homogeneo de legado. Sua classificacao contextual foi persistida; a futura integracao com o Redmine continua fora do escopo desta etapa.
+As 12 tasks nao devem ser tratadas como um conjunto homogeneo de legado. Sua classificacao contextual foi persistida; a futura integracao com o Redmine continua fora do escopo desta etapa.
