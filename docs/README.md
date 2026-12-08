@@ -24,6 +24,7 @@ Este diretório concentra a documentação oficial do projeto.
 - [Reconciliação de tasks](inventory/task-reconciliation-20261208.md)
 - [Dry-run de reconciliação de tasks](acceptance/task-reconciliation-dry-run-20261208.md)
 - [Listagem das tasks legadas do SQLite](inventory/task-legacy-only-sqlite-20261208.md)
+- [Gate da classificação auxiliar de tasks](acceptance/task-reconciliation-state-gate-20261208.md)
 
 ## Domínios
 

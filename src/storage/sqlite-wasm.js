@@ -133,6 +133,22 @@ class SqliteWasmStore {
       )
     `);
     this.db.run(`
+      CREATE TABLE IF NOT EXISTS task_reconciliation_state (
+        task_id TEXT PRIMARY KEY,
+        classification TEXT NOT NULL,
+        source_presence INTEGER NOT NULL,
+        target_presence INTEGER NOT NULL,
+        reconciliation_status TEXT NOT NULL,
+        review_required INTEGER NOT NULL DEFAULT 1,
+        source_ref TEXT,
+        target_ref TEXT,
+        rationale TEXT,
+        reviewed_at TEXT,
+        origem TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      )
+    `);
+    this.db.run(`
       CREATE TABLE IF NOT EXISTS governance_dependencies (
         id TEXT PRIMARY KEY, id_origem TEXT NOT NULL, origem TEXT NOT NULL, snapshot_ref TEXT NOT NULL,
         source_ref TEXT, target_ref TEXT, dependency_type TEXT, status TEXT, scope TEXT,
@@ -345,6 +361,27 @@ class SqliteWasmStore {
     while (statement.step()) values.push(this.rowToObject(statement.getColumnNames(), statement.get()));
     statement.free();
     return values;
+  }
+
+  upsertTaskReconciliationState(state) {
+    const statement = this.db.prepare(`
+      INSERT INTO task_reconciliation_state
+      (task_id, classification, source_presence, target_presence, reconciliation_status, review_required, source_ref, target_ref, rationale, reviewed_at, origem, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(task_id) DO UPDATE SET classification=excluded.classification, source_presence=excluded.source_presence,
+      target_presence=excluded.target_presence, reconciliation_status=excluded.reconciliation_status, review_required=excluded.review_required,
+      source_ref=excluded.source_ref, target_ref=excluded.target_ref, rationale=excluded.rationale, reviewed_at=excluded.reviewed_at,
+      origem=excluded.origem, updated_at=excluded.updated_at
+    `);
+    statement.run([state.task_id, state.classification, state.source_presence ? 1 : 0, state.target_presence ? 1 : 0, state.reconciliation_status, state.review_required === false ? 0 : 1, state.source_ref ?? null, state.target_ref ?? null, state.rationale ?? null, state.reviewed_at ?? null, state.origem || 'asa-core-task-reconciliation', state.updated_at || new Date().toISOString()]);
+    statement.free();
+    this.persist();
+  }
+
+  listTaskReconciliationStates() {
+    const result = this.db.exec('SELECT * FROM task_reconciliation_state ORDER BY task_id');
+    if (!result.length) return [];
+    return result[0].values.map((row) => this.rowToObject(result[0].columns, row));
   }
 
   getSession(id) {

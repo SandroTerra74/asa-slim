@@ -1,0 +1,13 @@
+{
+  "schema": "asa-slim.task-reconciliation-import-receipt",
+  "version": "1.0.0",
+  "persisted": true,
+  "imported_classifications": 273,
+  "matched_without_mismatch": 156,
+  "source_only": 1,
+  "target_only": 108,
+  "field_mismatch": 8,
+  "table_rows": 273,
+  "source_inventory": "asa-slim.task-reconciliation-inventory",
+  "dry_run": "asa-slim.task-reconciliation-dry-run"
+}

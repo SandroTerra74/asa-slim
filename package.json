@@ -42,6 +42,7 @@
     "inventory:task-reconciliation": "node scripts/inventory-task-reconciliation.js",
     "dry-run:task-reconciliation": "node scripts/dry-run-task-reconciliation.js",
     "report:task-legacy-markdown": "node scripts/generate-task-legacy-markdown.js",
+    "import:task-reconciliation": "node scripts/import-task-reconciliation-state.js",
     "refresh:session-time": "node scripts/refresh-session-time.js",
     "inventory:projections": "node scripts/inventory-projections.js",
     "validate:projections": "node scripts/validate-projections-gate.js",
