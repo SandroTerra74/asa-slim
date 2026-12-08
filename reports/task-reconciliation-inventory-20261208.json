@@ -1,0 +1,320 @@
+{
+  "schema": "asa-slim.task-reconciliation-inventory",
+  "version": "1.0.0",
+  "mode": "READ_ONLY_INVENTORY",
+  "persisted": false,
+  "sources": {
+    "asa_core": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core",
+    "sqlite": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\data\\asa-slim.sqlite"
+  },
+  "summary": {
+    "source_count": 165,
+    "target_count": 272,
+    "shared_count": 164,
+    "source_only_count": 1,
+    "target_only_count": 108,
+    "duplicate_source_id_count": 0,
+    "field_mismatch_count": 8
+  },
+  "distributions": {
+    "source_status": {
+      "CONCLUIDO": 130,
+      "PAUSADO": 28,
+      "PLANEJADO": 6,
+      "EM_ANDAMENTO": 1
+    },
+    "target_status": {
+      "PAUSADO": 29,
+      "CONCLUIDO": 229,
+      "PLANEJADO": 13,
+      "EM_ANDAMENTO": 1
+    },
+    "source_project": {
+      "4388": 1,
+      "4629": 1,
+      "6658": 1,
+      "7622": 3,
+      "NULL": 7,
+      "4867_termolar": 1,
+      "7285-gateway-sefaz": 1,
+      "7533_assets": 1,
+      "8008-e-8029": 2,
+      "api_polling": 2,
+      "api_reversa_correios": 4,
+      "asa-backup-governance": 2,
+      "asa-daily": 1,
+      "asa-kanban-observability": 1,
+      "asa-platform-foundation": 3,
+      "asa-traceability": 2,
+      "asa-wcc": 12,
+      "asa_core_slim": 1,
+      "Assets": 1,
+      "FaaSReleaseNotes": 1,
+      "fixture-f6-2": 1,
+      "fixture-test": 1,
+      "fluxo_analise_redmine": 3,
+      "gestao": 67,
+      "insucessos_infoar": 1,
+      "IVA": 14,
+      "iva_frigelar": 2,
+      "Java_to_Angular": 4,
+      "java_to_faas_revisao": 1,
+      "mercato2349701": 2,
+      "Planilhas-VTEX-USAFLEX": 1,
+      "romaneio_itinerante": 12,
+      "TESTE001": 6,
+      "tracking_harman": 1,
+      "usaflex-implementacao": 1
+    },
+    "target_project": {
+      "4388": 1,
+      "4629": 1,
+      "6658": 1,
+      "7622": 3,
+      "IVA": 14,
+      "Java_to_Angular": 4,
+      "gestao": 77,
+      "TESTE001": 6,
+      "romaneio_itinerante": 12,
+      "core_governance": 96,
+      "FaaSReleaseNotes": 1,
+      "asa-wcc": 12,
+      "asa-backup-governance": 2,
+      "api_polling": 2,
+      "asa-platform-foundation": 3,
+      "asa-kanban-observability": 1,
+      "asa-traceability": 2,
+      "asa-daily": 1,
+      "tracking_harman": 1,
+      "iva_frigelar": 2,
+      "mercato2349701": 2,
+      "fixture-f6-2": 1,
+      "4867_termolar": 1,
+      "asa_core_slim": 2,
+      "QUARENTENA": 7,
+      "8008-e-8029": 2,
+      "java_to_faas_revisao": 1,
+      "Planilhas-VTEX-USAFLEX": 1,
+      "fixture-test": 1,
+      "7285-gateway-sefaz": 1,
+      "api_reversa_correios": 3,
+      "fluxo_analise_redmine": 3,
+      "Assets": 2,
+      "7533_assets": 1,
+      "insucessos_infoar": 1,
+      "usaflex-implementacao": 1
+    }
+  },
+  "duplicate_source_ids": [],
+  "source_only_ids": [
+    "20261202001"
+  ],
+  "target_only_ids": [
+    "20261130008",
+    "20261130007",
+    "20261130006",
+    "20261130005",
+    "20261130004",
+    "20261130003",
+    "20261130002",
+    "20261130001",
+    "20260730002",
+    "20260730001",
+    "20260929019",
+    "20260929018",
+    "20260929017",
+    "20260929016",
+    "20260929015",
+    "20260929014",
+    "20260929013",
+    "20260929012",
+    "20260929011",
+    "20260929010",
+    "20260929009",
+    "20260929007",
+    "20260929006",
+    "20260929005",
+    "20260929004",
+    "20260929003",
+    "20260929002",
+    "20260929001",
+    "20260728001",
+    "20261027002",
+    "20260727001",
+    "TESTE-002",
+    "TESTE-001",
+    "20260526004",
+    "20260526003",
+    "20260526002",
+    "20260526001",
+    "20260525003",
+    "20260525001",
+    "20260522007",
+    "20260522006",
+    "20260522004",
+    "20260522003",
+    "20260522002",
+    "20260522001",
+    "20260626001",
+    "20261124001",
+    "20260623004",
+    "20260623001",
+    "20260523024",
+    "20260523023",
+    "20260523022",
+    "20260523021",
+    "20260523020",
+    "20260523014",
+    "20260523013",
+    "20260523012",
+    "20260523011",
+    "20260523010",
+    "20260522009",
+    "20260522008",
+    "20261021002",
+    "20260721002",
+    "20260721001",
+    "20261201002",
+    "20260720002",
+    "20260720001",
+    "20261119001",
+    "20260619002",
+    "20261117005",
+    "20261117004",
+    "20261117003",
+    "20261117001",
+    "20260717001",
+    "20260716005",
+    "20260716004",
+    "20260716003",
+    "20260716002",
+    "20260716001",
+    "20260715002",
+    "20260615003",
+    "20260813001",
+    "20260813003",
+    "20260813002",
+    "20260713002",
+    "20260612009",
+    "20260612008",
+    "20260612007",
+    "20260612006",
+    "20260612005",
+    "20260612004",
+    "20260612003",
+    "20260612002",
+    "20260612001",
+    "20260911003",
+    "20260911002",
+    "20260911001",
+    "20260611001",
+    "20260611002",
+    "20260910005",
+    "20260910004",
+    "20260910003",
+    "20260910001",
+    "20261007002",
+    "20260904001",
+    "20260702002",
+    "20260702001",
+    "20261001001"
+  ],
+  "field_mismatches": [
+    {
+      "id": "1",
+      "fields": [
+        "projeto"
+      ],
+      "source": {
+        "projeto": null
+      },
+      "target": {
+        "projeto": "QUARENTENA"
+      }
+    },
+    {
+      "id": "2",
+      "fields": [
+        "projeto"
+      ],
+      "source": {
+        "projeto": null
+      },
+      "target": {
+        "projeto": "QUARENTENA"
+      }
+    },
+    {
+      "id": "3",
+      "fields": [
+        "projeto"
+      ],
+      "source": {
+        "projeto": null
+      },
+      "target": {
+        "projeto": "QUARENTENA"
+      }
+    },
+    {
+      "id": "4",
+      "fields": [
+        "projeto"
+      ],
+      "source": {
+        "projeto": null
+      },
+      "target": {
+        "projeto": "QUARENTENA"
+      }
+    },
+    {
+      "id": "5",
+      "fields": [
+        "projeto"
+      ],
+      "source": {
+        "projeto": null
+      },
+      "target": {
+        "projeto": "QUARENTENA"
+      }
+    },
+    {
+      "id": "6",
+      "fields": [
+        "projeto"
+      ],
+      "source": {
+        "projeto": null
+      },
+      "target": {
+        "projeto": "QUARENTENA"
+      }
+    },
+    {
+      "id": "20261110001",
+      "fields": [
+        "fim"
+      ],
+      "source": {
+        "fim": "07/12/2026 12:00"
+      },
+      "target": {
+        "fim": "26/11/2026 17:55"
+      }
+    },
+    {
+      "id": "INIT-001",
+      "fields": [
+        "projeto"
+      ],
+      "source": {
+        "projeto": null
+      },
+      "target": {
+        "projeto": "QUARENTENA"
+      }
+    }
+  ]
+}

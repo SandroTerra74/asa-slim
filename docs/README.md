@@ -21,6 +21,7 @@ Este diretório concentra a documentação oficial do projeto.
 - [Aceite visual da migração do catálogo](acceptance/project-catalog-migration-visual-gate-20261208.md)
 - [Inventário geral da migração](inventory/slim-migration-inventory-20261208.md)
 - [WBS da migração federada](migration/wbs-slim-migration-20261208.md)
+- [Reconciliação de tasks](inventory/task-reconciliation-20261208.md)
 
 ## Domínios
 
