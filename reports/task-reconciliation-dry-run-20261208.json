@@ -12,9 +12,13 @@
   },
   "summary": {
     "source_only": 1,
-    "target_only": 108,
+    "target_only": 12,
     "target_only_quarantine": 0,
-    "target_only_legacy": 108,
+    "target_only_legacy": 0,
+    "slim_scope_tasklist_gap": 1,
+    "historical_recurring_tracking": 1,
+    "gestao_activity_scope": 10,
+    "global_source_project_tasklist_gap": 96,
     "field_mismatch": 8,
     "writable_records": 0
   },
@@ -29,975 +33,881 @@
   ],
   "target_only": [
     {
-      "task_id": "20261130008",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20261130007",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20261130006",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20261130005",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20261130004",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20261130003",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20261130002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20261130001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
       "task_id": "20260730002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
+      "classification": "GESTAO_ACTIVITY_SCOPE",
+      "disposition": "CLASSIFIED",
+      "proposed_action": "PRESERVE_AS_GESTAO_ACTIVITY",
+      "source_of_truth": "GESTAO_ACTIVITY_SCOPE",
       "target_reconciliation_status": "NORMALIZADA",
       "target_project": "gestao"
     },
     {
       "task_id": "20260730001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
+      "classification": "GESTAO_ACTIVITY_SCOPE",
+      "disposition": "CLASSIFIED",
+      "proposed_action": "PRESERVE_AS_GESTAO_ACTIVITY",
+      "source_of_truth": "GESTAO_ACTIVITY_SCOPE",
       "target_reconciliation_status": "NORMALIZADA",
       "target_project": "gestao"
-    },
-    {
-      "task_id": "20260929019",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260929018",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260929017",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260929016",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260929015",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260929014",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260929013",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260929012",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260929011",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260929010",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260929009",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260929007",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260929006",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260929005",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260929004",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260929003",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260929002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260929001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
     },
     {
       "task_id": "20260728001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
+      "classification": "GESTAO_ACTIVITY_SCOPE",
+      "disposition": "CLASSIFIED",
+      "proposed_action": "PRESERVE_AS_GESTAO_ACTIVITY",
+      "source_of_truth": "GESTAO_ACTIVITY_SCOPE",
       "target_reconciliation_status": "NORMALIZADA",
       "target_project": "gestao"
     },
     {
-      "task_id": "20261027002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260727001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "TESTE-002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "TESTE-001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260526004",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260526003",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260526002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260526001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260525003",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260525001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260522007",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260522006",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260522004",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260522003",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260522002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260522001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260626001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20261124001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260623004",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260623001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260523024",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260523023",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260523022",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260523021",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260523020",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260523014",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260523013",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260523012",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260523011",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260523010",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260522009",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260522008",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
       "task_id": "20261021002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
+      "classification": "GESTAO_ACTIVITY_SCOPE",
+      "disposition": "CLASSIFIED",
+      "proposed_action": "PRESERVE_AS_GESTAO_ACTIVITY",
+      "source_of_truth": "GESTAO_ACTIVITY_SCOPE",
       "target_reconciliation_status": "NORMALIZADA",
       "target_project": "gestao"
     },
     {
       "task_id": "20260721002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
+      "classification": "GESTAO_ACTIVITY_SCOPE",
+      "disposition": "CLASSIFIED",
+      "proposed_action": "PRESERVE_AS_GESTAO_ACTIVITY",
+      "source_of_truth": "GESTAO_ACTIVITY_SCOPE",
       "target_reconciliation_status": "NORMALIZADA",
       "target_project": "gestao"
     },
     {
-      "task_id": "20260721001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
       "task_id": "20261201002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
+      "classification": "SLIM_SCOPE_TASKLIST_GAP",
+      "disposition": "CLASSIFIED",
+      "proposed_action": "PRESERVE_AS_SLIM_SCOPE",
+      "source_of_truth": "ASA_CORE_PROJECT_SCOPE",
       "target_reconciliation_status": "NORMALIZADA",
       "target_project": "asa_core_slim"
     },
     {
       "task_id": "20260720002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
+      "classification": "GESTAO_ACTIVITY_SCOPE",
+      "disposition": "CLASSIFIED",
+      "proposed_action": "PRESERVE_AS_GESTAO_ACTIVITY",
+      "source_of_truth": "GESTAO_ACTIVITY_SCOPE",
       "target_reconciliation_status": "NORMALIZADA",
       "target_project": "gestao"
-    },
-    {
-      "task_id": "20260720001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20261119001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260619002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20261117005",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20261117004",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20261117003",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20261117001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260717001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260716005",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
     },
     {
       "task_id": "20260716004",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
+      "classification": "GESTAO_ACTIVITY_SCOPE",
+      "disposition": "CLASSIFIED",
+      "proposed_action": "PRESERVE_AS_GESTAO_ACTIVITY",
+      "source_of_truth": "GESTAO_ACTIVITY_SCOPE",
       "target_reconciliation_status": "NORMALIZADA",
       "target_project": "gestao"
-    },
-    {
-      "task_id": "20260716003",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260716002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260716001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
     },
     {
       "task_id": "20260715002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
+      "classification": "GESTAO_ACTIVITY_SCOPE",
+      "disposition": "CLASSIFIED",
+      "proposed_action": "PRESERVE_AS_GESTAO_ACTIVITY",
+      "source_of_truth": "GESTAO_ACTIVITY_SCOPE",
       "target_reconciliation_status": "NORMALIZADA",
       "target_project": "gestao"
     },
     {
-      "task_id": "20260615003",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260813001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260813003",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260813002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260713002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260612009",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260612008",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260612007",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260612006",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260612005",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260612004",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260612003",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260612002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260612001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260911003",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260911002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260911001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260611001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
       "task_id": "20260611002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
+      "classification": "HISTORICAL_RECURRING_TRACKING",
+      "disposition": "CLASSIFIED",
+      "proposed_action": "PRESERVE_AS_COMPLETED_PROJECT_HISTORY",
+      "source_of_truth": "HISTORICAL_PROJECT_TRACKING",
       "target_reconciliation_status": "NORMALIZADA",
       "target_project": "Assets"
     },
     {
-      "task_id": "20260910005",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260910004",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260910003",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260910001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20261007002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
-      "task_id": "20260904001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
-      "target_project": "core_governance"
-    },
-    {
       "task_id": "20260702002",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
+      "classification": "GESTAO_ACTIVITY_SCOPE",
+      "disposition": "CLASSIFIED",
+      "proposed_action": "PRESERVE_AS_GESTAO_ACTIVITY",
+      "source_of_truth": "GESTAO_ACTIVITY_SCOPE",
       "target_reconciliation_status": "NORMALIZADA",
       "target_project": "gestao"
     },
     {
       "task_id": "20260702001",
-      "classification": "TARGET_ONLY_LEGACY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
+      "classification": "GESTAO_ACTIVITY_SCOPE",
+      "disposition": "CLASSIFIED",
+      "proposed_action": "PRESERVE_AS_GESTAO_ACTIVITY",
+      "source_of_truth": "GESTAO_ACTIVITY_SCOPE",
       "target_reconciliation_status": "NORMALIZADA",
       "target_project": "gestao"
+    }
+  ],
+  "global_source_project_tasklist_gap": [
+    {
+      "task_id": "20261130008",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261130007",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261130006",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261130005",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261130004",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261130003",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261130002",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261130001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261124001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261119001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261117005",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261117004",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261117003",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261117001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261027002",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261007002",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
     },
     {
       "task_id": "20261001001",
-      "classification": "TARGET_ONLY_LEGACY",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
       "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
-      "source_of_truth": "UNRESOLVED",
-      "target_reconciliation_status": "NORMALIZADA",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929019",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929018",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929017",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929016",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929015",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929014",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929013",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929012",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929011",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929010",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929009",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929007",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929006",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929005",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929003",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929002",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929004",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260904001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260813003",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260813002",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260813001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260727001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260716001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260716002",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260716003",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260713002",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260623001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260626001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260623004",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260619002",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260615003",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260526004",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260526002",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260526003",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260525003",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "TESTE-002",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "TESTE-001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260526001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260525001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260523024",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260523023",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260523022",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260523021",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260523020",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260523014",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260523013",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260523012",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260523011",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260523010",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260522009",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260522008",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260612001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260612002",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260612006",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260612007",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260612008",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260612009",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260612003",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260612004",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260612005",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260611001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260522007",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260522006",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260717001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260716005",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260522004",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260522003",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260522002",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260522001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260720001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260721001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260910001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260910003",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260910004",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260910005",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260911001",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260911002",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260911003",
+      "classification": "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_GLOBAL_SOURCE_UNTIL_TASKLIST_MIGRATION",
+      "source_of_truth": "ASA_CORE_GLOBAL",
       "target_project": "core_governance"
     }
   ],

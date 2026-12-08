@@ -5,8 +5,17 @@
   "imported_classifications": 273,
   "matched_without_mismatch": 156,
   "source_only": 1,
-  "target_only": 108,
+  "target_only": 0,
   "field_mismatch": 8,
+  "classification_counts": {
+    "FIELD_MISMATCH": 8,
+    "SOURCE_AND_TARGET": 156,
+    "SOURCE_ONLY": 1,
+    "GLOBAL_SOURCE_PROJECT_TASKLIST_GAP": 96,
+    "GESTAO_ACTIVITY_SCOPE": 10,
+    "SLIM_SCOPE_TASKLIST_GAP": 1,
+    "HISTORICAL_RECURRING_TRACKING": 1
+  },
   "table_rows": 273,
   "source_inventory": "asa-slim.task-reconciliation-inventory",
   "dry_run": "asa-slim.task-reconciliation-dry-run"

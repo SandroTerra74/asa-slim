@@ -17,6 +17,13 @@ async function main() {
     const tasklist = readJson(file);
     for (const task of tasklist.tasks || []) source.push({ ...task, source_project: entry.name, source_file: `registry/projects/${entry.name}/tasklist.json` });
   }
+  const globalFile = path.join(asaRoot, 'registry', 'global', 'tarefas_core.json');
+  if (fs.existsSync(globalFile)) {
+    const global = readJson(globalFile);
+    for (const task of global.tasks || []) {
+      if (task.projeto === 'core_governance') source.push({ ...task, source_project: 'core_governance', source_scope: 'GLOBAL_SOURCE', source_file: 'registry/global/tarefas_core.json' });
+    }
+  }
   const store = await new SqliteWasmStore({ dataDir: path.resolve(__dirname, '../data'), fileName: 'asa-slim.sqlite' }).open();
   const target = store.listTasks();
   const sourceIds = source.map((task) => String(task.id));
@@ -37,12 +44,13 @@ async function main() {
   }
   const report = {
     schema: 'asa-slim.task-reconciliation-inventory', version: '1.0.0', mode: 'READ_ONLY_INVENTORY', persisted: false,
-    sources: { asa_core: asaRoot, sqlite: store.filePath },
-    summary: { source_count: source.length, target_count: target.length, shared_count: shared.length, source_only_count: sourceOnly.length, target_only_count: targetOnly.length, duplicate_source_id_count: duplicateSourceIds.length, field_mismatch_count: fieldMismatches.length },
+    sources: { asa_core: asaRoot, sqlite: store.filePath, included_global_scope: 'core_governance' },
+    summary: { source_count: source.length, source_unique_count: sourceIdSet.size, target_count: target.length, shared_count: shared.length, source_only_count: sourceOnly.length, target_only_count: targetOnly.length, duplicate_source_id_count: duplicateSourceIds.length, field_mismatch_count: fieldMismatches.length },
     distributions: { source_status: countBy(source, 'status'), target_status: countBy(target, 'status'), source_project: countBy(source, 'projeto'), target_project: countBy(target, 'projeto') },
     duplicate_source_ids: duplicateSourceIds,
     source_only_ids: sourceOnly,
     target_only_ids: targetOnly,
+    source_records: source,
     field_mismatches: fieldMismatches
   };
   store.close();
