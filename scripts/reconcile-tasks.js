@@ -9,7 +9,7 @@ function rows(store, table) { const result = store.db.exec(`SELECT * FROM ${tabl
 function arrayValue(value) { return value ? JSON.parse(value) : []; }
 
 async function main() {
-  const store = await new SqliteWasmStore().open();
+  const store = await new SqliteWasmStore({ persistOnOpen: false }).open();
   const tasks = rows(store, 'tasks');
   const projects = rows(store, 'projects');
   const blocks = rows(store, 'time_blocks');
@@ -23,9 +23,9 @@ async function main() {
   for (const task of tasks) {
     const originKey = task.id_origem ? `${task.origem}|${task.id_origem}` : null;
     if (originKey) { if (seenOrigin.has(originKey)) findings.push({ severity: 'ERROR', code: 'DUPLICATE_TASK_ORIGIN', task_id: task.id, prior_task_id: seenOrigin.get(originKey), origin_key: originKey }); else seenOrigin.set(originKey, task.id); }
-    if (!projectIds.has(String(task.projeto))) {
+    if (task.reconciliacao_status !== 'QUARENTENA' && !projectIds.has(String(task.project_id))) {
       pendingProjectMigration += 1;
-      observations.push({ code: 'PROJECT_MIGRATION_PENDING', task_id: task.id, projeto: task.projeto });
+      observations.push({ code: 'PROJECT_MIGRATION_PENDING', task_id: task.id, projeto: task.projeto, project_id: task.project_id });
     }
     if (task.parent_task_id && !taskIds.has(String(task.parent_task_id))) findings.push({ severity: 'WARNING', code: 'PARENT_TASK_NOT_FOUND', task_id: task.id, parent_task_id: task.parent_task_id });
   }

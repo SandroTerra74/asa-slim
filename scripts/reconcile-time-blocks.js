@@ -8,7 +8,7 @@ function writeJson(filePath, value) { fs.mkdirSync(path.dirname(filePath), { rec
 function rows(store, table) { const result = store.db.exec(`SELECT * FROM ${table}`); if (!result.length) return []; return result[0].values.map((row) => Object.fromEntries(result[0].columns.map((column, index) => [column, row[index]]))); }
 
 async function main() {
-  const store = await new SqliteWasmStore().open();
+  const store = await new SqliteWasmStore({ persistOnOpen: false }).open();
   const blocks = rows(store, 'time_blocks');
   const tasks = rows(store, 'tasks');
   const taskById = new Map(tasks.map((task) => [String(task.id), task]));
