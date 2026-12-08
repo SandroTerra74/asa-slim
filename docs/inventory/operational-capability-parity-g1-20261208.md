@@ -81,12 +81,12 @@ colaterais ou regras sejam equivalentes.
 
 ## Resumo do inventário
 
-- 35 capacidades catalogadas;
+- 38 capacidades catalogadas;
 - 7 capacidades de projetos/status;
 - 7 capacidades de tasks;
 - 9 capacidades de blocos/sessão;
 - 5 capacidades de apontamentos;
-- 7 capacidades de governança/projeções.
+- 10 capacidades de governança/projeções.
 
 Os termos “ambos” e “parcial” indicam presença observada, não paridade. A
 classificação formal prevista no contrato de paridade será feita no G2, após
