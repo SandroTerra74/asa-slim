@@ -8,6 +8,7 @@
     "smoke": "node scripts/smoke.js",
     "smoke:executor-kernel": "node scripts/smoke-executor-kernel.js",
     "smoke:project-init": "node scripts/smoke-project-init.js",
+    "smoke:session-contract": "node scripts/smoke-session-contract.js",
     "import:apontamentos": "node scripts/import-apontamentos.js",
     "reconcile:apontamentos": "node scripts/reconcile-apontamentos-import.js",
     "persist:apontamentos": "node scripts/persist-apontamentos-import.js",

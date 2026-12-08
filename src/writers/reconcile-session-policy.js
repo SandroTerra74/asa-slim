@@ -9,10 +9,15 @@ const POLICIES = {
     action: 'RECONCILE_TASK_SOURCE',
     rationale: 'A task indicada pela sessão não foi encontrada; não é seguro criar ou reatribuir uma task.'
   },
-  SESSION_ACTIVE_TASK_WITHOUT_ACTIVE_BLOCK: {
+  SESSION_ACTIVE_WITHOUT_ACTIVE_BLOCK: {
+    decision: 'OBSERVED',
+    action: 'NO_AUTO_CORRECTION',
+    rationale: 'Sessão ativa sem bloco aberto é válida; o ponteiro de task representa contexto e não prova de execução temporal.'
+  },
+  MULTIPLE_ACTIVE_BLOCKS: {
     decision: 'BLOCKED',
-    action: 'OPEN_OR_CLOSE_EXPLICITLY',
-    rationale: 'Sessão ativa exige bloco da mesma task; abrir, pausar ou corrigir o bloco requer operação explícita.'
+    action: 'REVIEW_ACTIVE_BLOCKS',
+    rationale: 'Mais de um bloco aberto viola a unicidade operacional e não pode ser corrigido automaticamente.'
   },
   ACTIVE_BLOCK_TASK_MISMATCH: {
     decision: 'BLOCKED',
@@ -26,10 +31,11 @@ const POLICIES = {
   }
 };
 
-function classifyReconciliation(issues = []) {
+function classifyReconciliation(issues = [], observations = []) {
   const uniqueIssues = [...new Set(issues)];
+  const uniqueObservations = [...new Set(observations)];
   if (!uniqueIssues.length) {
-    return { decision: 'RECONCILED', auto_correction: false, required_actions: [], reasons: [] };
+    return { decision: 'RECONCILED', auto_correction: false, required_actions: [], reasons: [], observations: uniqueObservations, observation_policies: uniqueObservations.map((observation) => POLICIES[observation] || { decision: 'OBSERVED', action: 'NO_AUTO_CORRECTION' }) };
   }
   return {
     decision: 'BLOCKED',
@@ -37,7 +43,9 @@ function classifyReconciliation(issues = []) {
     required_actions: uniqueIssues.map((issue) => POLICIES[issue] || {
       decision: 'BLOCKED', action: 'MANUAL_REVIEW', rationale: 'Código de divergência sem política registrada.'
     }),
-    reasons: uniqueIssues
+    reasons: uniqueIssues,
+    observations: uniqueObservations,
+    observation_policies: uniqueObservations.map((observation) => POLICIES[observation] || { decision: 'OBSERVED', action: 'NO_AUTO_CORRECTION' })
   };
 }
 
