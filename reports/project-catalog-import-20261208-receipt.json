@@ -1,0 +1,9 @@
+{
+  "schema": "asa-slim.project-catalog-import-receipt",
+  "version": "1.0.0",
+  "persisted": true,
+  "imported": 40,
+  "quarantined": 23,
+  "total_catalog_rows": 43,
+  "database": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\data\\asa-slim.sqlite"
+}

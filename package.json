@@ -38,6 +38,7 @@
     "review:project-status": "node scripts/review-project-status.js",
     "defer:project-status-review": "node scripts/defer-project-status-review.js",
     "import:project-status-sqlite": "node scripts/import-project-status-state.js",
+    "import:project-catalog": "node scripts/import-project-catalog.js",
     "refresh:session-time": "node scripts/refresh-session-time.js",
     "inventory:projections": "node scripts/inventory-projections.js",
     "validate:projections": "node scripts/validate-projections-gate.js",

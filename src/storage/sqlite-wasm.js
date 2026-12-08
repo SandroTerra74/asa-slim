@@ -272,6 +272,21 @@ class SqliteWasmStore {
     statement.free(); this.persist(); return this.getProject(project.id);
   }
 
+  upsertProject(project) {
+    const statement = this.db.prepare(`
+      INSERT INTO projects (id, id_origem, reconciliacao_status, name, type, status, priority, flow_type, manifest_path, tasklist_path, scope_path, observations, origem)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(id) DO UPDATE SET id_origem=excluded.id_origem, reconciliacao_status=excluded.reconciliacao_status,
+      name=excluded.name, type=excluded.type, status=excluded.status, priority=excluded.priority, flow_type=excluded.flow_type,
+      manifest_path=excluded.manifest_path, tasklist_path=excluded.tasklist_path, scope_path=excluded.scope_path,
+      observations=excluded.observations, origem=excluded.origem
+    `);
+    statement.run([project.id, project.id_origem, project.reconciliacao_status || 'NORMALIZADA', project.name, project.type, project.status, project.priority, project.flow_type, project.manifest_path, project.tasklist_path, project.scope_path, JSON.stringify(project.observations || []), project.origem]);
+    statement.free();
+    this.persist();
+    return this.getProject(project.id);
+  }
+
   getProject(id) {
     const statement = this.db.prepare('SELECT id, id_origem, reconciliacao_status, name, type, status, priority, flow_type, manifest_path, tasklist_path, scope_path, observations, origem FROM projects WHERE id = ?');
     statement.bind([id]); const value = statement.step() ? this.rowToObject(statement.getColumnNames(), statement.get()) : null; statement.free(); return value;
