@@ -17,6 +17,7 @@ Este diretório concentra a documentação oficial do projeto.
 - [Inventário read-only do status operacional](inventory/project-status-inventory-20261208.md)
 - [Gate de decisão do status operacional](acceptance/project-status-decision-gate-20261208.md)
 - [Revisão da prévia de migração do status](acceptance/project-status-migration-preview-review-20261208.md)
+- [Aceite do gate SQLite/UI](acceptance/project-status-sqlite-ui-gate-20261208.md)
 
 ## Domínios
 
