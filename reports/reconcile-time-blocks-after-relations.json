@@ -1,0 +1,46 @@
+{
+  "schema": "asa-slim.reconcile-time-blocks.v1",
+  "mode": "READ_ONLY_DRY_RUN",
+  "operation_id": "time-block-reconciliation-20261202-001",
+  "persisted": false,
+  "status": "READY_FOR_GATE",
+  "source_refs": [
+    "time_blocks",
+    "tasks"
+  ],
+  "summary": {
+    "time_blocks": 477,
+    "tasks": 272,
+    "active_blocks": 1,
+    "findings": 0,
+    "observations": 3
+  },
+  "findings": [],
+  "observations": [
+    {
+      "code": "SOURCE_ID_REUSED_WITH_DISTINCT_INTERVAL",
+      "origin_key": "asa-core.registry.time_tracking|TT-20260805-003",
+      "block_id": "TT-20260805-003-001",
+      "prior_block_id": "TT-20260805-003-002"
+    },
+    {
+      "code": "SOURCE_ID_REUSED_WITH_DISTINCT_INTERVAL",
+      "origin_key": "asa-core.registry.time_tracking|TT-20260701-003",
+      "block_id": "TT-20260701-003-001",
+      "prior_block_id": "TT-20260701-003-002"
+    },
+    {
+      "code": "SINGLE_ACTIVE_BLOCK",
+      "block_id": "TT-20261202-002"
+    }
+  ],
+  "policy": {
+    "read_only": true,
+    "auto_correction": false,
+    "task_reference": "ERROR",
+    "project_alignment": "ERROR",
+    "one_active_block_per_task": true,
+    "active_block_without_end": "ERROR",
+    "closed_block_without_end": "WARNING"
+  }
+}

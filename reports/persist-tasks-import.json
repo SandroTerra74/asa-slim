@@ -2,19 +2,304 @@
   "schema": "asa-slim.persist-tasks-import.v1",
   "operation_id": "persist-tasks-import-20261201-001",
   "mode": "CONTROLLED_PARTIAL_PERSISTENCE",
-  "source_report": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\reports\\import-tasks-simulation.json",
+  "source_report": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\reports\\import-tasks-current-20261208.json",
   "target": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\data\\asa-slim.sqlite",
   "writes_to_asa_core": false,
   "backup": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\data\\backups\\persist-tasks-import-20261201-001.sqlite",
   "status": "COMMITTED_WITH_REVIEW_ITEMS",
   "summary": {
-    "source_count": 271,
-    "committed_count": 0,
+    "source_count": 272,
+    "committed_count": 1,
     "committed_quarantine_count": 0,
     "replay_count": 271,
     "requires_review_count": 0
   },
   "results": [
+    {
+      "status": "REPLAY",
+      "id": "20261021002",
+      "projeto": "gestao"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20260730002",
+      "projeto": "gestao"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20260730001",
+      "projeto": "gestao"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20260728001",
+      "projeto": "gestao"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20260716004",
+      "projeto": "gestao"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20260715002",
+      "projeto": "gestao"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20260702001",
+      "projeto": "gestao"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20260702002",
+      "projeto": "gestao"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20260611002",
+      "projeto": "Assets"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20260720002",
+      "projeto": "gestao"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20260721002",
+      "projeto": "gestao"
+    },
+    {
+      "status": "REPLAY",
+      "id": "1",
+      "projeto": "QUARENTENA"
+    },
+    {
+      "status": "REPLAY",
+      "id": "2",
+      "projeto": "QUARENTENA"
+    },
+    {
+      "status": "REPLAY",
+      "id": "3",
+      "projeto": "QUARENTENA"
+    },
+    {
+      "status": "REPLAY",
+      "id": "4",
+      "projeto": "QUARENTENA"
+    },
+    {
+      "status": "REPLAY",
+      "id": "5",
+      "projeto": "QUARENTENA"
+    },
+    {
+      "status": "REPLAY",
+      "id": "6",
+      "projeto": "QUARENTENA"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20260717002",
+      "projeto": "4388"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20260601001",
+      "projeto": "4629"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20260721003",
+      "projeto": "4867_termolar"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20260930002",
+      "projeto": "6658"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261014002",
+      "projeto": "7285-gateway-sefaz"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261009001",
+      "projeto": "7533_assets"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261104001",
+      "projeto": "7622"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261026004",
+      "projeto": "7622"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261022003",
+      "projeto": "7622"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261118002",
+      "projeto": "8008-e-8029"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261118001",
+      "projeto": "8008-e-8029"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20260729001",
+      "projeto": "api_polling"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20260806002",
+      "projeto": "api_polling"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "20261202001",
+      "projeto": "api_reversa_correios"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261110001",
+      "projeto": "api_reversa_correios"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261104002",
+      "projeto": "api_reversa_correios"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20260714004",
+      "projeto": "api_reversa_correios"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261028002",
+      "projeto": "asa-backup-governance"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261029001",
+      "projeto": "asa-backup-governance"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261026001",
+      "projeto": "asa-daily"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261027001",
+      "projeto": "asa-kanban-observability"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261127001",
+      "projeto": "asa-platform-foundation"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261116001",
+      "projeto": "asa-platform-foundation"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261028001",
+      "projeto": "asa-platform-foundation"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261026003",
+      "projeto": "asa-traceability"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261026002",
+      "projeto": "asa-traceability"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261109001",
+      "projeto": "asa-wcc"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261106002",
+      "projeto": "asa-wcc"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261104003",
+      "projeto": "asa-wcc"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261103001",
+      "projeto": "asa-wcc"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261103002",
+      "projeto": "asa-wcc"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261029002",
+      "projeto": "asa-wcc"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261021003",
+      "projeto": "asa-wcc"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261020003",
+      "projeto": "asa-wcc"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261019002",
+      "projeto": "asa-wcc"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261019001",
+      "projeto": "asa-wcc"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261007003",
+      "projeto": "asa-wcc"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261005002",
+      "projeto": "asa-wcc"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261201001",
+      "projeto": "asa_core_slim"
+    },
+    {
+      "status": "REPLAY",
+      "id": "20261001003",
+      "projeto": "Assets"
+    },
     {
       "status": "REPLAY",
       "id": "20261130008",
@@ -89,11 +374,6 @@
       "status": "REPLAY",
       "id": "20261027002",
       "projeto": "core_governance"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261021002",
-      "projeto": "gestao"
     },
     {
       "status": "REPLAY",
@@ -217,21 +497,6 @@
     },
     {
       "status": "REPLAY",
-      "id": "20260730002",
-      "projeto": "gestao"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20260730001",
-      "projeto": "gestao"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20260728001",
-      "projeto": "gestao"
-    },
-    {
-      "status": "REPLAY",
       "id": "20260727001",
       "projeto": "core_governance"
     },
@@ -249,16 +514,6 @@
       "status": "REPLAY",
       "id": "20260716003",
       "projeto": "core_governance"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20260716004",
-      "projeto": "gestao"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20260715002",
-      "projeto": "gestao"
     },
     {
       "status": "REPLAY",
@@ -284,16 +539,6 @@
       "status": "REPLAY",
       "id": "20260619002",
       "projeto": "core_governance"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20260702001",
-      "projeto": "gestao"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20260702002",
-      "projeto": "gestao"
     },
     {
       "status": "REPLAY",
@@ -452,11 +697,6 @@
     },
     {
       "status": "REPLAY",
-      "id": "20260611002",
-      "projeto": "Assets"
-    },
-    {
-      "status": "REPLAY",
       "id": "20260522007",
       "projeto": "core_governance"
     },
@@ -502,18 +742,8 @@
     },
     {
       "status": "REPLAY",
-      "id": "20260720002",
-      "projeto": "gestao"
-    },
-    {
-      "status": "REPLAY",
       "id": "20260721001",
       "projeto": "core_governance"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20260721002",
-      "projeto": "gestao"
     },
     {
       "status": "REPLAY",
@@ -549,231 +779,6 @@
       "status": "REPLAY",
       "id": "20260911003",
       "projeto": "core_governance"
-    },
-    {
-      "status": "REPLAY",
-      "id": "1",
-      "projeto": "QUARENTENA"
-    },
-    {
-      "status": "REPLAY",
-      "id": "2",
-      "projeto": "QUARENTENA"
-    },
-    {
-      "status": "REPLAY",
-      "id": "3",
-      "projeto": "QUARENTENA"
-    },
-    {
-      "status": "REPLAY",
-      "id": "4",
-      "projeto": "QUARENTENA"
-    },
-    {
-      "status": "REPLAY",
-      "id": "5",
-      "projeto": "QUARENTENA"
-    },
-    {
-      "status": "REPLAY",
-      "id": "6",
-      "projeto": "QUARENTENA"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20260717002",
-      "projeto": "4388"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20260601001",
-      "projeto": "4629"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20260721003",
-      "projeto": "4867_termolar"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20260930002",
-      "projeto": "6658"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261014002",
-      "projeto": "7285-gateway-sefaz"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261009001",
-      "projeto": "7533_assets"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261104001",
-      "projeto": "7622"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261026004",
-      "projeto": "7622"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261022003",
-      "projeto": "7622"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261118002",
-      "projeto": "8008-e-8029"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261118001",
-      "projeto": "8008-e-8029"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20260729001",
-      "projeto": "api_polling"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20260806002",
-      "projeto": "api_polling"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261110001",
-      "projeto": "api_reversa_correios"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261104002",
-      "projeto": "api_reversa_correios"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20260714004",
-      "projeto": "api_reversa_correios"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261028002",
-      "projeto": "asa-backup-governance"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261029001",
-      "projeto": "asa-backup-governance"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261026001",
-      "projeto": "asa-daily"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261027001",
-      "projeto": "asa-kanban-observability"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261127001",
-      "projeto": "asa-platform-foundation"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261116001",
-      "projeto": "asa-platform-foundation"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261028001",
-      "projeto": "asa-platform-foundation"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261026003",
-      "projeto": "asa-traceability"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261026002",
-      "projeto": "asa-traceability"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261109001",
-      "projeto": "asa-wcc"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261106002",
-      "projeto": "asa-wcc"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261104003",
-      "projeto": "asa-wcc"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261103001",
-      "projeto": "asa-wcc"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261103002",
-      "projeto": "asa-wcc"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261029002",
-      "projeto": "asa-wcc"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261021003",
-      "projeto": "asa-wcc"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261020003",
-      "projeto": "asa-wcc"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261019002",
-      "projeto": "asa-wcc"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261019001",
-      "projeto": "asa-wcc"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261007003",
-      "projeto": "asa-wcc"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261005002",
-      "projeto": "asa-wcc"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261201001",
-      "projeto": "asa_core_slim"
-    },
-    {
-      "status": "REPLAY",
-      "id": "20261001003",
-      "projeto": "Assets"
     },
     {
       "status": "REPLAY",
@@ -1371,5 +1376,5 @@
       "projeto": "usaflex-implementacao"
     }
   ],
-  "generated_at": "2026-12-02T11:55:01.567Z"
+  "generated_at": "2026-12-08T18:28:03.306Z"
 }

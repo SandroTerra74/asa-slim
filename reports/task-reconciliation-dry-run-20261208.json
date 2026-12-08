@@ -11,7 +11,7 @@
     "preserve_ambiguous": true
   },
   "summary": {
-    "source_only": 1,
+    "source_only": 0,
     "target_only": 12,
     "target_only_quarantine": 0,
     "target_only_legacy": 0,
@@ -22,15 +22,7 @@
     "field_mismatch": 8,
     "writable_records": 0
   },
-  "source_only": [
-    {
-      "task_id": "20261202001",
-      "classification": "SOURCE_ONLY",
-      "disposition": "REQUIRES_REVIEW",
-      "proposed_action": "IMPORT_AFTER_APPROVAL",
-      "source_of_truth": "ASA_CORE"
-    }
-  ],
+  "source_only": [],
   "target_only": [
     {
       "task_id": "20260730002",

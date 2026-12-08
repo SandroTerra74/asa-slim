@@ -11,6 +11,7 @@ class TaskRepository {
       id_origem: input.id_origem ?? null,
       reconciliacao_status: input.reconciliacao_status || 'NORMALIZADA',
       projeto: input.projeto,
+      project_id: input.project_id ?? (input.reconciliacao_status === 'QUARENTENA' ? null : input.projeto),
       descricao: input.descricao,
       status: input.status || 'PLANEJADO',
       tipo: input.tipo ?? null,
@@ -36,7 +37,7 @@ class TaskRepository {
   update(id, input) {
     const current = this.get(id);
     if (!current) throw new Error('TASK_NOT_FOUND');
-    const task = { ...current, ...input, id: current.id, id_origem: current.id_origem, projeto: current.projeto, origem: current.origem };
+    const task = { ...current, ...input, id: current.id, id_origem: current.id_origem, projeto: current.projeto, project_id: current.project_id, origem: current.origem };
     validateTask(task);
     return this.store.updateTask(task);
   }

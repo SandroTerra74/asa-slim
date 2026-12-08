@@ -1,0 +1,200 @@
+{
+  "schema": "asa-slim.relational-integrity-preflight",
+  "version": "1.0.0",
+  "mode": "READ_ONLY_DRY_RUN",
+  "persisted_operational_changes": false,
+  "generated_at": "2026-12-08T18:33:47.471Z",
+  "current_schema": {
+    "tables": [
+      "apontamento_tasks",
+      "apontamentos",
+      "governance_dependencies",
+      "governance_traceability_actions",
+      "governance_traceability_items",
+      "governance_wave_bindings",
+      "operation_journal",
+      "project_status_history",
+      "project_status_state",
+      "projects",
+      "sessions",
+      "task_reconciliation_state",
+      "tasks",
+      "time_blocks"
+    ],
+    "foreign_key_count": 10,
+    "foreign_keys": [
+      {
+        "table": "tasks",
+        "id": 0,
+        "seq": 0,
+        "from": "task_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "match": "NONE"
+      },
+      {
+        "table": "apontamentos",
+        "id": 1,
+        "seq": 0,
+        "from": "apontamento_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE",
+        "match": "NONE"
+      },
+      {
+        "table": "tasks",
+        "id": 0,
+        "seq": 0,
+        "from": "task_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      },
+      {
+        "table": "projects",
+        "id": 0,
+        "seq": 0,
+        "from": "project_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      },
+      {
+        "table": "tasks",
+        "id": 0,
+        "seq": 0,
+        "from": "source_task_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      },
+      {
+        "table": "projects",
+        "id": 1,
+        "seq": 0,
+        "from": "project_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      },
+      {
+        "table": "tasks",
+        "id": 0,
+        "seq": 0,
+        "from": "task_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      },
+      {
+        "table": "tasks",
+        "id": 0,
+        "seq": 0,
+        "from": "parent_task_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      },
+      {
+        "table": "projects",
+        "id": 1,
+        "seq": 0,
+        "from": "project_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      },
+      {
+        "table": "tasks",
+        "id": 0,
+        "seq": 0,
+        "from": "task_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      }
+    ]
+  },
+  "counts": {
+    "projects": 43,
+    "tasks": 273,
+    "time_blocks": 477,
+    "apontamentos": 6,
+    "project_status_state": 40,
+    "project_status_history": 40,
+    "task_reconciliation_state": 273
+  },
+  "findings": {
+    "orphan_tasks": [],
+    "quarantine_tasks": [
+      {
+        "id": "1",
+        "projeto": "QUARENTENA",
+        "reconciliacao_status": "QUARENTENA"
+      },
+      {
+        "id": "2",
+        "projeto": "QUARENTENA",
+        "reconciliacao_status": "QUARENTENA"
+      },
+      {
+        "id": "3",
+        "projeto": "QUARENTENA",
+        "reconciliacao_status": "QUARENTENA"
+      },
+      {
+        "id": "4",
+        "projeto": "QUARENTENA",
+        "reconciliacao_status": "QUARENTENA"
+      },
+      {
+        "id": "5",
+        "projeto": "QUARENTENA",
+        "reconciliacao_status": "QUARENTENA"
+      },
+      {
+        "id": "6",
+        "projeto": "QUARENTENA",
+        "reconciliacao_status": "QUARENTENA"
+      },
+      {
+        "id": "INIT-001",
+        "projeto": "QUARENTENA",
+        "reconciliacao_status": "QUARENTENA"
+      }
+    ],
+    "orphan_blocks": [],
+    "orphan_notes": [],
+    "orphan_project_status": [],
+    "orphan_project_history": [],
+    "orphan_reconciliation": [],
+    "orphan_parent_tasks": []
+  },
+  "proposed_constraints": [
+    "tasks.project_id REFERENCES projects(id)",
+    "tasks.parent_task_id REFERENCES tasks(id)",
+    "time_blocks.task_id REFERENCES tasks(id)",
+    "apontamentos.task_id REFERENCES tasks(id)",
+    "apontamento_tasks.apontamento_id REFERENCES apontamentos(id)",
+    "apontamento_tasks.task_id REFERENCES tasks(id)",
+    "project_status_state.project_id REFERENCES projects(id)",
+    "project_status_history.project_id REFERENCES projects(id)",
+    "task_reconciliation_state.task_id REFERENCES tasks(id)"
+  ],
+  "summary": {
+    "orphan_count": 0,
+    "quarantine_count": 7,
+    "current_foreign_key_count": 10,
+    "ready_for_schema_migration": true
+  }
+}

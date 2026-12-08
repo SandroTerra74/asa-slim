@@ -3,14 +3,13 @@
   "version": "1.0.0",
   "persisted": true,
   "imported_classifications": 273,
-  "matched_without_mismatch": 252,
-  "source_only": 1,
+  "matched_without_mismatch": 253,
+  "source_only": 0,
   "target_only": 0,
   "field_mismatch": 8,
   "classification_counts": {
     "FIELD_MISMATCH": 8,
-    "SOURCE_AND_TARGET": 252,
-    "SOURCE_ONLY": 1,
+    "SOURCE_AND_TARGET": 253,
     "GESTAO_ACTIVITY_SCOPE": 10,
     "SLIM_SCOPE_TASKLIST_GAP": 1,
     "HISTORICAL_RECURRING_TRACKING": 1

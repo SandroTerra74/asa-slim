@@ -1,0 +1,75 @@
+{
+  "schema": "asa-slim.reconcile-tasks.v1",
+  "mode": "READ_ONLY_DRY_RUN",
+  "operation_id": "task-reconciliation-20261202-001",
+  "persisted": false,
+  "status": "READY_FOR_GATE",
+  "source_refs": [
+    "tasks",
+    "projects",
+    "time_blocks",
+    "apontamentos"
+  ],
+  "summary": {
+    "tasks": 272,
+    "projects": 43,
+    "time_blocks": 477,
+    "apontamentos": 6,
+    "quarantined_tasks": 7,
+    "pending_project_migration": 7,
+    "parent_orphans": 0,
+    "findings": 0,
+    "observations": 8
+  },
+  "findings": [],
+  "observations": [
+    {
+      "code": "PROJECT_MIGRATION_PENDING",
+      "task_id": "1",
+      "projeto": "QUARENTENA"
+    },
+    {
+      "code": "PROJECT_MIGRATION_PENDING",
+      "task_id": "2",
+      "projeto": "QUARENTENA"
+    },
+    {
+      "code": "PROJECT_MIGRATION_PENDING",
+      "task_id": "3",
+      "projeto": "QUARENTENA"
+    },
+    {
+      "code": "PROJECT_MIGRATION_PENDING",
+      "task_id": "4",
+      "projeto": "QUARENTENA"
+    },
+    {
+      "code": "PROJECT_MIGRATION_PENDING",
+      "task_id": "5",
+      "projeto": "QUARENTENA"
+    },
+    {
+      "code": "PROJECT_MIGRATION_PENDING",
+      "task_id": "6",
+      "projeto": "QUARENTENA"
+    },
+    {
+      "code": "PROJECT_MIGRATION_PENDING",
+      "task_id": "INIT-001",
+      "projeto": "QUARENTENA"
+    },
+    {
+      "code": "TASK_QUARANTINE_PRESERVED",
+      "count": 7
+    }
+  ],
+  "policy": {
+    "read_only": true,
+    "auto_correction": false,
+    "missing_project": "OBSERVATION_UNTIL_PROJECT_IMPORT",
+    "duplicate_origin": "ERROR",
+    "missing_parent": "WARNING",
+    "active_task_requires_open_block": "ERROR",
+    "missing_note_task": "WARNING"
+  }
+}

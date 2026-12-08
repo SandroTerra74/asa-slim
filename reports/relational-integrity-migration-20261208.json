@@ -1,0 +1,91 @@
+{
+  "schema": "asa-slim.relational-integrity-migration",
+  "version": "1.0.0",
+  "mode": "CONTROLLED_SCHEMA_MIGRATION",
+  "persisted": true,
+  "executed_at": "2026-12-08T18:32:49.530Z",
+  "backup": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\data\\backups\\asa-slim-relational-integrity-20261208.sqlite",
+  "before": {
+    "projects": 43,
+    "tasks": 273,
+    "time_blocks": 477,
+    "apontamentos": 6,
+    "project_status_state": 40,
+    "project_status_history": 40,
+    "task_reconciliation_state": 273
+  },
+  "after": {
+    "projects": 43,
+    "tasks": 273,
+    "time_blocks": 477,
+    "apontamentos": 6,
+    "project_status_state": 40,
+    "project_status_history": 40,
+    "task_reconciliation_state": 273
+  },
+  "foreign_key_count": 10,
+  "foreign_keys": [
+    {
+      "table_name": "apontamento_tasks",
+      "referenced_table": "tasks",
+      "from_column": "task_id",
+      "to_column": "id"
+    },
+    {
+      "table_name": "apontamento_tasks",
+      "referenced_table": "apontamentos",
+      "from_column": "apontamento_id",
+      "to_column": "id"
+    },
+    {
+      "table_name": "apontamentos",
+      "referenced_table": "tasks",
+      "from_column": "task_id",
+      "to_column": "id"
+    },
+    {
+      "table_name": "project_status_history",
+      "referenced_table": "projects",
+      "from_column": "project_id",
+      "to_column": "id"
+    },
+    {
+      "table_name": "project_status_state",
+      "referenced_table": "tasks",
+      "from_column": "source_task_id",
+      "to_column": "id"
+    },
+    {
+      "table_name": "project_status_state",
+      "referenced_table": "projects",
+      "from_column": "project_id",
+      "to_column": "id"
+    },
+    {
+      "table_name": "task_reconciliation_state",
+      "referenced_table": "tasks",
+      "from_column": "task_id",
+      "to_column": "id"
+    },
+    {
+      "table_name": "tasks",
+      "referenced_table": "tasks",
+      "from_column": "parent_task_id",
+      "to_column": "id"
+    },
+    {
+      "table_name": "tasks",
+      "referenced_table": "projects",
+      "from_column": "project_id",
+      "to_column": "id"
+    },
+    {
+      "table_name": "time_blocks",
+      "referenced_table": "tasks",
+      "from_column": "task_id",
+      "to_column": "id"
+    }
+  ],
+  "foreign_key_check": "PASS",
+  "user_version": 1
+}

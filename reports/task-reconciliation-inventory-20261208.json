@@ -11,9 +11,9 @@
   "summary": {
     "source_count": 261,
     "source_unique_count": 261,
-    "target_count": 272,
-    "shared_count": 260,
-    "source_only_count": 1,
+    "target_count": 273,
+    "shared_count": 261,
+    "source_only_count": 0,
     "target_only_count": 12,
     "duplicate_source_id_count": 0,
     "field_mismatch_count": 8
@@ -26,7 +26,7 @@
       "EM_ANDAMENTO": 1
     },
     "target_status": {
-      "PAUSADO": 29,
+      "PAUSADO": 30,
       "CONCLUIDO": 229,
       "PLANEJADO": 13,
       "EM_ANDAMENTO": 1
@@ -100,7 +100,7 @@
       "Planilhas-VTEX-USAFLEX": 1,
       "fixture-test": 1,
       "7285-gateway-sefaz": 1,
-      "api_reversa_correios": 3,
+      "api_reversa_correios": 4,
       "fluxo_analise_redmine": 3,
       "Assets": 2,
       "7533_assets": 1,
@@ -109,9 +109,7 @@
     }
   },
   "duplicate_source_ids": [],
-  "source_only_ids": [
-    "20261202001"
-  ],
+  "source_only_ids": [],
   "target_only_ids": [
     "20260730002",
     "20260730001",

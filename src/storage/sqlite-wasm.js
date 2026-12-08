@@ -3,9 +3,10 @@ const path = require('node:path');
 const initSqlJs = require('sql.js');
 
 class SqliteWasmStore {
-  constructor({ dataDir, fileName = 'asa-slim.sqlite' } = {}) {
+  constructor({ dataDir, fileName = 'asa-slim.sqlite', persistOnOpen = true } = {}) {
     this.dataDir = dataDir || path.resolve(__dirname, '../../data');
     this.filePath = path.join(this.dataDir, fileName);
+    this.persistOnOpen = persistOnOpen;
     this.db = null;
   }
 
@@ -22,6 +23,7 @@ class SqliteWasmStore {
         id_origem TEXT,
         reconciliacao_status TEXT NOT NULL DEFAULT 'NORMALIZADA',
         projeto TEXT NOT NULL,
+        project_id TEXT,
         task_id TEXT,
         task_ids TEXT NOT NULL DEFAULT '[]',
         titulo TEXT NOT NULL,
@@ -34,7 +36,8 @@ class SqliteWasmStore {
         convertida_em TEXT,
         origem TEXT NOT NULL,
         observacao TEXT,
-        inativado_em TEXT
+        inativado_em TEXT,
+        FOREIGN KEY (task_id) REFERENCES tasks(id)
       )
     `);
     this.db.run(`
@@ -42,6 +45,7 @@ class SqliteWasmStore {
         id TEXT PRIMARY KEY,
         id_origem TEXT,
         projeto TEXT NOT NULL,
+        project_id TEXT,
         descricao TEXT NOT NULL,
         status TEXT NOT NULL,
         tipo TEXT,
@@ -56,7 +60,9 @@ class SqliteWasmStore {
         inicio TEXT,
         fim TEXT,
         origem TEXT NOT NULL,
-        observacao TEXT
+        observacao TEXT,
+        FOREIGN KEY (project_id) REFERENCES projects(id),
+        FOREIGN KEY (parent_task_id) REFERENCES tasks(id)
       )
     `);
     this.db.run(`
@@ -72,7 +78,8 @@ class SqliteWasmStore {
         status TEXT NOT NULL,
         duracao_horas REAL,
         observacao TEXT,
-        origem TEXT NOT NULL
+        origem TEXT NOT NULL,
+        FOREIGN KEY (task_id) REFERENCES tasks(id)
       )
     `);
     this.db.run(`
@@ -112,7 +119,9 @@ class SqliteWasmStore {
         observations_json TEXT NOT NULL DEFAULT '{}',
         administrative_reason TEXT,
         origem TEXT NOT NULL,
-        updated_at TEXT NOT NULL
+        updated_at TEXT NOT NULL,
+        FOREIGN KEY (project_id) REFERENCES projects(id),
+        FOREIGN KEY (source_task_id) REFERENCES tasks(id)
       )
     `);
     this.db.run(`
@@ -129,7 +138,8 @@ class SqliteWasmStore {
         rationale TEXT,
         operation_id TEXT,
         source_ref TEXT,
-        created_at TEXT NOT NULL
+        created_at TEXT NOT NULL,
+        FOREIGN KEY (project_id) REFERENCES projects(id)
       )
     `);
     this.db.run(`
@@ -145,7 +155,17 @@ class SqliteWasmStore {
         rationale TEXT,
         reviewed_at TEXT,
         origem TEXT NOT NULL,
-        updated_at TEXT NOT NULL
+        updated_at TEXT NOT NULL,
+        FOREIGN KEY (task_id) REFERENCES tasks(id)
+      )
+    `);
+    this.db.run(`
+      CREATE TABLE IF NOT EXISTS apontamento_tasks (
+        apontamento_id TEXT NOT NULL,
+        task_id TEXT NOT NULL,
+        PRIMARY KEY (apontamento_id, task_id),
+        FOREIGN KEY (apontamento_id) REFERENCES apontamentos(id) ON DELETE CASCADE,
+        FOREIGN KEY (task_id) REFERENCES tasks(id) ON DELETE RESTRICT
       )
     `);
     this.db.run(`
@@ -200,7 +220,7 @@ class SqliteWasmStore {
     const taskColumns = this.db.exec('PRAGMA table_info(tasks)')[0]?.values || [];
     if (!taskColumns.some((row) => row[1] === 'reconciliacao_status')) this.db.run("ALTER TABLE tasks ADD COLUMN reconciliacao_status TEXT NOT NULL DEFAULT 'NORMALIZADA'");
     this.db.run('CREATE UNIQUE INDEX IF NOT EXISTS idx_apontamentos_origem_id ON apontamentos (origem, id_origem) WHERE id_origem IS NOT NULL');
-    this.persist();
+    if (this.persistOnOpen) this.persist();
     return this;
   }
 
@@ -415,12 +435,12 @@ class SqliteWasmStore {
   insertTask(task) {
     const statement = this.db.prepare(
       `INSERT INTO tasks
-       (id, id_origem, reconciliacao_status, projeto, descricao, status, tipo, tipo_fluxo, continuidade,
+       (id, id_origem, reconciliacao_status, projeto, project_id, descricao, status, tipo, tipo_fluxo, continuidade,
         fase, gate, wbs_id, parent_task_id, ticket_ref, data_inclusao, inicio, fim, origem, observacao)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     );
     statement.run([
-      task.id, task.id_origem, task.reconciliacao_status, task.projeto, task.descricao, task.status, task.tipo,
+      task.id, task.id_origem, task.reconciliacao_status, task.projeto, task.project_id ?? (task.reconciliacao_status === 'QUARENTENA' ? null : task.projeto), task.descricao, task.status, task.tipo,
       task.tipo_fluxo, task.continuidade, task.fase, task.gate, task.wbs_id,
       task.parent_task_id, task.ticket_ref, task.data_inclusao, task.inicio,
       task.fim, task.origem, task.observacao
@@ -431,13 +451,13 @@ class SqliteWasmStore {
   }
 
   listTasks() {
-    const result = this.db.exec('SELECT id, id_origem, reconciliacao_status, projeto, descricao, status, tipo, tipo_fluxo, continuidade, fase, gate, wbs_id, parent_task_id, ticket_ref, data_inclusao, inicio, fim, origem, observacao FROM tasks ORDER BY data_inclusao DESC, id DESC');
+    const result = this.db.exec('SELECT id, id_origem, reconciliacao_status, projeto, project_id, descricao, status, tipo, tipo_fluxo, continuidade, fase, gate, wbs_id, parent_task_id, ticket_ref, data_inclusao, inicio, fim, origem, observacao FROM tasks ORDER BY data_inclusao DESC, id DESC');
     if (!result.length) return [];
     return result[0].values.map((row) => this.rowToObject(result[0].columns, row));
   }
 
   getTask(id) {
-    const statement = this.db.prepare('SELECT id, id_origem, reconciliacao_status, projeto, descricao, status, tipo, tipo_fluxo, continuidade, fase, gate, wbs_id, parent_task_id, ticket_ref, data_inclusao, inicio, fim, origem, observacao FROM tasks WHERE id = ?');
+    const statement = this.db.prepare('SELECT id, id_origem, reconciliacao_status, projeto, project_id, descricao, status, tipo, tipo_fluxo, continuidade, fase, gate, wbs_id, parent_task_id, ticket_ref, data_inclusao, inicio, fim, origem, observacao FROM tasks WHERE id = ?');
     statement.bind([id]);
     const value = statement.step() ? this.rowToObject(statement.getColumnNames(), statement.get()) : null;
     statement.free();
@@ -537,7 +557,7 @@ class SqliteWasmStore {
 
   close() {
     if (this.db) {
-      this.persist();
+      if (this.persistOnOpen) this.persist();
       this.db.close();
       this.db = null;
     }
