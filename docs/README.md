@@ -19,6 +19,8 @@ Este diretório concentra a documentação oficial do projeto.
 - [Revisão da prévia de migração do status](acceptance/project-status-migration-preview-review-20261208.md)
 - [Aceite do gate SQLite/UI](acceptance/project-status-sqlite-ui-gate-20261208.md)
 - [Aceite visual da migração do catálogo](acceptance/project-catalog-migration-visual-gate-20261208.md)
+- [Inventário geral da migração](inventory/slim-migration-inventory-20261208.md)
+- [WBS da migração federada](migration/wbs-slim-migration-20261208.md)
 
 ## Domínios
 
