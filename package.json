@@ -6,6 +6,7 @@
   "type": "commonjs",
   "scripts": {
     "smoke": "node scripts/smoke.js",
+    "smoke:executor-kernel": "node scripts/smoke-executor-kernel.js",
     "import:apontamentos": "node scripts/import-apontamentos.js",
     "reconcile:apontamentos": "node scripts/reconcile-apontamentos-import.js",
     "persist:apontamentos": "node scripts/persist-apontamentos-import.js",

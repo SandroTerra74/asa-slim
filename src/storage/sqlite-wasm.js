@@ -7,6 +7,8 @@ class SqliteWasmStore {
     this.dataDir = dataDir || path.resolve(__dirname, '../../data');
     this.filePath = path.join(this.dataDir, fileName);
     this.persistOnOpen = persistOnOpen;
+    this.transactionDepth = 0;
+    this.transactionDirty = false;
     this.db = null;
   }
 
@@ -476,7 +478,34 @@ class SqliteWasmStore {
 
   persist() {
     if (!this.db) throw new Error('STORE_NOT_OPEN');
+    if (this.transactionDepth > 0) {
+      this.transactionDirty = true;
+      return;
+    }
     fs.writeFileSync(this.filePath, Buffer.from(this.db.export()));
+  }
+
+  withTransaction(callback) {
+    if (!this.db) throw new Error('STORE_NOT_OPEN');
+    const outermost = this.transactionDepth === 0;
+    if (outermost) this.db.run('BEGIN');
+    this.transactionDepth += 1;
+    try {
+      const result = callback();
+      this.transactionDepth -= 1;
+      if (outermost) {
+        this.db.run('COMMIT');
+        this.transactionDirty = false;
+        this.persist();
+      }
+      return result;
+    } catch (error) {
+      this.transactionDepth = Math.max(0, this.transactionDepth - 1);
+      if (outermost) {
+        try { this.db.run('ROLLBACK'); } finally { this.transactionDirty = false; }
+      }
+      throw error;
+    }
   }
 
   insertApontamento(note) {
