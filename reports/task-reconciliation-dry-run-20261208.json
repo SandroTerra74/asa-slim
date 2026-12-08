@@ -1,0 +1,1126 @@
+{
+  "schema": "asa-slim.task-reconciliation-dry-run",
+  "version": "1.0.0",
+  "mode": "READ_ONLY_DRY_RUN",
+  "persisted": false,
+  "source_inventory": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\reports\\task-reconciliation-inventory-20261208.json",
+  "rules": {
+    "delete_target_only": false,
+    "overwrite_mismatch": false,
+    "import_source_only": false,
+    "preserve_ambiguous": true
+  },
+  "summary": {
+    "source_only": 1,
+    "target_only": 108,
+    "target_only_quarantine": 0,
+    "target_only_legacy": 108,
+    "field_mismatch": 8,
+    "writable_records": 0
+  },
+  "source_only": [
+    {
+      "task_id": "20261202001",
+      "classification": "SOURCE_ONLY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "IMPORT_AFTER_APPROVAL",
+      "source_of_truth": "ASA_CORE"
+    }
+  ],
+  "target_only": [
+    {
+      "task_id": "20261130008",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261130007",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261130006",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261130005",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261130004",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261130003",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261130002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261130001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260730002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "gestao"
+    },
+    {
+      "task_id": "20260730001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "gestao"
+    },
+    {
+      "task_id": "20260929019",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929018",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929017",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929016",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929015",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929014",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929013",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929012",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929011",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929010",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929009",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929007",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929006",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929005",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929004",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929003",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260929001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260728001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "gestao"
+    },
+    {
+      "task_id": "20261027002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260727001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "TESTE-002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "TESTE-001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260526004",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260526003",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260526002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260526001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260525003",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260525001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260522007",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260522006",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260522004",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260522003",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260522002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260522001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260626001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261124001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260623004",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260623001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260523024",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260523023",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260523022",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260523021",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260523020",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260523014",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260523013",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260523012",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260523011",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260523010",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260522009",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260522008",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261021002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "gestao"
+    },
+    {
+      "task_id": "20260721002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "gestao"
+    },
+    {
+      "task_id": "20260721001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261201002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "asa_core_slim"
+    },
+    {
+      "task_id": "20260720002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "gestao"
+    },
+    {
+      "task_id": "20260720001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261119001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260619002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261117005",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261117004",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261117003",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261117001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260717001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260716005",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260716004",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "gestao"
+    },
+    {
+      "task_id": "20260716003",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260716002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260716001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260715002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "gestao"
+    },
+    {
+      "task_id": "20260615003",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260813001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260813003",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260813002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260713002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260612009",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260612008",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260612007",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260612006",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260612005",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260612004",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260612003",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260612002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260612001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260911003",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260911002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260911001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260611001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260611002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "Assets"
+    },
+    {
+      "task_id": "20260910005",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260910004",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260910003",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260910001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20261007002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260904001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    },
+    {
+      "task_id": "20260702002",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "gestao"
+    },
+    {
+      "task_id": "20260702001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "gestao"
+    },
+    {
+      "task_id": "20261001001",
+      "classification": "TARGET_ONLY_LEGACY",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_UNTIL_PROVENANCE_DECISION",
+      "source_of_truth": "UNRESOLVED",
+      "target_reconciliation_status": "NORMALIZADA",
+      "target_project": "core_governance"
+    }
+  ],
+  "field_mismatches": [
+    {
+      "id": "1",
+      "fields": [
+        "projeto"
+      ],
+      "source": {
+        "projeto": null
+      },
+      "target": {
+        "projeto": "QUARENTENA"
+      },
+      "classification": "FIELD_MISMATCH",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_BOTH_VALUES_UNTIL_DECISION"
+    },
+    {
+      "id": "2",
+      "fields": [
+        "projeto"
+      ],
+      "source": {
+        "projeto": null
+      },
+      "target": {
+        "projeto": "QUARENTENA"
+      },
+      "classification": "FIELD_MISMATCH",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_BOTH_VALUES_UNTIL_DECISION"
+    },
+    {
+      "id": "3",
+      "fields": [
+        "projeto"
+      ],
+      "source": {
+        "projeto": null
+      },
+      "target": {
+        "projeto": "QUARENTENA"
+      },
+      "classification": "FIELD_MISMATCH",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_BOTH_VALUES_UNTIL_DECISION"
+    },
+    {
+      "id": "4",
+      "fields": [
+        "projeto"
+      ],
+      "source": {
+        "projeto": null
+      },
+      "target": {
+        "projeto": "QUARENTENA"
+      },
+      "classification": "FIELD_MISMATCH",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_BOTH_VALUES_UNTIL_DECISION"
+    },
+    {
+      "id": "5",
+      "fields": [
+        "projeto"
+      ],
+      "source": {
+        "projeto": null
+      },
+      "target": {
+        "projeto": "QUARENTENA"
+      },
+      "classification": "FIELD_MISMATCH",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_BOTH_VALUES_UNTIL_DECISION"
+    },
+    {
+      "id": "6",
+      "fields": [
+        "projeto"
+      ],
+      "source": {
+        "projeto": null
+      },
+      "target": {
+        "projeto": "QUARENTENA"
+      },
+      "classification": "FIELD_MISMATCH",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_BOTH_VALUES_UNTIL_DECISION"
+    },
+    {
+      "id": "20261110001",
+      "fields": [
+        "fim"
+      ],
+      "source": {
+        "fim": "07/12/2026 12:00"
+      },
+      "target": {
+        "fim": "26/11/2026 17:55"
+      },
+      "classification": "FIELD_MISMATCH",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_BOTH_VALUES_UNTIL_DECISION"
+    },
+    {
+      "id": "INIT-001",
+      "fields": [
+        "projeto"
+      ],
+      "source": {
+        "projeto": null
+      },
+      "target": {
+        "projeto": "QUARENTENA"
+      },
+      "classification": "FIELD_MISMATCH",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_action": "PRESERVE_BOTH_VALUES_UNTIL_DECISION"
+    }
+  ]
+}

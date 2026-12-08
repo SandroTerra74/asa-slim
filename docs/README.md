@@ -22,6 +22,7 @@ Este diretório concentra a documentação oficial do projeto.
 - [Inventário geral da migração](inventory/slim-migration-inventory-20261208.md)
 - [WBS da migração federada](migration/wbs-slim-migration-20261208.md)
 - [Reconciliação de tasks](inventory/task-reconciliation-20261208.md)
+- [Dry-run de reconciliação de tasks](acceptance/task-reconciliation-dry-run-20261208.md)
 
 ## Domínios
 
