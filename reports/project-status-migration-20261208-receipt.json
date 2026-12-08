@@ -1,0 +1,12 @@
+{
+  "schema": "asa-core.project-status-migration-receipt",
+  "version": "1.0.0",
+  "mode": "PERSISTED_MIGRATION",
+  "persisted": true,
+  "target": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\project-status-state.json",
+  "source_preview": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\reports\\project-status-migration-preview-20261208.json",
+  "migrated_at": "2026-12-08T12:54:18.961Z",
+  "project_count": 40,
+  "inferred_statuses": false,
+  "source_values_rewritten": false
+}

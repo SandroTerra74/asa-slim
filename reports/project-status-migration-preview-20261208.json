@@ -1,0 +1,1210 @@
+{
+  "schema": "asa-slim.project-status-migration-preview",
+  "version": "1.0.0",
+  "mode": "READ_ONLY_DRY_RUN",
+  "persisted_operational_state": false,
+  "source_inventory": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\reports\\project-status-inventory-20261208.json",
+  "evaluated_at": "2026-12-08T12:00:00Z",
+  "policy_state": {
+    "canonical_state_created": false,
+    "migration_mode": "PRESERVE_AS_IS",
+    "infer_legacy_status": false,
+    "rewrite_source_values": false
+  },
+  "summary": {
+    "project_count": 40,
+    "candidates": 40,
+    "requires_review": 40,
+    "writable_records": 0
+  },
+  "projects": [
+    {
+      "project_id": "#1126",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "#1126",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": "draft",
+        "last_activity_at": null,
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 6,
+        "task_status_counts": {
+          "CONCLUIDO": 6
+        },
+        "block_count": 0,
+        "activity_today": false,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "4388",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "4388",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-07-17T16:25:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 1,
+        "task_status_counts": {
+          "PAUSADO": 1
+        },
+        "block_count": 1,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "4629",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "4629",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-01-06T12:30:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 1,
+        "task_status_counts": {
+          "CONCLUIDO": 1
+        },
+        "block_count": 0,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "4867_termolar",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "4867_termolar",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-07-21T14:30:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 1,
+        "task_status_counts": {
+          "PAUSADO": 1
+        },
+        "block_count": 1,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "6658",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "6658",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-09-30T16:10:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 1,
+        "task_status_counts": {
+          "PAUSADO": 1
+        },
+        "block_count": 1,
+        "activity_today": false,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "7285-gateway-sefaz",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "7285-gateway-sefaz",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-10-14T00:00:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 1,
+        "task_status_counts": {
+          "PLANEJADO": 1
+        },
+        "block_count": 0,
+        "activity_today": false,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "7533_assets",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "7533_assets",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-10-22T17:00:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 1,
+        "task_status_counts": {
+          "PAUSADO": 1
+        },
+        "block_count": 5,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "7622",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "7622",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-11-13T08:30:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 3,
+        "task_status_counts": {
+          "CONCLUIDO": 2,
+          "PAUSADO": 1
+        },
+        "block_count": 8,
+        "activity_today": false,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "8008-e-8029",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "8008-e-8029",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-11-24T09:06:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 2,
+        "task_status_counts": {
+          "CONCLUIDO": 2
+        },
+        "block_count": 2,
+        "activity_today": false,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "api_polling",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "api_polling",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-08-13T14:10:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 2,
+        "task_status_counts": {
+          "PAUSADO": 1,
+          "CONCLUIDO": 1
+        },
+        "block_count": 6,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "api_reversa_correios",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "api_reversa_correios",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-12-07T15:30:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 4,
+        "task_status_counts": {
+          "PAUSADO": 2,
+          "CONCLUIDO": 2
+        },
+        "block_count": 20,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "asa_core_slim",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "asa_core_slim",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-12-08T08:57:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 1,
+        "task_status_counts": {
+          "EM_ANDAMENTO": 1
+        },
+        "block_count": 8,
+        "activity_today": true,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "asa-backup-governance",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "asa-backup-governance",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-11-06T14:19:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 2,
+        "task_status_counts": {
+          "CONCLUIDO": 1,
+          "PAUSADO": 1
+        },
+        "block_count": 4,
+        "activity_today": false,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "asa-daily",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "asa-daily",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-11-19T08:45:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 1,
+        "task_status_counts": {
+          "PAUSADO": 1
+        },
+        "block_count": 4,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "asa-kanban-observability",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "asa-kanban-observability",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-10-27T15:47:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 1,
+        "task_status_counts": {
+          "CONCLUIDO": 1
+        },
+        "block_count": 2,
+        "activity_today": false,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "asa-platform-foundation",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "asa-platform-foundation",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-11-27T13:34:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 3,
+        "task_status_counts": {
+          "CONCLUIDO": 2,
+          "PLANEJADO": 1
+        },
+        "block_count": 7,
+        "activity_today": false,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "asa-traceability",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "asa-traceability",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-10-26T16:55:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 2,
+        "task_status_counts": {
+          "CONCLUIDO": 2
+        },
+        "block_count": 3,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "asa-wcc",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "asa-wcc",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-11-17T13:42:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 12,
+        "task_status_counts": {
+          "CONCLUIDO": 9,
+          "PAUSADO": 3
+        },
+        "block_count": 47,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "Assets",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "Assets",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-10-01T14:00:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 1,
+        "task_status_counts": {
+          "CONCLUIDO": 1
+        },
+        "block_count": 11,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "core_governance",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "core_governance",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-12-01T08:30:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 0,
+        "task_status_counts": {},
+        "block_count": 123,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": false
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "TASKLIST_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "FaaSReleaseNotes",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "FaaSReleaseNotes",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-07-30T16:50:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 1,
+        "task_status_counts": {
+          "PAUSADO": 1
+        },
+        "block_count": 1,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "fixture-f6-2",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "fixture-f6-2",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-10-22T00:00:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 1,
+        "task_status_counts": {
+          "PLANEJADO": 1
+        },
+        "block_count": 0,
+        "activity_today": false,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "fixture-repair-positive",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "fixture-repair-positive",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": null,
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 0,
+        "task_status_counts": {},
+        "block_count": 0,
+        "activity_today": false,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "fixture-repair-positive-02",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "fixture-repair-positive-02",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": null,
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 0,
+        "task_status_counts": {},
+        "block_count": 0,
+        "activity_today": false,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "fixture-test",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "fixture-test",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-10-15T00:00:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 1,
+        "task_status_counts": {
+          "PLANEJADO": 1
+        },
+        "block_count": 0,
+        "activity_today": false,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "fluxo_analise_redmine",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "fluxo_analise_redmine",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-08-18T15:31:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 3,
+        "task_status_counts": {
+          "PAUSADO": 3
+        },
+        "block_count": 6,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "gestao",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "gestao",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-10-28T13:31:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 67,
+        "task_status_counts": {
+          "CONCLUIDO": 67
+        },
+        "block_count": 90,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "insucessos_infoar",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "insucessos_infoar",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-07-09T08:30:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 1,
+        "task_status_counts": {
+          "CONCLUIDO": 1
+        },
+        "block_count": 1,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "IVA",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "IVA",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-11-17T09:56:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 14,
+        "task_status_counts": {
+          "CONCLUIDO": 12,
+          "PAUSADO": 2
+        },
+        "block_count": 57,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "iva_frigelar",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "iva_frigelar",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-07-30T14:30:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 2,
+        "task_status_counts": {
+          "CONCLUIDO": 1,
+          "PAUSADO": 1
+        },
+        "block_count": 5,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "Java_to_Angular",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "Java_to_Angular",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-11-05T11:03:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 4,
+        "task_status_counts": {
+          "PAUSADO": 2,
+          "CONCLUIDO": 2
+        },
+        "block_count": 16,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "java_to_faas_revisao",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "java_to_faas_revisao",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-08-17T00:00:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 1,
+        "task_status_counts": {
+          "PLANEJADO": 1
+        },
+        "block_count": 0,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "mercato2349701",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "mercato2349701",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-06-23T10:00:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 2,
+        "task_status_counts": {
+          "CONCLUIDO": 2
+        },
+        "block_count": 2,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "nova_funcionalidade",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "nova_funcionalidade",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": null,
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 0,
+        "task_status_counts": {},
+        "block_count": 0,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": false
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "TASKLIST_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "Planilhas-VTEX-USAFLEX",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "Planilhas-VTEX-USAFLEX",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-10-27T13:30:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 1,
+        "task_status_counts": {
+          "PAUSADO": 1
+        },
+        "block_count": 5,
+        "activity_today": false,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "romaneio_itinerante",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "romaneio_itinerante",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-10-23T10:15:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 12,
+        "task_status_counts": {
+          "CONCLUIDO": 10,
+          "PAUSADO": 2
+        },
+        "block_count": 35,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "SIMULADO-01",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "SIMULADO-01",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": "draft",
+        "last_activity_at": "2026-05-27T00:00:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 1,
+        "task_status_counts": {
+          "PLANEJADO": 1
+        },
+        "block_count": 0,
+        "activity_today": false,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "TESTE001",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "TESTE001",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": "draft",
+        "last_activity_at": "2026-08-06T13:00:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 6,
+        "task_status_counts": {
+          "PAUSADO": 2,
+          "CONCLUIDO": 4
+        },
+        "block_count": 6,
+        "activity_today": false,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "tracking_harman",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "tracking_harman",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-07-14T10:46:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 1,
+        "task_status_counts": {
+          "PAUSADO": 1
+        },
+        "block_count": 9,
+        "activity_today": false,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND",
+        "MANIFEST_NOT_FOUND"
+      ]
+    },
+    {
+      "project_id": "usaflex-implementacao",
+      "disposition": "REQUIRES_REVIEW",
+      "proposed_record": {
+        "project_id": "usaflex-implementacao",
+        "status": null,
+        "administrative_status": "WAITING_REVIEW",
+        "source_status": null,
+        "last_activity_at": "2026-11-06T11:47:00.000Z",
+        "alert": null
+      },
+      "preserved_observations": {
+        "task_count": 1,
+        "task_status_counts": {
+          "CONCLUIDO": 1
+        },
+        "block_count": 1,
+        "activity_today": false,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "reasons": [
+        "NO_CANONICAL_PROJECT_STATUS",
+        "NO_STATUS_INFERENCE_ALLOWED",
+        "PROJECT_STATUS_STATE_NOT_FOUND"
+      ]
+    }
+  ]
+}

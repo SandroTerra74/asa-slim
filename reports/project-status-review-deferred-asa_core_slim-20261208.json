@@ -1,0 +1,19 @@
+{
+  "schema": "asa-core.project-status-review-deferred-receipt",
+  "version": "1.0.0",
+  "persisted": true,
+  "project_id": "asa_core_slim",
+  "previous": {
+    "status": "EM_ANDAMENTO",
+    "administrative_status": "REVIEWED",
+    "last_event": "PROJECT_REVIEWED",
+    "source_task_id": "20261201001"
+  },
+  "current": {
+    "status": null,
+    "administrative_status": "WAITING_REVIEW"
+  },
+  "reviewer": "operator-local",
+  "deferred_at": "2026-12-08T13:23:07.627Z",
+  "rationale": "Reclassificação detalhada adiada por restrição de tempo; manter todos os projetos em WAITING_REVIEW."
+}

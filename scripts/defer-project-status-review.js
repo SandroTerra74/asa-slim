@@ -1,0 +1,30 @@
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+
+const projectId = process.argv[2];
+const reviewer = process.argv[3] || 'operator-local';
+const rationale = process.argv.slice(4).join(' ') || 'Reclassificação detalhada adiada por restrição de tempo.';
+const asaCore = path.resolve(__dirname, '../../../asa-core');
+const statePath = path.join(asaCore, 'registry', 'project-status-state.json');
+const receiptPath = path.resolve(__dirname, `../reports/project-status-review-deferred-${projectId}-${new Date().toISOString().slice(0, 10).replaceAll('-', '')}.json`);
+if (!projectId) throw new Error('PROJECT_ID_REQUIRED');
+const state = JSON.parse(fs.readFileSync(statePath, 'utf8').replace(/^\uFEFF/, ''));
+const project = state.projects.find((item) => item.project_id === projectId);
+if (!project) throw new Error('PROJECT_NOT_FOUND');
+const previous = { status: project.status, administrative_status: project.administrative_status, last_event: project.last_event, source_task_id: project.source_task_id };
+const deferredAt = new Date().toISOString();
+project.status = null;
+project.administrative_status = 'WAITING_REVIEW';
+project.last_transition_at = deferredAt;
+project.last_event = 'PROJECT_REVIEW_DEFERRED';
+project.source_task_id = null;
+project.administrative_reason = 'RECLASSIFICATION_DEFERRED';
+project.review = { reviewer, reviewed_at: deferredAt, rationale, evidence: project.review?.evidence || {} };
+const tempPath = `${statePath}.tmp-${process.pid}`;
+fs.writeFileSync(tempPath, `${JSON.stringify(state, null, 2)}\n`, 'utf8');
+fs.renameSync(tempPath, statePath);
+const receipt = { schema: 'asa-core.project-status-review-deferred-receipt', version: '1.0.0', persisted: true, project_id: projectId, previous, current: { status: null, administrative_status: 'WAITING_REVIEW' }, reviewer, deferred_at: deferredAt, rationale };
+fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`, 'utf8');
+process.stdout.write(`${JSON.stringify(receipt, null, 2)}\n`);

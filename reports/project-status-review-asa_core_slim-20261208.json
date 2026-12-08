@@ -1,0 +1,14 @@
+{
+  "schema": "asa-core.project-status-review-receipt",
+  "version": "1.0.0",
+  "persisted": true,
+  "project_id": "asa_core_slim",
+  "status": "EM_ANDAMENTO",
+  "administrative_status": "REVIEWED",
+  "reviewer": "operator-local",
+  "reviewed_at": "2026-12-08T13:08:44.047Z",
+  "rationale": "Task 20261201001 em andamento e bloco TT-20261208-001 aberto em 08/12/2026; evidência suficiente para classificar o projeto como EM_ANDAMENTO.",
+  "evidence": [
+    "TT-20261208-001"
+  ]
+}

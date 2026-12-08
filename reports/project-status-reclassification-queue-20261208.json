@@ -1,0 +1,864 @@
+{
+  "schema": "asa-slim.project-status-reclassification-queue",
+  "version": "1.0.0",
+  "mode": "REVIEW_QUEUE_ONLY",
+  "persisted_operational_state": false,
+  "source_state": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\project-status-state.json",
+  "rules": {
+    "automatic_classification": false,
+    "required_decision": "status_operational_or_remain_WAITING_REVIEW",
+    "required_evidence": true
+  },
+  "summary": {
+    "total": 40,
+    "by_priority": {
+      "P0": 1,
+      "P2": 13,
+      "P3": 26
+    },
+    "reviewed": 0,
+    "pending": 40
+  },
+  "projects": [
+    {
+      "project_id": "asa_core_slim",
+      "priority": "P0",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-12-08T08:57:00.000Z",
+      "evidence": {
+        "active_block_count": 1,
+        "activity_today": true,
+        "task_count": 1,
+        "block_count": 8,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": "operator-local",
+      "reviewed_at": "2026-12-08T13:23:07.627Z",
+      "rationale": "Reclassificação detalhada adiada por restrição de tempo; manter todos os projetos em WAITING_REVIEW."
+    },
+    {
+      "project_id": "asa-platform-foundation",
+      "priority": "P2",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-11-27T13:34:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 3,
+        "block_count": 7,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "8008-e-8029",
+      "priority": "P2",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-11-24T09:06:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 2,
+        "block_count": 2,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "7622",
+      "priority": "P2",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-11-13T08:30:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 3,
+        "block_count": 8,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "asa-backup-governance",
+      "priority": "P2",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-11-06T14:19:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 2,
+        "block_count": 4,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "usaflex-implementacao",
+      "priority": "P2",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-11-06T11:47:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 1,
+        "block_count": 1,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "asa-kanban-observability",
+      "priority": "P2",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-10-27T15:47:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 1,
+        "block_count": 2,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "Planilhas-VTEX-USAFLEX",
+      "priority": "P2",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-10-27T13:30:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 1,
+        "block_count": 5,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "fixture-f6-2",
+      "priority": "P2",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-10-22T00:00:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 1,
+        "block_count": 0,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "fixture-test",
+      "priority": "P2",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-10-15T00:00:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 1,
+        "block_count": 0,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "7285-gateway-sefaz",
+      "priority": "P2",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-10-14T00:00:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 1,
+        "block_count": 0,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "6658",
+      "priority": "P2",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-09-30T16:10:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 1,
+        "block_count": 1,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "TESTE001",
+      "priority": "P2",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-08-06T13:00:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 6,
+        "block_count": 6,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "SIMULADO-01",
+      "priority": "P2",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-05-27T00:00:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 1,
+        "block_count": 0,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "api_reversa_correios",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-12-07T15:30:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 4,
+        "block_count": 20,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "core_governance",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-12-01T08:30:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 0,
+        "block_count": 123,
+        "source_files": {
+          "manifest": false,
+          "tasklist": false
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "asa-daily",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-11-19T08:45:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 1,
+        "block_count": 4,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "asa-wcc",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-11-17T13:42:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 12,
+        "block_count": 47,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "IVA",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-11-17T09:56:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 14,
+        "block_count": 57,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "Java_to_Angular",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-11-05T11:03:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 4,
+        "block_count": 16,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "gestao",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-10-28T13:31:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 67,
+        "block_count": 90,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "asa-traceability",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-10-26T16:55:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 2,
+        "block_count": 3,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "romaneio_itinerante",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-10-23T10:15:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 12,
+        "block_count": 35,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "7533_assets",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-10-22T17:00:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 1,
+        "block_count": 5,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "Assets",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-10-01T14:00:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 1,
+        "block_count": 11,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "fluxo_analise_redmine",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-08-18T15:31:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 3,
+        "block_count": 6,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "java_to_faas_revisao",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-08-17T00:00:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 1,
+        "block_count": 0,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "api_polling",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-08-13T14:10:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 2,
+        "block_count": 6,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "FaaSReleaseNotes",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-07-30T16:50:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 1,
+        "block_count": 1,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "iva_frigelar",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-07-30T14:30:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 2,
+        "block_count": 5,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "4867_termolar",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-07-21T14:30:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 1,
+        "block_count": 1,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "4388",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-07-17T16:25:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 1,
+        "block_count": 1,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "tracking_harman",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-07-14T10:46:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 1,
+        "block_count": 9,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "insucessos_infoar",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-07-09T08:30:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 1,
+        "block_count": 1,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "mercato2349701",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-06-23T10:00:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 2,
+        "block_count": 2,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "4629",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": "2026-01-06T12:30:00.000Z",
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 1,
+        "block_count": 0,
+        "source_files": {
+          "manifest": false,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "#1126",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": null,
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 6,
+        "block_count": 0,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "fixture-repair-positive",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": null,
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 0,
+        "block_count": 0,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "fixture-repair-positive-02",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": null,
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 0,
+        "block_count": 0,
+        "source_files": {
+          "manifest": true,
+          "tasklist": true
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    },
+    {
+      "project_id": "nova_funcionalidade",
+      "priority": "P3",
+      "current_status": null,
+      "administrative_status": "WAITING_REVIEW",
+      "last_activity_at": null,
+      "evidence": {
+        "active_block_count": 0,
+        "activity_today": false,
+        "task_count": 0,
+        "block_count": 0,
+        "source_files": {
+          "manifest": false,
+          "tasklist": false
+        }
+      },
+      "decision": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rationale": null
+    }
+  ]
+}

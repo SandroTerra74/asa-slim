@@ -1,0 +1,36 @@
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+
+const projectId = process.argv[2];
+const status = process.argv[3];
+const reviewer = process.argv[4] || 'operator-local';
+const rationale = process.argv.slice(5).join(' ');
+const asaCore = path.resolve(__dirname, '../../../asa-core');
+const statePath = path.join(asaCore, 'registry', 'project-status-state.json');
+const trackingPath = path.join(asaCore, 'registry', 'time_tracking.json');
+const receiptPath = path.resolve(__dirname, `../reports/project-status-review-${projectId}-${new Date().toISOString().slice(0, 10).replaceAll('-', '')}.json`);
+const allowed = new Set(['NÃO_INICIADO', 'EM_ANDAMENTO', 'PAUSADO', 'SEM_ANDAMENTO']);
+if (!projectId || !allowed.has(status) || !rationale) throw new Error('REVIEW_ARGUMENTS_INVALID');
+const state = JSON.parse(fs.readFileSync(statePath, 'utf8').replace(/^\uFEFF/, ''));
+const tracking = JSON.parse(fs.readFileSync(trackingPath, 'utf8').replace(/^\uFEFF/, ''));
+const project = state.projects.find((item) => item.project_id === projectId);
+if (!project) throw new Error('PROJECT_NOT_FOUND');
+if (project.status !== null || project.administrative_status !== 'WAITING_REVIEW') throw new Error('PROJECT_NOT_WAITING_REVIEW');
+const activeBlocks = tracking.logs.filter((block) => String(block.projeto) === projectId && String(block.status) === 'EM_ANDAMENTO');
+if (status === 'EM_ANDAMENTO' && activeBlocks.length === 0) throw new Error('ACTIVE_EVIDENCE_REQUIRED');
+const reviewedAt = new Date().toISOString();
+project.status = status;
+project.administrative_status = 'REVIEWED';
+project.last_transition_at = reviewedAt;
+project.last_event = 'PROJECT_REVIEWED';
+project.source_task_id = activeBlocks[0]?.task_id || null;
+project.review = { reviewer, reviewed_at: reviewedAt, rationale, evidence: { active_blocks: activeBlocks.map((block) => block.id), observations: project.observations } };
+delete project.administrative_reason;
+const tempPath = `${statePath}.tmp-${process.pid}`;
+fs.writeFileSync(tempPath, `${JSON.stringify(state, null, 2)}\n`, 'utf8');
+fs.renameSync(tempPath, statePath);
+const receipt = { schema: 'asa-core.project-status-review-receipt', version: '1.0.0', persisted: true, project_id: projectId, status, administrative_status: 'REVIEWED', reviewer, reviewed_at: reviewedAt, rationale, evidence: activeBlocks.map((block) => block.id) };
+fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`, 'utf8');
+process.stdout.write(`${JSON.stringify(receipt, null, 2)}\n`);

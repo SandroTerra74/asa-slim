@@ -13,6 +13,10 @@ Este diretório concentra a documentação oficial do projeto.
 - [Inventário inicial do asa-core](inventory/asa-core-inventory-20261201.md)
 - [Matriz de dependências por objeto](inventory/object-dependency-matrix-20261201.md)
 - [Inventário das transições de sessão no asa-core](inventory/session-transitions-20261207.md)
+- [Estado operacional do projeto: contrato para decisão de A/E](inventory/project-operational-status-20261207.md)
+- [Inventário read-only do status operacional](inventory/project-status-inventory-20261208.md)
+- [Gate de decisão do status operacional](acceptance/project-status-decision-gate-20261208.md)
+- [Revisão da prévia de migração do status](acceptance/project-status-migration-preview-review-20261208.md)
 
 ## Domínios
 
