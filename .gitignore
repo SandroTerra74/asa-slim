@@ -4,3 +4,6 @@ data/*.sqlite-wal
 data/*.sqlite-shm
 data/backups/
 *.tmp
+runtime/
+image*.png
+notes.md

@@ -12,6 +12,7 @@
     "smoke:close-day": "node scripts/smoke-close-day.js",
     "smoke:retomar-task": "node scripts/smoke-retomar-task.js",
     "smoke:resume-salvage": "node scripts/smoke-resume-salvage.js",
+    "smoke:command-gateway": "node scripts/smoke-command-gateway.js",
     "smoke:wbs-projection": "node scripts/smoke-wbs-projection.js",
     "import:apontamentos": "node scripts/import-apontamentos.js",
     "reconcile:apontamentos": "node scripts/reconcile-apontamentos-import.js",

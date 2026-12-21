@@ -55,11 +55,11 @@
       const taskId = document.getElementById('resumeTaskId').value.trim();
       button.disabled = true; resumeMessage.textContent = 'Executando pre-flight read-only...';
       try {
-        const response = await fetch('/api/executors/resume-salvage', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ command:'resume:salvage', mode:'READ_ONLY_DRY_RUN', ...(taskId ? { task_id: taskId } : {}) }) });
+        const response = await fetch('/api/command-dispatch', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ command:'resume:salvage', mode:'READ_ONLY', args: taskId ? { task_id: taskId } : {} }) });
         const data = await response.json();
         resumeResult.textContent = JSON.stringify(data, null, 2);
-        resumeMessage.className = `message ${data.status === 'READY' ? 'ok' : 'warn'}`;
-        resumeMessage.textContent = `${data.status || 'ERRO'} — ${data.classification || data.code || 'resultado recebido'} — writes=${(data.writes || []).length}`;
+        resumeMessage.className = `message ${['READY', 'PREVIEW_READY'].includes(data.status) ? 'ok' : 'warn'}`;
+        resumeMessage.textContent = `${data.status || 'ERRO'} — ${(data.result && data.result.classification) || data.code || 'resultado recebido'} — writes=${(data.writes || []).length}`;
       } catch (error) { resumeMessage.className = 'message warn'; resumeMessage.textContent = error.message; resumeResult.textContent = ''; }
       finally { button.disabled = false; }
     });
