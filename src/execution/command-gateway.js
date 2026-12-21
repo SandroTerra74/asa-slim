@@ -1,8 +1,5 @@
 const crypto = require('node:crypto');
-
-const COMMANDS = Object.freeze({
-  'resume:salvage': Object.freeze({ command: 'resume:salvage', aliases: [], status: 'ATIVO', supported_modes: ['READ_ONLY', 'DRY_RUN'], executor: 'resume-salvage', authority: 'asa-core', writes_allowed: false })
-});
+const { CommandCatalogAdapter } = require('./command-catalog-adapter');
 
 function requestId(input) { return String(input.request_id || `REQ-${crypto.randomUUID()}`); }
 function stableValue(value) {
@@ -16,15 +13,16 @@ function signature(command, mode, args, context) {
 function envelope(input, overrides = {}) {
   return { command: overrides.command || input.command || null, status: overrides.status || 'BLOCKED', code: overrides.code || 'COMMAND_NOT_ENABLED', request_id: requestId(input), execution_mode: overrides.execution_mode || String(input.mode || 'READ_ONLY'), execution_authorized: false, writes: [], result: overrides.result || null, findings: overrides.findings || [], audit_ref: null, next_action: overrides.next_action || null };
 }
-function resolveCommand(command) { return Object.values(COMMANDS).find((item) => item.command === command || item.aliases.includes(command)) || null; }
-
 class CommandGateway {
-  constructor({ executors }) { this.executors = executors; this.replays = new Map(); }
+  constructor({ executors, catalog = new CommandCatalogAdapter() }) { this.executors = executors; this.catalog = catalog; this.replays = new Map(); }
+  diagnose() { return this.catalog.diagnose(); }
   dispatch(input = {}) {
     const request = input && typeof input === 'object' ? input : {};
     const requested = String(request.command || '').trim();
-    const definition = resolveCommand(requested);
-    if (!definition) return envelope(request, { code: requested ? 'COMMAND_NOT_FOUND' : 'COMMAND_REQUIRED' });
+    if (!requested) return envelope(request, { code: 'COMMAND_REQUIRED' });
+    const resolution = this.catalog.resolve(requested);
+    if (resolution.error_code) return envelope(request, { command: resolution.command || requested, code: resolution.error_code, findings: resolution.detail ? [{ code: resolution.error_code, detail: resolution.detail }] : [] });
+    const definition = resolution.definition;
     const mode = String(request.mode || 'READ_ONLY').trim();
     const base = envelope(request, { command: definition.command, execution_mode: mode });
     const authorizationConfirmed = request.authorization && request.authorization.confirmed === true;
@@ -53,4 +51,4 @@ class CommandGateway {
   }
 }
 
-module.exports = { CommandGateway, COMMANDS };
+module.exports = { CommandGateway };

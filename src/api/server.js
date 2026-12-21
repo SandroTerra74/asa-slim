@@ -35,6 +35,7 @@ const { RetomarTaskDryRun } = require('../executors/retomar-task-dry-run');
 const { RetomarTaskWriter } = require('../executors/retomar-task-writer');
 const { ResumeSalvageExecutor } = require('../executors/resume-salvage');
 const { CommandGateway } = require('../execution/command-gateway');
+const { CommandCatalogAdapter } = require('../execution/command-catalog-adapter');
 
 const port = Number(process.env.ASA_SLIM_PORT || 8788);
 const webIndex = path.resolve(__dirname, '../web/index.html');
@@ -343,6 +344,9 @@ async function handler(request, response) {
     if (request.method === 'POST' && url.pathname === '/api/command-dispatch') {
       return sendJson(response, 200, commandGateway.dispatch(await readJson(request)));
     }
+    if (request.method === 'GET' && url.pathname === '/api/command-catalog/diagnostics') {
+      return sendJson(response, 200, commandGateway.diagnose());
+    }
     return sendJson(response, 404, { error: 'NOT_FOUND' });
   } catch (error) {
     const clientErrors = ['OPERATION_PREVIOUSLY_FAILED', 'APONTAMENTO_NOT_FOUND', 'TASK_NOT_FOUND', 'TASK_PROJECT_MISMATCH', 'TASK_ID_ALREADY_EXISTS', 'TIME_BLOCK_ID_ALREADY_EXISTS', 'TIME_BLOCK_NOT_FOUND', 'TIME_BLOCK_NOT_ACTIVE', 'TIME_BLOCK_NOT_PAUSED', 'TIME_BLOCK_END_REQUIRED', 'TIME_BLOCK_DURATION_UNRESOLVED', 'TASK_ACTIVE_BLOCK_REQUIRED', 'TASK_STATUS_UNCHANGED', 'TASK_STATUS_TRANSITION_INVALID', 'NOTE_ALREADY_CONVERTED', 'NOTE_NOT_CONVERTIBLE', 'SESSION_NOT_FOUND', 'TASK_NOT_ELIGIBLE', 'ACTIVE_BLOCK_EXISTS', 'SALVAGE_REQUIRED', 'SESSION_TASK_DIVERGENCE', 'WRITE_MODE_REQUIRED'];
@@ -387,7 +391,7 @@ async function main() {
   retomarTaskDryRun = new RetomarTaskDryRun({ sessions, blocks: timeBlocks, tasks });
   retomarTask = new RetomarTaskWriter({ store, sessions, blocks: timeBlocks, tasks });
   resumeSalvage = new ResumeSalvageExecutor({ sessions, blocks: timeBlocks, tasks });
-  commandGateway = new CommandGateway({ executors: { 'resume-salvage': resumeSalvage } });
+  commandGateway = new CommandGateway({ executors: { 'resume-salvage': resumeSalvage }, catalog: new CommandCatalogAdapter() });
   const server = http.createServer((request, response) => { handler(request, response); });
   server.listen(port, '127.0.0.1', () => {
     console.log(`ASA Core Slim listening on http://127.0.0.1:${port}`);
