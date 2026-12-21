@@ -1,0 +1,114 @@
+{
+  "schema": "asa-slim.document-metadata-reconciliation",
+  "mode": "READ_ONLY_DRY_RUN",
+  "project_id": "asa_core_slim",
+  "persisted": false,
+  "writes": [],
+  "counts": {
+    "UNCHANGED": 18,
+    "NEW_SOURCE": 2
+  },
+  "results": [
+    {
+      "document_id": "asa_core_slim:1-Documentacao/99-Transporte/README.md",
+      "classification": "UNCHANGED",
+      "source_hash": "sha256:c0bc237e1aeb20d8fa7d295e2972a424d211b493cfeb5afbbda90af52a16e83f"
+    },
+    {
+      "document_id": "asa_core_slim:1-Documentacao/Aceites/aceite-com-ressalvas-avaliador-status-projeto-2026-12-10.md",
+      "classification": "UNCHANGED",
+      "source_hash": "sha256:3dca422007c4e5a0c8c269db7b09cb02647c1ceb4cfbe5e80098b1afdfd0d68e"
+    },
+    {
+      "document_id": "asa_core_slim:1-Documentacao/Aceites/aceite-visual-inventario-documental-2026-12-11.md",
+      "classification": "NEW_SOURCE",
+      "source_hash": "sha256:abaa9800b8d1bd4195e66c6112c529d723c3af4bfdcc027a562b6357fe0eb37a"
+    },
+    {
+      "document_id": "asa_core_slim:1-Documentacao/Decisoes/decisao-proposta-status-operacional-projeto-2026-12-07.md",
+      "classification": "UNCHANGED",
+      "source_hash": "sha256:af1bcd40087f8194e00874f4633fb06990f099a93b3d512e004e12973cfda1d9"
+    },
+    {
+      "document_id": "asa_core_slim:1-Documentacao/Decisoes/gate-hierarquia-transicoes-2026-12-10.md",
+      "classification": "UNCHANGED",
+      "source_hash": "sha256:367c8fd13130e1172ed05b6fce739f79e1a288811765ce7ed6c5eb524d879283"
+    },
+    {
+      "document_id": "asa_core_slim:1-Documentacao/Decisoes/levantamento-interseccionalidade-escopo-2026-12-11.md",
+      "classification": "NEW_SOURCE",
+      "source_hash": "sha256:083e24f90edba596f66f0aca8cfdc8e776f4f013edbedb11eb173a8ce3c1c2df"
+    },
+    {
+      "document_id": "asa_core_slim:1-Documentacao/Escopo/decisao-estrutura-documental-migracao-slim-2026-12-11.md",
+      "classification": "UNCHANGED",
+      "source_hash": "sha256:8532736bfc28a884d1a25ab74c082b93319921af4d54e5ab0765692690294f77"
+    },
+    {
+      "document_id": "asa_core_slim:1-Documentacao/Escopo/README.md",
+      "classification": "UNCHANGED",
+      "source_hash": "sha256:6f2dff4b86a124f365d15349e002cb84a34de2056e48e1ebed4b567e70dc2a57"
+    },
+    {
+      "document_id": "asa_core_slim:1-Documentacao/Escopo/salvaguarda-retomada-2026-12-07.md",
+      "classification": "UNCHANGED",
+      "source_hash": "sha256:e6aedecb5a14f35c54c44c1f947d14b65eee4b0109c6ec4f6602b099e7ab973f"
+    },
+    {
+      "document_id": "asa_core_slim:1-Documentacao/Modelagem/contrato-importacao-documental-piloto-v0.1.json",
+      "classification": "UNCHANGED",
+      "source_hash": "sha256:843988bb3081cc758226ae589ff932f2556d1b7351293fdef52e73596371f1cd"
+    },
+    {
+      "document_id": "asa_core_slim:1-Documentacao/Modelagem/contrato-importacao-documental-piloto-v0.1.md",
+      "classification": "UNCHANGED",
+      "source_hash": "sha256:93e2fb7ddcf7b85a3469c8b641ba05eac06a48b5a0600bd366ea17cb9373e4e2"
+    },
+    {
+      "document_id": "asa_core_slim:1-Documentacao/Modelagem/contrato-project-status-state-v1-2026-12-07.md",
+      "classification": "UNCHANGED",
+      "source_hash": "sha256:3bf8bf13b72d0e3da6d367c0301df96bb21a66d297f9321948cd4f6318f02b9d"
+    },
+    {
+      "document_id": "asa_core_slim:1-Documentacao/Modelagem/especificacao-avaliador-status-projeto-2026-12-07.md",
+      "classification": "UNCHANGED",
+      "source_hash": "sha256:cb3789dee53af6630827a4d2e262ed708e2537608e8713ebc83c70dec75bc755"
+    },
+    {
+      "document_id": "asa_core_slim:1-Documentacao/Planejamento/plano-progressivo-status-projetos-2026-12-10.md",
+      "classification": "UNCHANGED",
+      "source_hash": "sha256:406c6ec2a536ba97b2ed2bbdc951db981671941be4c3c1e72698843d1d35d1b1"
+    },
+    {
+      "document_id": "asa_core_slim:1-Documentacao/Procedimento-Classificacao-Projetos/formulario-avaliacao-projetos.html",
+      "classification": "UNCHANGED",
+      "source_hash": "sha256:4a17ac2479e5c8f94da8510820cff772af5c6129c3e862a65515a14483e57016"
+    },
+    {
+      "document_id": "asa_core_slim:1-Documentacao/Procedimento-Classificacao-Projetos/matriz-parametros-v1.md",
+      "classification": "UNCHANGED",
+      "source_hash": "sha256:88b85cca42caea3800e2ae36a27f347ddc3d35a59da2b4d33210fc9c91ee431a"
+    },
+    {
+      "document_id": "asa_core_slim:1-Documentacao/Procedimento-Classificacao-Projetos/README.md",
+      "classification": "UNCHANGED",
+      "source_hash": "sha256:ab44b6b7d63ec33f7a86c269c4a80fde826ef762b9cf0aa9d019a250b94e42e3"
+    },
+    {
+      "document_id": "asa_core_slim:1-Documentacao/Procedimento-Classificacao-Projetos/schema-registro-avaliacao-v1.json",
+      "classification": "UNCHANGED",
+      "source_hash": "sha256:ad1b5b26d0a6cf198d101a1a87442176ffc44f82fd9fe13eb8a285cb2b358160"
+    },
+    {
+      "document_id": "asa_core_slim:definicoes-iniciais.md",
+      "classification": "UNCHANGED",
+      "source_hash": "sha256:ff1ffa9b93c31fcc2446d55f3d66b9405b876e53db177861dc7c8a9590a29495"
+    },
+    {
+      "document_id": "asa_core_slim:README.md",
+      "classification": "UNCHANGED",
+      "source_hash": "sha256:3fb651ca0a2cc89e5d0da9d81883568d521f93088ca1932d150fbe3920e99823"
+    }
+  ],
+  "generated_at": "2026-12-11T18:46:47.462Z"
+}

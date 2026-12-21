@@ -2,6 +2,7 @@ const { KanbanProjection } = require('./kanban/kanban-query');
 const { DailyProjection } = require('./daily/daily-query');
 const { KiViewerProjection } = require('./ki-viewer/ki-viewer-query');
 const { ReportsProjection } = require('./reports/reports-query');
+const { WbsProjection } = require('./wbs-query');
 
 class ProjectionQueryService {
   constructor(store) {
@@ -9,7 +10,8 @@ class ProjectionQueryService {
       kanban: new KanbanProjection(store),
       daily: new DailyProjection(store),
       'ki-viewer': new KiViewerProjection(store),
-      reports: new ReportsProjection(store)
+      reports: new ReportsProjection(store),
+      'project-wbs': new WbsProjection(store)
     };
   }
 

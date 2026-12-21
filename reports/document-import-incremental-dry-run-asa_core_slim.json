@@ -1,0 +1,37 @@
+{
+  "schema": "asa-slim.document-import-incremental-dry-run",
+  "mode": "READ_ONLY_DRY_RUN",
+  "persisted": false,
+  "writes": [],
+  "project_id": "asa_core_slim",
+  "planned_records": [
+    {
+      "operation": "CREATE_DOCUMENT_METADATA",
+      "document_id": "asa_core_slim:1-Documentacao/Aceites/aceite-visual-inventario-documental-2026-12-11.md",
+      "project_id": "asa_core_slim",
+      "relative_path": "1-Documentacao/Aceites/aceite-visual-inventario-documental-2026-12-11.md",
+      "source_hash": "sha256:abaa9800b8d1bd4195e66c6112c529d723c3af4bfdcc027a562b6357fe0eb37a",
+      "status": "accepted",
+      "transport_class": "Wiki",
+      "relation_basis": "directory_scope",
+      "content_imported": false
+    },
+    {
+      "operation": "CREATE_DOCUMENT_METADATA",
+      "document_id": "asa_core_slim:1-Documentacao/Decisoes/levantamento-interseccionalidade-escopo-2026-12-11.md",
+      "project_id": "asa_core_slim",
+      "relative_path": "1-Documentacao/Decisoes/levantamento-interseccionalidade-escopo-2026-12-11.md",
+      "source_hash": "sha256:083e24f90edba596f66f0aca8cfdc8e776f4f013edbedb11eb173a8ce3c1c2df",
+      "status": "reviewed",
+      "transport_class": "Wiki",
+      "relation_basis": "directory_scope",
+      "content_imported": false
+    }
+  ],
+  "summary": {
+    "unchanged_preserved": 18,
+    "new_source": 2,
+    "content_imported": 0,
+    "quarantine_blocked": 0
+  }
+}

@@ -5,7 +5,7 @@
   "target": "asa-slim",
   "writes_to_asa_core": false,
   "writes_to_slim_storage": false,
-  "generated_at": "2026-12-02T11:54:51.663Z",
+  "generated_at": "2026-12-11T14:30:49.877Z",
   "summary": {
     "source_records": 1,
     "ready_count": 1,
@@ -21,14 +21,12 @@
         "id": "SESSION-CURRENT",
         "id_origem": "registry/session-state.json",
         "schema_version": "1.0.0",
-        "timestamp": "2026-12-02T11:23:47Z",
+        "timestamp": "2026-12-11T14:00:34Z",
         "estado": "ATIVO",
-        "resumo": "Task 20261201001 aberta com o bloco TT-20261202-001 pelo fluxo operacional.",
-        "pendencias": [
-          "Retomar task somente quando necessário; writers permanecem em task própria."
-        ],
+        "resumo": "Task 20261201001 aberta com o bloco TT-20261211-002 pelo fluxo operacional.",
+        "pendencias": [],
         "task_ativa": "20261201001",
-        "snapshot": "20261127T145636_session.md",
+        "snapshot": "20261210T171553_session.md",
         "encoding": "UTF-8-no-BOM",
         "origem": "asa-core.registry.session-state"
       }

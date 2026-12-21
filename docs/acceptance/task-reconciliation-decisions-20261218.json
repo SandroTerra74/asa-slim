@@ -1,0 +1,83 @@
+{
+  "schema": "asa-slim.task-reconciliation-decisions.v1",
+  "date": "2026-12-18",
+  "project_scope": "asa_core_slim",
+  "source_authority": "asa-core",
+  "decision_status": "ACCEPTED_PRESERVED",
+  "rules": {
+    "overwrite_source": false,
+    "overwrite_target": false,
+    "delete_target": false,
+    "preserve_both_values": true
+  },
+  "decisions": [
+    {
+      "task_id": "1",
+      "fields": ["projeto"],
+      "source_value": null,
+      "target_value": "QUARENTENA",
+      "disposition": "ACCEPTED_PRESERVED",
+      "rationale": "Registro sem projeto identificável na fonte; quarentena do Slim preservada."
+    },
+    {
+      "task_id": "2",
+      "fields": ["projeto"],
+      "source_value": null,
+      "target_value": "QUARENTENA",
+      "disposition": "ACCEPTED_PRESERVED",
+      "rationale": "Registro sem projeto identificável na fonte; quarentena do Slim preservada."
+    },
+    {
+      "task_id": "3",
+      "fields": ["projeto"],
+      "source_value": null,
+      "target_value": "QUARENTENA",
+      "disposition": "ACCEPTED_PRESERVED",
+      "rationale": "Registro sem projeto identificável na fonte; quarentena do Slim preservada."
+    },
+    {
+      "task_id": "4",
+      "fields": ["projeto"],
+      "source_value": null,
+      "target_value": "QUARENTENA",
+      "disposition": "ACCEPTED_PRESERVED",
+      "rationale": "Registro sem projeto identificável na fonte; quarentena do Slim preservada."
+    },
+    {
+      "task_id": "5",
+      "fields": ["projeto"],
+      "source_value": null,
+      "target_value": "QUARENTENA",
+      "disposition": "ACCEPTED_PRESERVED",
+      "rationale": "Registro sem projeto identificável na fonte; quarentena do Slim preservada."
+    },
+    {
+      "task_id": "6",
+      "fields": ["projeto"],
+      "source_value": null,
+      "target_value": "QUARENTENA",
+      "disposition": "ACCEPTED_PRESERVED",
+      "rationale": "Registro sem projeto identificável na fonte; quarentena do Slim preservada."
+    },
+    {
+      "task_id": "INIT-001",
+      "fields": ["projeto"],
+      "source_value": null,
+      "target_value": "QUARENTENA",
+      "disposition": "ACCEPTED_PRESERVED",
+      "rationale": "Registro sem projeto identificável na fonte; quarentena do Slim preservada."
+    },
+    {
+      "task_id": "20261110001",
+      "fields": ["fim"],
+      "disposition": "ACCEPTED_PRESERVED",
+      "rationale": "Valor histórico do Slim preservado; fonte asa-core continua autoritativa."
+    },
+    {
+      "task_id": "20261201001",
+      "fields": ["status", "fim"],
+      "disposition": "ACCEPTED_PRESERVED",
+      "rationale": "Status e data históricos do Slim preservados; fonte asa-core continua autoritativa."
+    }
+  ]
+}

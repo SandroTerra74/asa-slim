@@ -5,15 +5,303 @@
   "target": "asa-slim",
   "writes_to_asa_core": false,
   "writes_to_slim_storage": false,
-  "generated_at": "2026-12-02T11:54:48.942Z",
+  "generated_at": "2026-12-09T20:47:11.394Z",
   "summary": {
-    "source_count": 476,
-    "ready_count": 476,
+    "source_count": 492,
+    "ready_count": 492,
     "requires_review_count": 0,
     "duplicate_id_count": 0,
     "normalized_id_count": 4
   },
   "records": [
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261209-004",
+        "id_origem": "TT-20261209-004",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "09/12/2026",
+        "inicio": "09/12/2026 15:53",
+        "fim": "09/12/2026 17:39",
+        "status": "PAUSADO",
+        "duracao_horas": 1.77,
+        "observacao": "Bloco encerrado antes do fim do expediente. Concluído: executor retomar:task integrado ao painel, dry-run, guards, replay e falha parcial testados em fixture. Pendente: validar no painel o estado PSE_READY_TASK_SELECTION e o botão Validar no Slim após a pausa.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261209-003",
+        "id_origem": "TT-20261209-003",
+        "task_id": "20261110001",
+        "projeto": "api_reversa_correios",
+        "tarefa": "Revisão complementar da análise da API de Logística Reversa dos Correios com analista de negócios",
+        "data": "09/12/2026",
+        "inicio": "09/12/2026 13:33",
+        "fim": "09/12/2026 15:46",
+        "status": "PAUSADO",
+        "duracao_horas": 2.22,
+        "observacao": "Salvaguarda registrada: documentação v0.1 publicada na wiki interna em https://redmine.simfrete.com.br/projects/projeto-doc/wiki/API_ReversaCorreios. Foram consolidados o documento unificado, a matriz de maturidade/publicação e os diagramas SVG da operação AX-Simfrete-Correios. Pendências: revisar o material publicado, fechar contrato AX-Simfrete, mapa de estados, credenciais/homologação, idempotência, polling e correlação OD-NFD-NFV. Próxima ação: retomar a task após leitura da salvaguarda e seleção do próximo gate.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261209-002",
+        "id_origem": "TT-20261209-002",
+        "task_id": "20261202001",
+        "projeto": "api_reversa_correios",
+        "tarefa": "Reunião para alinhamento de levantamento de requisitos",
+        "data": "09/12/2026",
+        "inicio": "09/12/2026 13:29",
+        "fim": "09/12/2026 13:32",
+        "status": "CONCLUIDO",
+        "duracao_horas": 0.05,
+        "observacao": "Bloco encerrado automaticamente ao concluir task avulsa.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261209-001",
+        "id_origem": "TT-20261209-001",
+        "task_id": "20261209001",
+        "projeto": "core_governance",
+        "tarefa": "Corrigir o contrato de retomada global e retomada operacional de task no asa-core",
+        "data": "09/12/2026",
+        "inicio": "09/12/2026 08:45",
+        "fim": "09/12/2026 11:19",
+        "status": "PAUSADO",
+        "duracao_horas": 2.57,
+        "observacao": "Aceite visual confirmado; correção do contrato de retomada validada no painel.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261208-002",
+        "id_origem": "TT-20261208-002",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "08/12/2026",
+        "inicio": "08/12/2026 13:30",
+        "fim": "08/12/2026 17:50",
+        "status": "PAUSADO",
+        "duracao_horas": 4.33,
+        "observacao": "Bloco encerrado automaticamente pelo fechamento diario.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261208-001",
+        "id_origem": "TT-20261208-001",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "08/12/2026",
+        "inicio": "08/12/2026 08:57",
+        "fim": "08/12/2026 12:00",
+        "status": "PAUSADO",
+        "duracao_horas": 3.05,
+        "observacao": "Pausa retroativa às 12:00 para intervalo de almoço, conforme informado pelo operador. Salvaguarda preservada para retomada posterior da task asa_core_slim.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261207-004",
+        "id_origem": "TT-20261207-004",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "07/12/2026",
+        "inicio": "07/12/2026 15:48",
+        "fim": "07/12/2026 17:47",
+        "status": "PAUSADO",
+        "duracao_horas": 1.98,
+        "observacao": "Bloco encerrado ao fim do dia. Preparados o contrato da fonte canônica, a especificação do avaliador e a política JSON de status operacional. Próxima ação: revisar esses três artefatos e iniciar avaliador read-only/dry-run; não implementar writer, painel ou migração sem validação.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261207-003",
+        "id_origem": "TT-20261207-003",
+        "task_id": "20261202001",
+        "projeto": "api_reversa_correios",
+        "tarefa": "Reunião para alinhamento de levantamento de requisitos",
+        "data": "07/12/2026",
+        "inicio": "07/12/2026 15:30",
+        "fim": "07/12/2026 15:45",
+        "status": "PAUSADO",
+        "duracao_horas": 0.25,
+        "observacao": "Reunião Frigelar API Reversa Correios realizada. A equipe de tecnologia confirmou o recebimento das perguntas e irá repassá-las à equipe responsável. Após colher os detalhes, retornará as informações. Foi solicitado um prazo; informado retorno na segunda-feira, 14/12/2026, condicionado ao recebimento de informações suficientes. Com dados suficientes, poderemos iniciar POCs para validar as trocas entre os sistemas.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261207-002",
+        "id_origem": "TT-20261207-002",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "07/12/2026",
+        "inicio": "07/12/2026 13:33",
+        "fim": "07/12/2026 15:16",
+        "status": "PAUSADO",
+        "duracao_horas": 1.72,
+        "observacao": "Pausa para reunião Frigelar API Reversa Correios. Concluído: contrato de estado operacional do projeto e descontinuação de governance:parar. Próximo passo: decisão de A/E sobre fonte do status e coordenação dos comandos.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261207-001",
+        "id_origem": "TT-20261207-001",
+        "task_id": "20261110001",
+        "projeto": "api_reversa_correios",
+        "tarefa": "Revisão complementar da análise da API de Logística Reversa dos Correios com analista de negócios",
+        "data": "07/12/2026",
+        "inicio": "07/12/2026 08:11",
+        "fim": "07/12/2026 12:00",
+        "status": "PAUSADO",
+        "duracao_horas": 3.82,
+        "observacao": "Pausa retroativa às 12:00 para intervalo de almoço, conforme informado pelo operador. Preservar contexto da análise API Reversa Correios e pendências de AX/OD, contratos e A/E para retomada.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261204-002",
+        "id_origem": "TT-20261204-002",
+        "task_id": "20261110001",
+        "projeto": "api_reversa_correios",
+        "tarefa": "Revisão complementar da análise da API de Logística Reversa dos Correios com analista de negócios",
+        "data": "04/12/2026",
+        "inicio": "04/12/2026 13:42",
+        "fim": "04/12/2026 17:52",
+        "status": "PAUSADO",
+        "duracao_horas": 4.17,
+        "observacao": "Encerramento do bloco da tarde. Concluída a análise inicial das functions dos Correios, com cruzamento estrito entre FaaS, legado Java, CalculadoraFrete/SimuladorFrete, documentação oficial dos Correios e evidências visuais da OD/cotação. Persistidos o guia de análise com evidências, a revisão do questionário para TI e o guia de condução para o suporte, todos isolados no diretório datado 2026-12-04. Pendências: revisar os artefatos na segunda-feira, confirmar com a TI os campos/contratos OD-AX-Simfrete, validar modalidade e dados de cotação/autorização e decidir a versão final para envio.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261204-001",
+        "id_origem": "TT-20261204-001",
+        "task_id": "20261110001",
+        "projeto": "api_reversa_correios",
+        "tarefa": "Revisão complementar da análise da API de Logística Reversa dos Correios com analista de negócios",
+        "data": "04/12/2026",
+        "inicio": "04/12/2026 08:16",
+        "fim": "04/12/2026 12:00",
+        "status": "PAUSADO",
+        "duracao_horas": 3.73,
+        "observacao": "Concluída a coleta e organização do inventário das functions relacionadas aos Correios: 124 conteúdos confirmados, 0 placeholders pendentes e 3 arquivos existentes preservados. Foi definido o plano da etapa seguinte: analisar as functions para separar regras candidatas, configurações, consultas, logs e duplicidades; reconstruir os fluxos OD/AX-Simfrete-Correios; e depois produzir o resumo executivo e o questionário com diagramas BPMN/SVG. Também foi incorporado o direcionamento de limitar as perguntas ao contrato observável entre OD/AX e Simfrete.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261203-002",
+        "id_origem": "TT-20261203-002",
+        "task_id": "20261110001",
+        "projeto": "api_reversa_correios",
+        "tarefa": "Revisão complementar da análise da API de Logística Reversa dos Correios com analista de negócios",
+        "data": "03/12/2026",
+        "inicio": "03/12/2026 13:30",
+        "fim": "03/12/2026 17:52",
+        "status": "PAUSADO",
+        "duracao_horas": 4.37,
+        "observacao": "Bloco encerrado automaticamente pelo fechamento diario.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261203-001",
+        "id_origem": "TT-20261203-001",
+        "task_id": "20261110001",
+        "projeto": "api_reversa_correios",
+        "tarefa": "Revisão complementar da análise da API de Logística Reversa dos Correios com analista de negócios",
+        "data": "03/12/2026",
+        "inicio": "03/12/2026 08:48",
+        "fim": "03/12/2026 12:00",
+        "status": "PAUSADO",
+        "duracao_horas": 3.2,
+        "observacao": "Pausa retroativa autorizada pelo operador às 12:00; atividade da API Reversa interrompida para o intervalo.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261202-003",
+        "id_origem": "TT-20261202-003",
+        "task_id": "20261202001",
+        "projeto": "api_reversa_correios",
+        "tarefa": "Reunião para alinhamento de levantamento de requisitos",
+        "data": "02/12/2026",
+        "inicio": "02/12/2026 15:00",
+        "fim": "02/12/2026 18:01",
+        "status": "PAUSADO",
+        "duracao_horas": 3.02,
+        "observacao": "Bloco encerrado automaticamente pelo fechamento diario.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261202-002",
+        "id_origem": "TT-20261202-002",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "02/12/2026",
+        "inicio": "02/12/2026 13:48",
+        "fim": "02/12/2026 14:49",
+        "status": "PAUSADO",
+        "duracao_horas": 1.02,
+        "observacao": "Continuidade da task asa_core_slim após validação da consulta persistida de core_governance. Fechamento automÃ¡tico por governance:pause.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
     {
       "status": "READY",
       "record": {
@@ -24,10 +312,10 @@
         "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
         "data": "02/12/2026",
         "inicio": "02/12/2026 08:23",
-        "fim": null,
-        "status": "EM_ANDAMENTO",
-        "duracao_horas": null,
-        "observacao": "Continuidade da implementação do ASA Core Slim após retomada; integração operacional e writers pendentes.",
+        "fim": "02/12/2026 11:44",
+        "status": "PAUSADO",
+        "duracao_horas": 3.35,
+        "observacao": "Continuidade da implementação do ASA Core Slim após retomada; integração operacional e writers pendentes. Fechamento automÃ¡tico por governance:pause.",
         "origem": "asa-core.registry.time_tracking"
       },
       "findings": []

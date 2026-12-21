@@ -1,0 +1,11 @@
+{
+  "schema": "asa-slim.project-type-profile.fixture",
+  "version": "0.1.0",
+  "type": "INTERNO",
+  "fixture_id": "document-metadata-interno-v0.1",
+  "required_sections": ["Escopo", "Modelagem", "Decisoes"],
+  "optional_sections": ["Aceites", "Planejamento", "Referencias"],
+  "transport_classes": ["Evidencias", "Referencias", "Nao-HTML", "Quarentena", "Wiki"],
+  "relation_basis": "directory_scope",
+  "scenarios": ["HTML_CONVERTIBLE", "EVIDENCE", "EXTERNAL_REFERENCE", "NON_HTML_SOURCE_PRESERVED", "MIGRATION_DEBT", "QUARANTINE", "CROSS_PROJECT_REVIEW", "SOURCE_HASH_CHANGED", "SOURCE_ABSENT_PRESERVED"]
+}

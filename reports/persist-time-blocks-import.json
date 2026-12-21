@@ -8,21 +8,101 @@
   "backup": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\data\\backups\\persist-time-blocks-import-20261201-001.sqlite",
   "status": "COMMITTED",
   "summary": {
-    "source_count": 476,
-    "committed_count": 0,
+    "source_count": 492,
+    "committed_count": 15,
     "updated_count": 1,
-    "replay_count": 475,
+    "replay_count": 476,
     "requires_review_count": 0,
     "normalized_id_count": 4
   },
   "results": [
+    {
+      "status": "COMMITTED",
+      "id": "TT-20261209-004",
+      "id_origem": "TT-20261209-004"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "TT-20261209-003",
+      "id_origem": "TT-20261209-003"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "TT-20261209-002",
+      "id_origem": "TT-20261209-002"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "TT-20261209-001",
+      "id_origem": "TT-20261209-001"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "TT-20261208-002",
+      "id_origem": "TT-20261208-002"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "TT-20261208-001",
+      "id_origem": "TT-20261208-001"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "TT-20261207-004",
+      "id_origem": "TT-20261207-004"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "TT-20261207-003",
+      "id_origem": "TT-20261207-003"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "TT-20261207-002",
+      "id_origem": "TT-20261207-002"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "TT-20261207-001",
+      "id_origem": "TT-20261207-001"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "TT-20261204-002",
+      "id_origem": "TT-20261204-002"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "TT-20261204-001",
+      "id_origem": "TT-20261204-001"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "TT-20261203-002",
+      "id_origem": "TT-20261203-002"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "TT-20261203-001",
+      "id_origem": "TT-20261203-001"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "TT-20261202-003",
+      "id_origem": "TT-20261202-003"
+    },
+    {
+      "status": "UPDATED",
+      "id": "TT-20261202-002",
+      "id_origem": "TT-20261202-002"
+    },
     {
       "status": "REPLAY",
       "id": "TT-20261202-001",
       "id_origem": "TT-20261202-001"
     },
     {
-      "status": "UPDATED",
+      "status": "REPLAY",
       "id": "TT-20261201-004",
       "id_origem": "TT-20261201-004"
     },
@@ -2397,5 +2477,5 @@
       "id_origem": "TT-20261023-001"
     }
   ],
-  "generated_at": "2026-12-02T11:57:48.979Z"
+  "generated_at": "2026-12-09T20:47:38.424Z"
 }

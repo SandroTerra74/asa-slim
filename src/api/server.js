@@ -31,6 +31,9 @@ const { SuspendTimeBlockWriter } = require('../writers/suspend-time-block-writer
 const { SaveSessionDryRun } = require('../writers/save-session-dry-run');
 const { SaveSessionWriter } = require('../writers/save-session-writer');
 const { ReconcileSessionDryRun } = require('../writers/reconcile-session-dry-run');
+const { RetomarTaskDryRun } = require('../executors/retomar-task-dry-run');
+const { RetomarTaskWriter } = require('../executors/retomar-task-writer');
+const { ResumeSalvageExecutor } = require('../executors/resume-salvage');
 
 const port = Number(process.env.ASA_SLIM_PORT || 8788);
 const webIndex = path.resolve(__dirname, '../web/index.html');
@@ -38,13 +41,17 @@ const webDaily = path.resolve(__dirname, '../web/daily.html');
 const webKiViewer = path.resolve(__dirname, '../web/ki-viewer.html');
 const webReports = path.resolve(__dirname, '../web/reports.html');
 const webProjects = path.resolve(__dirname, '../web/projects.html');
+const webWbs = path.resolve(__dirname, '../web/wbs.html');
+const webDocuments = path.resolve(__dirname, '../web/documents.html');
 const webProjectStatus = path.resolve(__dirname, '../web/project-status.html');
 const webGovernance = path.resolve(__dirname, '../web/governance.html');
 const webApontamentos = path.resolve(__dirname, '../web/apontamentos.html');
 const webApontamentoEditar = path.resolve(__dirname, '../web/apontamentos-editar.html');
 const webApontamentoInativar = path.resolve(__dirname, '../web/apontamentos-inativar.html');
 const webApontamentoConverter = path.resolve(__dirname, '../web/apontamentos-converter.html');
-const store = new SqliteWasmStore();
+// O servidor apenas abre o armazenamento; persistência ocorre exclusivamente
+// pelos writers explícitos, evitando gravação durante o startup read-only.
+const store = new SqliteWasmStore({ dataDir: process.env.ASA_SLIM_DATA_DIR, persistOnOpen: false });
 let apontamentos;
 let projectionQuery;
 let projectQuery;
@@ -73,6 +80,9 @@ let suspendTimeBlock;
 let saveSessionDryRun;
 let saveSession;
 let reconcileSessionDryRun;
+let retomarTaskDryRun;
+let retomarTask;
+let resumeSalvage;
 
 function sendJson(response, status, body) {
   const payload = JSON.stringify(body);
@@ -129,6 +139,18 @@ async function handler(request, response) {
       response.end(page);
       return;
     }
+    if (request.method === 'GET' && url.pathname === '/wbs') {
+      const page = fs.readFileSync(webWbs, 'utf8');
+      response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': Buffer.byteLength(page) });
+      response.end(page);
+      return;
+    }
+    if (request.method === 'GET' && url.pathname === '/documents') {
+      const page = fs.readFileSync(webDocuments, 'utf8');
+      response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': Buffer.byteLength(page) });
+      response.end(page);
+      return;
+    }
     if (request.method === 'GET' && url.pathname === '/project-status') {
       const page = fs.readFileSync(webProjectStatus, 'utf8');
       response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': Buffer.byteLength(page) });
@@ -175,6 +197,11 @@ async function handler(request, response) {
       const limitParam = url.searchParams.get('limit');
       return sendJson(response, 200, projectQuery.query({ status: url.searchParams.get('status') || null, reconciliacao_status: url.searchParams.get('reconciliacao_status') || null, limit: limitParam ? Number(limitParam) : 100 }));
     }
+    if (request.method === 'GET' && url.pathname === '/api/document-metadata') {
+      const projectId = url.searchParams.get('project_id') || null;
+      const items = store.listDocumentMetadata(projectId);
+      return sendJson(response, 200, { schema: 'asa-slim.document-metadata-query.v1', read_only: true, project_id: projectId, summary: { total: items.length, migration_debt: items.filter((item) => item.status === 'MIGRATION_DEBT').length, accepted: items.filter((item) => item.status === 'accepted').length, reviewed: items.filter((item) => item.status === 'reviewed').length, quarantine: items.filter((item) => item.transport_class === 'Quarentena').length }, items });
+    }
     if (request.method === 'GET' && url.pathname === '/api/project-status') {
       return sendJson(response, 200, projectStatusQuery.query({ status: url.searchParams.get('status') || null, administrative_status: url.searchParams.get('administrative_status') || null, limit: url.searchParams.get('limit') ? Number(url.searchParams.get('limit')) : 100 }));
     }
@@ -204,6 +231,11 @@ async function handler(request, response) {
       const limitParam = url.searchParams.get('limit');
       const query = { projeto: url.searchParams.get('projeto') || null, status: url.searchParams.get('status') || null, limit: limitParam ? Number(limitParam) : 100 };
       return sendJson(response, 200, projectionQuery.query('reports', query));
+    }
+    if (request.method === 'GET' && url.pathname.startsWith('/api/projects/') && url.pathname.endsWith('/wbs')) {
+      const projectId = decodeURIComponent(url.pathname.slice('/api/projects/'.length, -'/wbs'.length));
+      const query = { project_id: projectId, view: url.searchParams.get('view') || 'wbs', include_unclassified: url.searchParams.get('include_unclassified') !== 'false', limit: url.searchParams.get('limit') ? Number(url.searchParams.get('limit')) : 100 };
+      return sendJson(response, 200, projectionQuery.query('project-wbs', query));
     }
     if (request.method === 'GET' && url.pathname === '/api/projections/refresh') {
       const projectionId = url.searchParams.get('projection_id');
@@ -296,9 +328,19 @@ async function handler(request, response) {
     if (request.method === 'POST' && url.pathname === '/api/writers/reconcile-session/dry-run') {
       return sendJson(response, 200, reconcileSessionDryRun.preview(await readJson(request)));
     }
+    if (request.method === 'POST' && url.pathname === '/api/executors/retomar-task/dry-run') {
+      return sendJson(response, 200, retomarTaskDryRun.preview(await readJson(request)));
+    }
+    if (request.method === 'POST' && url.pathname === '/api/executors/retomar-task') {
+      const result = retomarTask.execute(await readJson(request));
+      return sendJson(response, result.status === 'COMMITTED' ? 201 : 200, result);
+    }
+    if (request.method === 'POST' && url.pathname === '/api/executors/resume-salvage') {
+      return sendJson(response, 200, resumeSalvage.resolve(await readJson(request)));
+    }
     return sendJson(response, 404, { error: 'NOT_FOUND' });
   } catch (error) {
-    const clientErrors = ['OPERATION_PREVIOUSLY_FAILED', 'APONTAMENTO_NOT_FOUND', 'TASK_NOT_FOUND', 'TASK_PROJECT_MISMATCH', 'TASK_ID_ALREADY_EXISTS', 'TIME_BLOCK_ID_ALREADY_EXISTS', 'TIME_BLOCK_NOT_FOUND', 'TIME_BLOCK_NOT_ACTIVE', 'TIME_BLOCK_NOT_PAUSED', 'TIME_BLOCK_END_REQUIRED', 'TIME_BLOCK_DURATION_UNRESOLVED', 'TASK_ACTIVE_BLOCK_REQUIRED', 'TASK_STATUS_UNCHANGED', 'TASK_STATUS_TRANSITION_INVALID', 'NOTE_ALREADY_CONVERTED', 'NOTE_NOT_CONVERTIBLE'];
+    const clientErrors = ['OPERATION_PREVIOUSLY_FAILED', 'APONTAMENTO_NOT_FOUND', 'TASK_NOT_FOUND', 'TASK_PROJECT_MISMATCH', 'TASK_ID_ALREADY_EXISTS', 'TIME_BLOCK_ID_ALREADY_EXISTS', 'TIME_BLOCK_NOT_FOUND', 'TIME_BLOCK_NOT_ACTIVE', 'TIME_BLOCK_NOT_PAUSED', 'TIME_BLOCK_END_REQUIRED', 'TIME_BLOCK_DURATION_UNRESOLVED', 'TASK_ACTIVE_BLOCK_REQUIRED', 'TASK_STATUS_UNCHANGED', 'TASK_STATUS_TRANSITION_INVALID', 'NOTE_ALREADY_CONVERTED', 'NOTE_NOT_CONVERTIBLE', 'SESSION_NOT_FOUND', 'TASK_NOT_ELIGIBLE', 'ACTIVE_BLOCK_EXISTS', 'SALVAGE_REQUIRED', 'SESSION_TASK_DIVERGENCE', 'WRITE_MODE_REQUIRED'];
     const status = error.message === 'INVALID_JSON' || error.message.endsWith('_REQUIRED') || error.message.endsWith('_INVALID') || clientErrors.includes(error.message) ? 400 : 500;
     return sendJson(response, status, { error: error.message });
   }
@@ -336,6 +378,10 @@ async function main() {
   saveSessionDryRun = new SaveSessionDryRun({ sessions: new (require('../objects/session/session-repository').SessionRepository)(store), tasks });
   saveSession = new SaveSessionWriter({ store, repository: new (require('../objects/session/session-repository').SessionRepository)(store), tasks });
   reconcileSessionDryRun = new ReconcileSessionDryRun({ sessions: new (require('../objects/session/session-repository').SessionRepository)(store), tasks, blocks: timeBlocks });
+  const sessions = new (require('../objects/session/session-repository').SessionRepository)(store);
+  retomarTaskDryRun = new RetomarTaskDryRun({ sessions, blocks: timeBlocks, tasks });
+  retomarTask = new RetomarTaskWriter({ store, sessions, blocks: timeBlocks, tasks });
+  resumeSalvage = new ResumeSalvageExecutor({ sessions, blocks: timeBlocks, tasks });
   const server = http.createServer((request, response) => { handler(request, response); });
   server.listen(port, '127.0.0.1', () => {
     console.log(`ASA Core Slim listening on http://127.0.0.1:${port}`);

@@ -203,6 +203,27 @@ class SqliteWasmStore {
         source_event_id TEXT, created_at TEXT, updated_at TEXT, evidence_paths TEXT NOT NULL DEFAULT '[]', source_payload TEXT NOT NULL
       )
     `);
+    this.db.run(`
+      CREATE TABLE IF NOT EXISTS document_metadata (
+        document_id TEXT PRIMARY KEY,
+        project_id TEXT NOT NULL,
+        relative_path TEXT NOT NULL,
+        source_hash TEXT NOT NULL,
+        status TEXT NOT NULL,
+        transport_class TEXT NOT NULL,
+        conversion_status TEXT NOT NULL,
+        relation_basis TEXT NOT NULL,
+        task_ids TEXT NOT NULL DEFAULT '[]',
+        evidence_ids TEXT NOT NULL DEFAULT '[]',
+        decision_ids TEXT NOT NULL DEFAULT '[]',
+        content_imported INTEGER NOT NULL DEFAULT 0,
+        source_projection TEXT NOT NULL,
+        origem TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        FOREIGN KEY (project_id) REFERENCES projects(id)
+      )
+    `);
     const projectColumns = this.db.exec('PRAGMA table_info(projects)')[0]?.values || [];
     if (!projectColumns.some((row) => row[1] === 'reconciliacao_status')) this.db.run("ALTER TABLE projects ADD COLUMN reconciliacao_status TEXT NOT NULL DEFAULT 'NORMALIZADA'");
     this.db.run(`
@@ -432,6 +453,39 @@ class SqliteWasmStore {
     const value = statement.step() ? this.rowToObject(statement.getColumnNames(), statement.get()) : null;
     statement.free();
     return value;
+  }
+
+  upsertDocumentMetadata(document) {
+    const statement = this.db.prepare(`
+      INSERT INTO document_metadata
+      (document_id, project_id, relative_path, source_hash, status, transport_class, conversion_status,
+       relation_basis, task_ids, evidence_ids, decision_ids, content_imported, source_projection, origem, created_at, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(document_id) DO UPDATE SET
+        project_id=excluded.project_id, relative_path=excluded.relative_path, source_hash=excluded.source_hash,
+        status=excluded.status, transport_class=excluded.transport_class, conversion_status=excluded.conversion_status,
+        relation_basis=excluded.relation_basis, task_ids=excluded.task_ids, evidence_ids=excluded.evidence_ids,
+        decision_ids=excluded.decision_ids, content_imported=excluded.content_imported,
+        source_projection=excluded.source_projection, origem=excluded.origem, updated_at=excluded.updated_at
+    `);
+    statement.run([
+      document.document_id, document.project_id, document.relative_path, document.source_hash, document.status,
+      document.transport_class, document.conversion_status, document.relation_basis,
+      JSON.stringify(document.task_ids || []), JSON.stringify(document.evidence_ids || []), JSON.stringify(document.decision_ids || []),
+      document.content_imported ? 1 : 0, document.source_projection, document.origem,
+      document.created_at, document.updated_at
+    ]);
+    statement.free();
+  }
+
+  listDocumentMetadata(projectId = null) {
+    const query = projectId ? 'SELECT * FROM document_metadata WHERE project_id = ? ORDER BY relative_path' : 'SELECT * FROM document_metadata ORDER BY project_id, relative_path';
+    const statement = this.db.prepare(query);
+    if (projectId) statement.bind([projectId]);
+    const values = [];
+    while (statement.step()) values.push(this.rowToObject(statement.getColumnNames(), statement.get()));
+    statement.free();
+    return values;
   }
 
   insertTask(task) {

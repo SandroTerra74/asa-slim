@@ -1,0 +1,22 @@
+{
+  "schema": "asa-slim.project-type-profile",
+  "version": "0.1.0",
+  "type": "INTERNO",
+  "required_sections": ["Escopo", "Modelagem", "Decisoes"],
+  "optional_sections": ["Aceites", "Planejamento", "Referencias"],
+  "transport_classes": ["Evidencias", "Referencias", "Nao-HTML", "Quarentena", "Wiki"],
+  "status_rules": {
+    "accepted_path_fragments": ["aceites"],
+    "reviewed_path_fragments": ["decisoes", "modelagem"],
+    "draft_path_fragments": ["backup", "rascunho"],
+    "fallback": "MIGRATION_DEBT"
+  },
+  "transport_rules": {
+    "Evidencias": ["99-transporte/evidencias"],
+    "Referencias": ["99-transporte/referencias"],
+    "Nao-HTML": ["99-transporte/nao-html"],
+    "Quarentena": ["99-transporte/quarentena"],
+    "Wiki": []
+  },
+  "relation_basis": "directory_scope"
+}

@@ -39,7 +39,15 @@ async function main() {
       const task = entry.record;
       const prior = existing.get(task.id);
       if (prior) {
-        results.push({ status: 'REPLAY', id: prior.id, projeto: prior.projeto });
+        const comparableFields = ['id_origem', 'reconciliacao_status', 'projeto', 'project_id', 'descricao', 'status', 'tipo', 'tipo_fluxo', 'continuidade', 'fase', 'gate', 'wbs_id', 'parent_task_id', 'ticket_ref', 'data_inclusao', 'inicio', 'fim', 'origem', 'observacao'];
+        const changed = comparableFields.some((field) => JSON.stringify(prior[field] ?? null) !== JSON.stringify(task[field] ?? null));
+        if (changed) {
+          const updated = repository.update(task.id, task);
+          existing.set(updated.id, updated);
+          results.push({ status: 'UPDATED', id: updated.id, projeto: updated.projeto, changed_fields: comparableFields.filter((field) => JSON.stringify(prior[field] ?? null) !== JSON.stringify(task[field] ?? null)) });
+        } else {
+          results.push({ status: 'REPLAY', id: prior.id, projeto: prior.projeto });
+        }
         continue;
       }
       const created = repository.create(task);
@@ -61,6 +69,7 @@ async function main() {
     summary: {
       source_count: results.length,
       committed_count: results.filter((item) => item.status === 'COMMITTED').length,
+      updated_count: results.filter((item) => item.status === 'UPDATED').length,
       committed_quarantine_count: results.filter((item) => item.status === 'COMMITTED_QUARANTINE').length,
       replay_count: results.filter((item) => item.status === 'REPLAY').length,
       requires_review_count: results.filter((item) => item.status === 'REQUIRES_REVIEW').length
