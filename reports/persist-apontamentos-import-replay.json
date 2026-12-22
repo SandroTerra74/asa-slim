@@ -1,0 +1,99 @@
+{
+  "schema": "asa-slim.persist-apontamentos-import.v1",
+  "operation_id": "persist-apontamentos-import-20261201-001",
+  "mode": "CONTROLLED_LOCAL_PERSISTENCE",
+  "source_report": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\reports\\import-apontamentos-canonical-preflight-20261222.json",
+  "target": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\data\\asa-slim.sqlite",
+  "writes_to_asa_core": false,
+  "backup": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\data\\backups\\persist-apontamentos-import-20261201-001.sqlite",
+  "status": "COMMITTED",
+  "summary": {
+    "source_count": 16,
+    "committed_count": 0,
+    "remapped_count": 0,
+    "replay_count": 16
+  },
+  "results": [
+    {
+      "status": "REPLAY",
+      "id": "NOTE-20261130-008",
+      "id_origem": "NOTE-20261130-008"
+    },
+    {
+      "status": "REPLAY",
+      "id": "NOTE-20261130-007",
+      "id_origem": "NOTE-20261130-007"
+    },
+    {
+      "status": "REPLAY",
+      "id": "NOTE-20261130-006",
+      "id_origem": "NOTE-20261130-006"
+    },
+    {
+      "status": "REPLAY",
+      "id": "NOTE-20261130-005",
+      "id_origem": "NOTE-20261130-005"
+    },
+    {
+      "status": "REPLAY",
+      "id": "NOTE-20261222-001",
+      "id_origem": "NOTE-20261130-004"
+    },
+    {
+      "status": "REPLAY",
+      "id": "NOTE-20261222-002",
+      "id_origem": "NOTE-20261130-003"
+    },
+    {
+      "status": "REPLAY",
+      "id": "NOTE-20261222-003",
+      "id_origem": "NOTE-20261130-002"
+    },
+    {
+      "status": "REPLAY",
+      "id": "NOTE-20261222-004",
+      "id_origem": "NOTE-20261130-001"
+    },
+    {
+      "status": "REPLAY",
+      "id": "NOTE-20260908-001",
+      "id_origem": "NOTE-20260908-001"
+    },
+    {
+      "status": "REPLAY",
+      "id": "NOTE-20260817-002",
+      "id_origem": "NOTE-20260817-002"
+    },
+    {
+      "status": "REPLAY",
+      "id": "NOTE-20260817-001",
+      "id_origem": "NOTE-20260817-001"
+    },
+    {
+      "status": "REPLAY",
+      "id": "NOTE-20260814-002",
+      "id_origem": "NOTE-20260814-002"
+    },
+    {
+      "status": "REPLAY",
+      "id": "NOTE-20260814-001",
+      "id_origem": "NOTE-20260814-001"
+    },
+    {
+      "status": "REPLAY",
+      "id": "NOTE-20260806-002",
+      "id_origem": "NOTE-20260806-002"
+    },
+    {
+      "status": "REPLAY",
+      "id": "NOTE-20260806-001",
+      "id_origem": "NOTE-20260806-001"
+    },
+    {
+      "status": "REPLAY",
+      "id": "NOTE-20260805-003",
+      "id_origem": "NOTE-20260805-003"
+    }
+  ],
+  "generated_at": "2026-12-22T17:21:01.730Z"
+}

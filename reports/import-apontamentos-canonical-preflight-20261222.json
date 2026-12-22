@@ -1,0 +1,399 @@
+{
+  "schema": "asa-slim.import-apontamentos.v1",
+  "mode": "READ_ONLY_SIMULATION",
+  "source": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\asa-core\\registry\\project_notes.json",
+  "target": "asa-slim",
+  "writes_to_asa_core": false,
+  "writes_to_slim_storage": false,
+  "generated_at": "2026-12-22T14:28:34.752Z",
+  "summary": {
+    "source_count": 16,
+    "ready_count": 16,
+    "requires_review_count": 0,
+    "normalized_id_count": 0
+  },
+  "records": [
+    {
+      "status": "READY",
+      "record": {
+        "id": "NOTE-20261130-008",
+        "id_origem": "NOTE-20261130-008",
+        "projeto": "core_governance",
+        "task_id": null,
+        "task_ids": [
+          "20261130008"
+        ],
+        "titulo": "Fixture visual convert — modal 04",
+        "conteudo": "endpoint respondendo;\n268 tasks carregadas;\n94 tasks de core_governance;\nservidor Kanban reiniciado.\n---\nTESTE DE EDIÇÃO - 17:14",
+        "prioridade": "P2",
+        "data_fim": "2026-11-30",
+        "status": "CONVERTIDA_EM_TASK",
+        "criado_em": "2026-11-30T16:42:33",
+        "atualizado_em": "2026-11-30T17:14:12",
+        "convertida_em": "2026-11-30T17:08:20",
+        "origem": "asa-core.organizer.sandbox",
+        "observacao": null,
+        "inativado_em": null
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "NOTE-20261130-007",
+        "id_origem": "NOTE-20261130-007",
+        "projeto": "core_governance",
+        "task_id": null,
+        "task_ids": [
+          "20261130006"
+        ],
+        "titulo": "Fixture visual convert - teste 03",
+        "conteudo": "Validações:\n- JavaScript do Kanban: PASS;\n- PowerShell do adapter: PASS.",
+        "prioridade": "P0",
+        "data_fim": "2026-11-30",
+        "status": "CONVERTIDA_EM_TASK",
+        "criado_em": "2026-11-30T16:23:31",
+        "atualizado_em": null,
+        "convertida_em": "2026-11-30T16:24:57",
+        "origem": "asa-core.organizer.sandbox",
+        "observacao": null,
+        "inativado_em": null
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "NOTE-20261130-006",
+        "id_origem": "NOTE-20261130-006",
+        "projeto": "core_governance",
+        "task_id": null,
+        "task_ids": [
+          "20261130005"
+        ],
+        "titulo": "Fixture visual convert",
+        "conteudo": "Fixture visual convert - teste 02",
+        "prioridade": "P0",
+        "data_fim": "2026-11-30",
+        "status": "ARQUIVADA",
+        "criado_em": "2026-11-30T15:55:13",
+        "atualizado_em": "2026-11-30T16:57:39",
+        "convertida_em": "2026-11-30T16:15:20",
+        "origem": "asa-core.organizer.sandbox",
+        "observacao": "Teste de inativação 01.",
+        "inativado_em": "2026-11-30T16:57:39"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "NOTE-20261130-005",
+        "id_origem": "NOTE-20261130-005",
+        "projeto": "core_governance",
+        "task_id": "20261130004",
+        "task_ids": [
+          "20261130004"
+        ],
+        "titulo": "Fixture visual convert",
+        "conteudo": "O Kanban está:\n- carregando as notas;\n- filtrando por core_governance;\n- filtrando por status Abertas;\n- exibindo a nota de teste;\n- mostrando o vínculo com a task.\nO fluxo do register-apontamento está operacional de ponta a ponta.",
+        "prioridade": "P0",
+        "data_fim": "2026-11-30",
+        "status": "ABERTA",
+        "criado_em": "2026-11-30T15:53:13",
+        "atualizado_em": null,
+        "convertida_em": null,
+        "origem": "asa-core.organizer.sandbox",
+        "observacao": null,
+        "inativado_em": null
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "NOTE-20261130-004",
+        "id_origem": "NOTE-20261130-004",
+        "projeto": "core_governance",
+        "task_id": "20261130001",
+        "task_ids": [
+          "20261130001",
+          "20261130004"
+        ],
+        "titulo": "Fixture controlada — contrato convert-apontamento",
+        "conteudo": "Fixture operacional para validar conversão journal-aware em task.",
+        "prioridade": "P2",
+        "data_fim": null,
+        "status": "CONVERTIDA_EM_TASK",
+        "criado_em": "2026-11-30T15:47:19",
+        "atualizado_em": null,
+        "convertida_em": "2026-11-30T15:47:57",
+        "origem": "asa-core.organizer.sandbox",
+        "observacao": null,
+        "inativado_em": null
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "NOTE-20261130-003",
+        "id_origem": "NOTE-20261130-003",
+        "projeto": "core_governance",
+        "task_id": "20261130003",
+        "task_ids": [
+          "20261130003"
+        ],
+        "titulo": "Teste de inclusão de nota - kanban",
+        "conteudo": "O problema foi a dependência do listener 8787, que estava parado.\n\nJá iniciei o listener canônico e confirmei o funcionamento:\n- adapter 5501: acessível;\n- listener 8787: acessível;\n- replay pelo adapter: REPLAY;\n- nenhuma nova nota criada no teste.\nAtualize o Kanban com Ctrl+F5 e tente salvar novamente.",
+        "prioridade": "P0",
+        "data_fim": "2026-11-30",
+        "status": "ABERTA",
+        "criado_em": "2026-11-30T15:05:33",
+        "atualizado_em": null,
+        "convertida_em": null,
+        "origem": "asa-core.organizer.sandbox",
+        "observacao": null,
+        "inativado_em": null
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "NOTE-20261130-002",
+        "id_origem": "NOTE-20261130-002",
+        "projeto": "core_governance",
+        "task_id": "20261130001",
+        "task_ids": [
+          "20261130001"
+        ],
+        "titulo": "Validação do adapter visual — edição journal-aware",
+        "conteudo": "Operação criada pelo caminho HTTP do formulário do Organizer, com journal, backup e idempotência.",
+        "prioridade": "P1",
+        "data_fim": null,
+        "status": "ARQUIVADA",
+        "criado_em": "2026-11-30T14:52:45",
+        "atualizado_em": "2026-11-30T15:42:55",
+        "convertida_em": null,
+        "origem": "asa-core.organizer.sandbox",
+        "observacao": "Teste controlado do adapter journal-aware.",
+        "inativado_em": "2026-11-30T15:42:55"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "NOTE-20261130-001",
+        "id_origem": "NOTE-20261130-001",
+        "projeto": "core_governance",
+        "task_id": "20261130001",
+        "task_ids": [
+          "20261130001"
+        ],
+        "titulo": "Validação canônica do register-apontamento",
+        "conteudo": "Primeira operação controlada do writer de apontamento, vinculada ao preflight produtivo dos writers e sem alteração de tempo ou sessão.",
+        "prioridade": "P1",
+        "data_fim": null,
+        "status": "ABERTA",
+        "criado_em": "2026-11-30T14:28:31",
+        "atualizado_em": null,
+        "convertida_em": null,
+        "origem": "asa-core.organizer.sandbox",
+        "observacao": null,
+        "inativado_em": null
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "NOTE-20260908-001",
+        "id_origem": "NOTE-20260908-001",
+        "projeto": "core_governance",
+        "task_id": null,
+        "task_ids": [],
+        "titulo": "Ajustes nos relatórios de consumo de horas (ki_viewer)",
+        "conteudo": "# Percebi alguns problemas nos relatórios.\n- Um deles é que o filtro do relatório (quando selecionado um período) traz todos os blocos de tempo de cada task do projeto.\n- Problemas de ordenamento - investigar.\n- Revisar outros filtros.",
+        "prioridade": "P1",
+        "data_fim": null,
+        "status": "ARQUIVADA",
+        "criado_em": "2026-09-08T09:10:11",
+        "atualizado_em": "2026-09-11T09:09:56",
+        "convertida_em": null,
+        "origem": "asa-core.organizer.sandbox",
+        "observacao": "Correção efetuada em conjunto com outros ajustes. Não registrado.",
+        "inativado_em": "2026-09-11T09:09:56"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "NOTE-20260817-002",
+        "id_origem": "NOTE-20260817-002",
+        "projeto": "IVA",
+        "task_id": "20260814001",
+        "task_ids": [
+          "20260814001",
+          "20260818002"
+        ],
+        "titulo": "Avaliar coletor interativo para o relatório Data Studio",
+        "conteudo": "Investigar e testar um coletor assistido por navegador para o relatório Data Studio informado pelo operador. O objetivo é aguardar o carregamento do relatório, identificar os artigos exibidos e gerar candidatos individuais com título, data, identificador, contexto e link, preservando a URL da página de origem. Manter o coletor atual intacto e tratar esta abordagem como experimental. Verificar também se o relatório é público e se expõe links individuais.",
+        "prioridade": "P1",
+        "data_fim": null,
+        "status": "CONVERTIDA_EM_TASK",
+        "criado_em": "2026-08-17T18:00:00",
+        "atualizado_em": null,
+        "convertida_em": "2026-08-18T11:32:01",
+        "origem": "asa-core.organizer.sandbox",
+        "observacao": null,
+        "inativado_em": null
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "NOTE-20260817-001",
+        "id_origem": "NOTE-20260817-001",
+        "projeto": "java_to_faas_revisao",
+        "task_id": "20260817003",
+        "task_ids": [
+          "20260817003"
+        ],
+        "titulo": "Planejar a atualização das análises",
+        "conteudo": "Em pré-análise dos artefatos produzidos e em comparação com a evolução do Java nesse período de tempo, verifiquei que há grande possibilidade de os mesmos estarem depreciados e necessitarem de uma nova rodada de análise e a produção de novos artefatos.",
+        "prioridade": "P2",
+        "data_fim": null,
+        "status": "ABERTA",
+        "criado_em": "2026-08-17T14:22:47",
+        "atualizado_em": null,
+        "convertida_em": null,
+        "origem": "asa-core.organizer.sandbox",
+        "observacao": null,
+        "inativado_em": null
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "NOTE-20260814-002",
+        "id_origem": "NOTE-20260814-002",
+        "projeto": "IVA",
+        "task_id": "20260814001",
+        "task_ids": [
+          "20260814001"
+        ],
+        "titulo": "Consolidação técnica da implementação dos painéis de consulta DOU",
+        "conteudo": "Criar/alterar ADR, manuais e todos os demais artefatos de governança para essa implementação.",
+        "prioridade": "P0",
+        "data_fim": null,
+        "status": "ARQUIVADA",
+        "criado_em": "2026-08-14T14:56:18",
+        "atualizado_em": "2026-08-21T16:05:09",
+        "convertida_em": null,
+        "origem": "asa-core.organizer.sandbox",
+        "observacao": "Não utilizada.",
+        "inativado_em": "2026-08-21T16:05:09"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "NOTE-20260814-001",
+        "id_origem": "NOTE-20260814-001",
+        "projeto": "IVA",
+        "task_id": "20260814001",
+        "task_ids": [
+          "20260814001"
+        ],
+        "titulo": "Melhoria no `consulta_web_iva`",
+        "conteudo": "Implementar um campo para adicionar fontes.\nObjetivo: proporcionar ao operador a possibilidade de criar uma nova fonte para pesquisa, adicionando uma URL neste campo.\nImplementar uma div no painel de consultas, onde apareçam as últimas notícias que foram consideradas relevantes. Mínimo de 05 destaques. Com link para consulta.",
+        "prioridade": "P0",
+        "data_fim": null,
+        "status": "ARQUIVADA",
+        "criado_em": "2026-08-14T14:54:57",
+        "atualizado_em": "2026-09-11T09:08:00",
+        "convertida_em": null,
+        "origem": "asa-core.organizer.sandbox",
+        "observacao": "Implementação realizada off topic.",
+        "inativado_em": "2026-09-11T09:08:00"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "NOTE-20260806-002",
+        "id_origem": "NOTE-20260806-002",
+        "projeto": "core_governance_analysis",
+        "task_id": null,
+        "task_ids": [],
+        "titulo": "Executar plano de testes de notas por projeto",
+        "conteudo": "Avaliar conjuntamente o plano de testes da funcionalidade de notas por projeto, usando fixture isolada, preferencialmente TESTE001. Confirmar projeto e task de fixture, estratégia de limpeza, reinicialização do listener e painéis, evidências, critérios de aprovação e tratamento de falhas. Nenhum teste destrutivo deve ser executado em IVA, Assets ou romaneio_itinerante sem aprovação.",
+        "prioridade": "P1",
+        "data_fim": null,
+        "status": "ABERTA",
+        "criado_em": "2026-08-06T12:00:00",
+        "atualizado_em": null,
+        "convertida_em": null,
+        "origem": "asa-core.organizer.sandbox",
+        "observacao": null,
+        "inativado_em": null
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "NOTE-20260806-001",
+        "id_origem": "NOTE-20260806-001",
+        "projeto": "api_polling",
+        "task_id": "20260806002",
+        "task_ids": [
+          "20260806002"
+        ],
+        "titulo": "Incluir anotações - levantamento iniciais de requisitos",
+        "conteudo": "Conversar com Edson sobre o assunto, pois pode envolver questões comerciais.\nElaborar documentação contendo as informações levantadas em reunião.",
+        "prioridade": "P1",
+        "data_fim": null,
+        "status": "ABERTA",
+        "criado_em": "2026-08-06T10:50:25",
+        "atualizado_em": null,
+        "convertida_em": null,
+        "origem": "asa-core.organizer.sandbox",
+        "observacao": null,
+        "inativado_em": null
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "NOTE-20260805-003",
+        "id_origem": "NOTE-20260805-003",
+        "projeto": "romaneio_itinerante",
+        "task_id": "20260806001",
+        "task_ids": [
+          "20260806001"
+        ],
+        "titulo": "Alterações conceituais e funcionais - Trip Planning",
+        "conteudo": "Alterações conceituais e funcionais - Trip Planning\nEm reunião ocorrida no dia 04/08/2026, Edson nos apresentou novas definições no sentido de orientar o desenvolvimento das alterações que vão converter essa funcionalidade em um módulo com possibilidade de atender as regras de negócio de outros clientes.\n- criar documentação e incluir os requisitos apresentados;\n- salvar em `SIMFRETE_2026\\asa-core\\projects\\romaneio_itinerante\\trip_planning\\definicoes_iniciais.md`;\n- gerar uma documentação complementar para publicação na wiki, para uso do desenvolvimento.",
+        "prioridade": "P0",
+        "data_fim": null,
+        "status": "CONVERTIDA_EM_TASK",
+        "criado_em": "2026-08-05T16:23:24",
+        "atualizado_em": "2026-08-05T16:52:53",
+        "convertida_em": "2026-08-06T08:48:24",
+        "origem": "asa-core.organizer.sandbox",
+        "observacao": null,
+        "inativado_em": null
+      },
+      "findings": []
+    }
+  ]
+}

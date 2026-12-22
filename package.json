@@ -19,6 +19,7 @@
     "reconcile:apontamentos": "node scripts/reconcile-apontamentos-import.js",
     "persist:apontamentos": "node scripts/persist-apontamentos-import.js",
     "repair:apontamentos-encoding": "node scripts/repair-apontamentos-encoding.js",
+    "preflight:apontamentos-canonical": "node scripts/preflight-apontamentos-canonical.js",
     "import:tasks": "node scripts/import-tasks.js",
     "reconcile:tasks": "node scripts/reconcile-tasks-import.js",
     "persist:tasks": "node scripts/persist-tasks-import.js",

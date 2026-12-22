@@ -34,7 +34,9 @@ async function main() {
 
   const store = await new SqliteWasmStore().open();
   const repository = new ApontamentoRepository(store);
-  const existing = new Map(repository.list().filter((item) => item.id_origem).map((item) => [`${item.origem}|${item.id_origem}`, item]));
+  const existingItems = repository.list();
+  const existing = new Map(existingItems.filter((item) => item.id_origem).map((item) => [`${item.origem}|${item.id_origem}`, item]));
+  const existingById = new Map(existingItems.map((item) => [item.id, item]));
   const results = [];
   try {
     for (const entry of importReport.records) {
@@ -45,9 +47,26 @@ async function main() {
         results.push({ status: 'REPLAY', id: prior.id, id_origem: note.id_origem });
         continue;
       }
-      const created = repository.create(note);
+      const idCollision = existingById.get(note.id);
+      let createInput = note;
+      let resultStatus = 'COMMITTED';
+      let collision = null;
+      if (idCollision) {
+        // Local fixture IDs may predate the canonical import. Never overwrite them;
+        // retain the canonical source identity in id_origem and allocate a local ID.
+        createInput = { ...note, id: repository.nextId() };
+        resultStatus = 'COMMITTED_ID_REMAP';
+        collision = {
+          source_id: note.id,
+          existing_id: idCollision.id,
+          existing_id_origem: idCollision.id_origem,
+          reason: 'LOCAL_ID_ALREADY_OCCUPIED_BY_DIFFERENT_RECORD'
+        };
+      }
+      const created = repository.create(createInput);
       existing.set(key, created);
-      results.push({ status: 'COMMITTED', id: created.id, id_origem: created.id_origem });
+      existingById.set(created.id, created);
+      results.push({ status: resultStatus, id: created.id, source_id: note.id, id_origem: created.id_origem, collision });
     }
   } finally {
     store.close();
@@ -65,6 +84,7 @@ async function main() {
     summary: {
       source_count: results.length,
       committed_count: results.filter((item) => item.status === 'COMMITTED').length,
+      remapped_count: results.filter((item) => item.status === 'COMMITTED_ID_REMAP').length,
       replay_count: results.filter((item) => item.status === 'REPLAY').length
     },
     results,
