@@ -3,6 +3,7 @@ const { DailyProjection } = require('./daily/daily-query');
 const { KiViewerProjection } = require('./ki-viewer/ki-viewer-query');
 const { ReportsProjection } = require('./reports/reports-query');
 const { WbsProjection } = require('./wbs-query');
+const { ApontamentosInboxProjection } = require('./apontamentos-inbox/apontamentos-inbox-query');
 
 class ProjectionQueryService {
   constructor(store) {
@@ -11,7 +12,8 @@ class ProjectionQueryService {
       daily: new DailyProjection(store),
       'ki-viewer': new KiViewerProjection(store),
       reports: new ReportsProjection(store),
-      'project-wbs': new WbsProjection(store)
+      'project-wbs': new WbsProjection(store),
+      'apontamentos-inbox': new ApontamentosInboxProjection(store)
     };
   }
 

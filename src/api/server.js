@@ -235,6 +235,11 @@ async function handler(request, response) {
       const query = { projeto: url.searchParams.get('projeto') || null, status: url.searchParams.get('status') || null, limit: limitParam ? Number(limitParam) : 100 };
       return sendJson(response, 200, projectionQuery.query('reports', query));
     }
+    if (request.method === 'GET' && url.pathname === '/api/projections/apontamentos-inbox') {
+      const limitParam = url.searchParams.get('limit');
+      const query = { projeto: url.searchParams.get('projeto') || null, status: url.searchParams.get('status') || null, limit: limitParam ? Number(limitParam) : 100 };
+      return sendJson(response, 200, projectionQuery.query('apontamentos-inbox', query));
+    }
     if (request.method === 'GET' && url.pathname.startsWith('/api/projects/') && url.pathname.endsWith('/wbs')) {
       const projectId = decodeURIComponent(url.pathname.slice('/api/projects/'.length, -'/wbs'.length));
       const query = { project_id: projectId, view: url.searchParams.get('view') || 'wbs', include_unclassified: url.searchParams.get('include_unclassified') !== 'false', limit: url.searchParams.get('limit') ? Number(url.searchParams.get('limit')) : 100 };

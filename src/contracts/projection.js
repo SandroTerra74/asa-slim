@@ -1,4 +1,4 @@
-const PROJECTION_IDS = ['kanban', 'daily', 'ki-viewer', 'reports'];
+const PROJECTION_IDS = ['kanban', 'daily', 'ki-viewer', 'reports', 'apontamentos-inbox'];
 
 function requiredText(value, field) {
   if (typeof value !== 'string' || value.trim() === '') throw new Error(`${field.toUpperCase()}_REQUIRED`);
