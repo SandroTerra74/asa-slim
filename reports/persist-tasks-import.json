@@ -8,14 +8,22 @@
   "backup": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\data\\backups\\persist-tasks-import-20261201-001.sqlite",
   "status": "COMMITTED_WITH_REVIEW_ITEMS",
   "summary": {
-    "source_count": 273,
+    "source_count": 294,
     "committed_count": 0,
-    "updated_count": 266,
+    "updated_count": 287,
     "committed_quarantine_count": 0,
     "replay_count": 7,
     "requires_review_count": 0
   },
   "results": [
+    {
+      "status": "UPDATED",
+      "id": "20261221003",
+      "projeto": "core_governance",
+      "changed_fields": [
+        "project_id"
+      ]
+    },
     {
       "status": "UPDATED",
       "id": "20261021002",
@@ -243,9 +251,7 @@
       "id": "20261202001",
       "projeto": "api_reversa_correios",
       "changed_fields": [
-        "project_id",
-        "status",
-        "fim"
+        "project_id"
       ]
     },
     {
@@ -253,9 +259,7 @@
       "id": "20261110001",
       "projeto": "api_reversa_correios",
       "changed_fields": [
-        "project_id",
-        "fase",
-        "fim"
+        "project_id"
       ]
     },
     {
@@ -444,18 +448,178 @@
     },
     {
       "status": "UPDATED",
-      "id": "20261201001",
+      "id": "20261222001",
       "projeto": "asa_core_slim",
       "changed_fields": [
         "project_id",
-        "status",
-        "fim"
+        "wbs_id"
+      ]
+    },
+    {
+      "status": "UPDATED",
+      "id": "20261221017",
+      "projeto": "asa_core_slim",
+      "changed_fields": [
+        "project_id"
+      ]
+    },
+    {
+      "status": "UPDATED",
+      "id": "20261221016",
+      "projeto": "asa_core_slim",
+      "changed_fields": [
+        "project_id"
+      ]
+    },
+    {
+      "status": "UPDATED",
+      "id": "20261221015",
+      "projeto": "asa_core_slim",
+      "changed_fields": [
+        "project_id"
+      ]
+    },
+    {
+      "status": "UPDATED",
+      "id": "20261221014",
+      "projeto": "asa_core_slim",
+      "changed_fields": [
+        "project_id"
+      ]
+    },
+    {
+      "status": "UPDATED",
+      "id": "20261221013",
+      "projeto": "asa_core_slim",
+      "changed_fields": [
+        "project_id"
+      ]
+    },
+    {
+      "status": "UPDATED",
+      "id": "20261221012",
+      "projeto": "asa_core_slim",
+      "changed_fields": [
+        "project_id"
+      ]
+    },
+    {
+      "status": "UPDATED",
+      "id": "20261221011",
+      "projeto": "asa_core_slim",
+      "changed_fields": [
+        "project_id"
+      ]
+    },
+    {
+      "status": "UPDATED",
+      "id": "20261221010",
+      "projeto": "asa_core_slim",
+      "changed_fields": [
+        "project_id"
+      ]
+    },
+    {
+      "status": "UPDATED",
+      "id": "20261221009",
+      "projeto": "asa_core_slim",
+      "changed_fields": [
+        "project_id"
+      ]
+    },
+    {
+      "status": "UPDATED",
+      "id": "20261221008",
+      "projeto": "asa_core_slim",
+      "changed_fields": [
+        "project_id"
+      ]
+    },
+    {
+      "status": "UPDATED",
+      "id": "20261221007",
+      "projeto": "asa_core_slim",
+      "changed_fields": [
+        "project_id"
+      ]
+    },
+    {
+      "status": "UPDATED",
+      "id": "20261221006",
+      "projeto": "asa_core_slim",
+      "changed_fields": [
+        "project_id"
+      ]
+    },
+    {
+      "status": "UPDATED",
+      "id": "20261221005",
+      "projeto": "asa_core_slim",
+      "changed_fields": [
+        "project_id"
+      ]
+    },
+    {
+      "status": "UPDATED",
+      "id": "20261221004",
+      "projeto": "asa_core_slim",
+      "changed_fields": [
+        "project_id"
+      ]
+    },
+    {
+      "status": "UPDATED",
+      "id": "20261218002",
+      "projeto": "asa_core_slim",
+      "changed_fields": [
+        "project_id"
+      ]
+    },
+    {
+      "status": "UPDATED",
+      "id": "20261218001",
+      "projeto": "asa_core_slim",
+      "changed_fields": [
+        "project_id",
+        "origem"
+      ]
+    },
+    {
+      "status": "UPDATED",
+      "id": "20261201001",
+      "projeto": "asa_core_slim",
+      "changed_fields": [
+        "project_id"
       ]
     },
     {
       "status": "UPDATED",
       "id": "20261001003",
       "projeto": "Assets",
+      "changed_fields": [
+        "project_id"
+      ]
+    },
+    {
+      "status": "UPDATED",
+      "id": "20261221002",
+      "projeto": "core_governance",
+      "changed_fields": [
+        "project_id"
+      ]
+    },
+    {
+      "status": "UPDATED",
+      "id": "20261221001",
+      "projeto": "core_governance",
+      "changed_fields": [
+        "project_id"
+      ]
+    },
+    {
+      "status": "UPDATED",
+      "id": "20261210001",
+      "projeto": "core_governance",
       "changed_fields": [
         "project_id"
       ]
@@ -2186,5 +2350,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-09T20:50:52.860Z"
+  "generated_at": "2026-12-22T12:05:45.397Z"
 }

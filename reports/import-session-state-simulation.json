@@ -5,7 +5,7 @@
   "target": "asa-slim",
   "writes_to_asa_core": false,
   "writes_to_slim_storage": false,
-  "generated_at": "2026-12-11T14:30:49.877Z",
+  "generated_at": "2026-12-22T11:55:34.004Z",
   "summary": {
     "source_records": 1,
     "ready_count": 1,
@@ -21,12 +21,12 @@
         "id": "SESSION-CURRENT",
         "id_origem": "registry/session-state.json",
         "schema_version": "1.0.0",
-        "timestamp": "2026-12-11T14:00:34Z",
+        "timestamp": "2026-12-22T11:28:47Z",
         "estado": "ATIVO",
-        "resumo": "Task 20261201001 aberta com o bloco TT-20261211-002 pelo fluxo operacional.",
+        "resumo": "Sessão retomada em 22/12/2026 sem task selecionada; aguardando seleção explícita para iniciar trabalho.",
         "pendencias": [],
-        "task_ativa": "20261201001",
-        "snapshot": "20261210T171553_session.md",
+        "task_ativa": "20261222001",
+        "snapshot": "20261216T145525_session.md",
         "encoding": "UTF-8-no-BOM",
         "origem": "asa-core.registry.session-state"
       }

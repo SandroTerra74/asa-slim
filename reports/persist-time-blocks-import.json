@@ -8,91 +8,346 @@
   "backup": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\data\\backups\\persist-time-blocks-import-20261201-001.sqlite",
   "status": "COMMITTED",
   "summary": {
-    "source_count": 492,
-    "committed_count": 15,
+    "source_count": 543,
+    "committed_count": 6,
     "updated_count": 1,
-    "replay_count": 476,
+    "replay_count": 536,
     "requires_review_count": 0,
     "normalized_id_count": 4
   },
   "results": [
     {
       "status": "COMMITTED",
+      "id": "TT-20261222-001",
+      "id_origem": "TT-20261222-001"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "TT-20261221-017",
+      "id_origem": "TT-20261221-017"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "TT-20261221-016",
+      "id_origem": "TT-20261221-016"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "TT-20261221-015",
+      "id_origem": "TT-20261221-015"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "TT-20261221-014",
+      "id_origem": "TT-20261221-014"
+    },
+    {
+      "status": "COMMITTED",
+      "id": "TT-20261221-013",
+      "id_origem": "TT-20261221-013"
+    },
+    {
+      "status": "UPDATED",
+      "id": "TT-20261221-012",
+      "id_origem": "TT-20261221-012"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261221-011",
+      "id_origem": "TT-20261221-011"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261221-010",
+      "id_origem": "TT-20261221-010"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261221-009",
+      "id_origem": "TT-20261221-009"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261221-008",
+      "id_origem": "TT-20261221-008"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261221-007",
+      "id_origem": "TT-20261221-007"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261221-006",
+      "id_origem": "TT-20261221-006"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261221-005",
+      "id_origem": "TT-20261221-005"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261221-004",
+      "id_origem": "TT-20261221-004"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261221-003",
+      "id_origem": "TT-20261221-003"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261221-002",
+      "id_origem": "TT-20261221-002"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261221-001",
+      "id_origem": "TT-20261221-001"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261218-004",
+      "id_origem": "TT-20261218-004"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261218-003",
+      "id_origem": "TT-20261218-003"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261218-002",
+      "id_origem": "TT-20261218-002"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261218-001",
+      "id_origem": "TT-20261218-001"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261217-003",
+      "id_origem": "TT-20261217-003"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261217-002",
+      "id_origem": "TT-20261217-002"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261217-001",
+      "id_origem": "TT-20261217-001"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261216-006",
+      "id_origem": "TT-20261216-006"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261216-005",
+      "id_origem": "TT-20261216-005"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261216-004",
+      "id_origem": "TT-20261216-004"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261216-003",
+      "id_origem": "TT-20261216-003"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261216-002",
+      "id_origem": "TT-20261216-002"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261216-001",
+      "id_origem": "TT-20261216-001"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261215-003",
+      "id_origem": "TT-20261215-003"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261215-002",
+      "id_origem": "TT-20261215-002"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261215-001",
+      "id_origem": "TT-20261215-001"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261214-004",
+      "id_origem": "TT-20261214-004"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261214-003",
+      "id_origem": "TT-20261214-003"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261214-002",
+      "id_origem": "TT-20261214-002"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261214-001",
+      "id_origem": "TT-20261214-001"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261211-004",
+      "id_origem": "TT-20261211-004"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261211-003",
+      "id_origem": "TT-20261211-003"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261211-002",
+      "id_origem": "TT-20261211-002"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261211-001",
+      "id_origem": "TT-20261211-001"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261210-009",
+      "id_origem": "TT-20261210-009"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261210-008",
+      "id_origem": "TT-20261210-008"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261210-007",
+      "id_origem": "TT-20261210-007"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261210-006",
+      "id_origem": "TT-20261210-006"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261210-005",
+      "id_origem": "TT-20261210-005"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261210-004",
+      "id_origem": "TT-20261210-004"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261210-003",
+      "id_origem": "TT-20261210-003"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261210-002",
+      "id_origem": "TT-20261210-002"
+    },
+    {
+      "status": "REPLAY",
+      "id": "TT-20261210-001",
+      "id_origem": "TT-20261210-001"
+    },
+    {
+      "status": "REPLAY",
       "id": "TT-20261209-004",
       "id_origem": "TT-20261209-004"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "TT-20261209-003",
       "id_origem": "TT-20261209-003"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "TT-20261209-002",
       "id_origem": "TT-20261209-002"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "TT-20261209-001",
       "id_origem": "TT-20261209-001"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "TT-20261208-002",
       "id_origem": "TT-20261208-002"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "TT-20261208-001",
       "id_origem": "TT-20261208-001"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "TT-20261207-004",
       "id_origem": "TT-20261207-004"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "TT-20261207-003",
       "id_origem": "TT-20261207-003"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "TT-20261207-002",
       "id_origem": "TT-20261207-002"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "TT-20261207-001",
       "id_origem": "TT-20261207-001"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "TT-20261204-002",
       "id_origem": "TT-20261204-002"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "TT-20261204-001",
       "id_origem": "TT-20261204-001"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "TT-20261203-002",
       "id_origem": "TT-20261203-002"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "TT-20261203-001",
       "id_origem": "TT-20261203-001"
     },
     {
-      "status": "COMMITTED",
+      "status": "REPLAY",
       "id": "TT-20261202-003",
       "id_origem": "TT-20261202-003"
     },
     {
-      "status": "UPDATED",
+      "status": "REPLAY",
       "id": "TT-20261202-002",
       "id_origem": "TT-20261202-002"
     },
@@ -2477,5 +2732,5 @@
       "id_origem": "TT-20261023-001"
     }
   ],
-  "generated_at": "2026-12-09T20:47:38.424Z"
+  "generated_at": "2026-12-22T12:02:18.112Z"
 }

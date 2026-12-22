@@ -5,15 +5,933 @@
   "target": "asa-slim",
   "writes_to_asa_core": false,
   "writes_to_slim_storage": false,
-  "generated_at": "2026-12-09T20:47:11.394Z",
+  "generated_at": "2026-12-22T11:55:31.120Z",
   "summary": {
-    "source_count": 492,
-    "ready_count": 492,
+    "source_count": 543,
+    "ready_count": 543,
     "requires_review_count": 0,
     "duplicate_id_count": 0,
     "normalized_id_count": 4
   },
   "records": [
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261222-001",
+        "id_origem": "TT-20261222-001",
+        "task_id": "20261222001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Validar e publicar o visualizador WBS read-only — visões, filtros e ordenação",
+        "data": "22/12/2026",
+        "inicio": "22/12/2026 08:28",
+        "fim": null,
+        "status": "EM_ANDAMENTO",
+        "duracao_horas": null,
+        "observacao": "Plano 22/12: validar visualização WBS, assunto e não classificados; filtros, ordenação, smoke, aceite visual e publicação. Escopo relacionado: TICKET-20261218-003.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261221-017",
+        "id_origem": "TT-20261221-017",
+        "task_id": "20261221017",
+        "projeto": "asa_core_slim",
+        "tarefa": "Testar, aceitar e publicar a evolução do catálogo canônico do command gateway",
+        "data": "21/12/2026",
+        "inicio": "21/12/2026 17:27",
+        "fim": "21/12/2026 17:31",
+        "status": "CONCLUIDO",
+        "duracao_horas": 0.07,
+        "observacao": "C4 aceito pelo operador; regressão concluída, commit a45978a gerado e publicação auditada.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261221-016",
+        "id_origem": "TT-20261221-016",
+        "task_id": "20261221016",
+        "projeto": "asa_core_slim",
+        "tarefa": "Implementar diagnóstico de drift e indisponibilidade do catálogo canônico",
+        "data": "21/12/2026",
+        "inicio": "21/12/2026 17:18",
+        "fim": "21/12/2026 20:30",
+        "status": "CONCLUIDO",
+        "duracao_horas": 3.2,
+        "observacao": "C3 aceito pelo operador; evidências de diagnóstico de drift e indisponibilidade registradas.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261221-015",
+        "id_origem": "TT-20261221-015",
+        "task_id": "20261221015",
+        "projeto": "asa_core_slim",
+        "tarefa": "Implementar resolução de comandos e modos pelo catálogo canônico no command gateway",
+        "data": "21/12/2026",
+        "inicio": "21/12/2026 17:11",
+        "fim": "21/12/2026 17:16",
+        "status": "CONCLUIDO",
+        "duracao_horas": 0.08,
+        "observacao": "C2 aceito pelo operador: resolução de comandos e modos pelo catálogo canônico validada; writes=[] preservado.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261221-014",
+        "id_origem": "TT-20261221-014",
+        "task_id": "20261221014",
+        "projeto": "asa_core_slim",
+        "tarefa": "Implementar adapter read-only do catalogo canônico verbs.json no command gateway",
+        "data": "21/12/2026",
+        "inicio": "21/12/2026 16:59",
+        "fim": "21/12/2026 17:09",
+        "status": "CONCLUIDO",
+        "duracao_horas": 0.17,
+        "observacao": "C1 aceito pelo operador: adapter read-only do verbs.json validado; gateway sem catálogo hardcoded; WRITE e retomar:task permanecem fora.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261221-013",
+        "id_origem": "TT-20261221-013",
+        "task_id": "20261221013",
+        "projeto": "asa_core_slim",
+        "tarefa": "Executar G7: promoção controlada do resume:salvage read-only no Slim",
+        "data": "21/12/2026",
+        "inicio": "21/12/2026 15:53",
+        "fim": "21/12/2026 15:58",
+        "status": "CONCLUIDO",
+        "duracao_horas": 0.08,
+        "observacao": "G7 aceito pelo operador: promoção controlada do resume:salvage read-only no Slim confirmada; asa-core permanece autoridade; WRITE e retomar:task não promovidos.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261221-012",
+        "id_origem": "TT-20261221-012",
+        "task_id": "20261221012",
+        "projeto": "asa_core_slim",
+        "tarefa": "Executar G6: aceite visual e operacional do command gateway read-only",
+        "data": "21/12/2026",
+        "inicio": "21/12/2026 15:19",
+        "fim": "21/12/2026 15:50",
+        "status": "CONCLUIDO",
+        "duracao_horas": 0.52,
+        "observacao": "G6 aceito pelo operador: envelope visual, integração command-dispatch, read-only, writes e ausência de mutação operacional confirmados.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261221-011",
+        "id_origem": "TT-20261221-011",
+        "task_id": "20261221011",
+        "projeto": "asa_core_slim",
+        "tarefa": "Executar QA do command gateway: leitura, dry-run, bloqueios, idempotência, adapters e regressão",
+        "data": "21/12/2026",
+        "inicio": "21/12/2026 15:12",
+        "fim": "21/12/2026 15:18",
+        "status": "CONCLUIDO",
+        "duracao_horas": 0.1,
+        "observacao": "G5 aceito pelo operador: QA funcional, segurança, compatibilidade e regressão aprovados; writes=0 nos cenários read-only/dry-run.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261221-010",
+        "id_origem": "TT-20261221-010",
+        "task_id": "20261221010",
+        "projeto": "asa_core_slim",
+        "tarefa": "Validar o gate G4: DRY_RUN, bloqueio de WRITE, idempotência e replay do command gateway",
+        "data": "21/12/2026",
+        "inicio": "21/12/2026 15:02",
+        "fim": "21/12/2026 15:10",
+        "status": "CONCLUIDO",
+        "duracao_horas": 0.13,
+        "observacao": "G4 aceito pelo operador: DRY_RUN, bloqueios de WRITE, idempotência e replay validados; writes=[] preservado.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261221-009",
+        "id_origem": "TT-20261221-009",
+        "task_id": "20261221009",
+        "projeto": "asa_core_slim",
+        "tarefa": "Implementar o gateway mínimo read-only do command gateway e integrar resume:salvage",
+        "data": "21/12/2026",
+        "inicio": "21/12/2026 14:47",
+        "fim": "21/12/2026 14:58",
+        "status": "CONCLUIDO",
+        "duracao_horas": 0.18,
+        "observacao": "G3 concluído: gateway read-only implementado, resume:salvage integrado, smokes e teste HTTP aprovados, painel reconciliado após sync federado.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261221-008",
+        "id_origem": "TT-20261221-008",
+        "task_id": "20261221008",
+        "projeto": "asa_core_slim",
+        "tarefa": "Desenhar a arquitetura G2 do command gateway: resolução, executores, adapters e fronteiras",
+        "data": "21/12/2026",
+        "inicio": "21/12/2026 14:39",
+        "fim": "21/12/2026 14:46",
+        "status": "PAUSADO",
+        "duracao_horas": 0.12,
+        "observacao": "Bloco encerrado após aceite do gate G2.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261221-007",
+        "id_origem": "TT-20261221-007",
+        "task_id": "20261221007",
+        "projeto": "asa_core_slim",
+        "tarefa": "Especificar o gate G1 do command gateway: envelope, modos, políticas, erros e idempotência",
+        "data": "21/12/2026",
+        "inicio": "21/12/2026 14:33",
+        "fim": "21/12/2026 14:38",
+        "status": "PAUSADO",
+        "duracao_horas": 0.08,
+        "observacao": "Bloco encerrado após aceite do gate G1.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261221-006",
+        "id_origem": "TT-20261221-006",
+        "task_id": "20261221006",
+        "projeto": "asa_core_slim",
+        "tarefa": "Definir WBS do command gateway do ASA Core Slim",
+        "data": "21/12/2026",
+        "inicio": "21/12/2026 14:29",
+        "fim": "21/12/2026 14:30",
+        "status": "PAUSADO",
+        "duracao_horas": 0.02,
+        "observacao": "Bloco encerrado após publicação e validação da WBS do command gateway.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261221-005",
+        "id_origem": "TT-20261221-005",
+        "task_id": "20261221005",
+        "projeto": "asa_core_slim",
+        "tarefa": "Definir contrato do command gateway do ASA Core Slim",
+        "data": "21/12/2026",
+        "inicio": "21/12/2026 14:18",
+        "fim": "21/12/2026 14:27",
+        "status": "PAUSADO",
+        "duracao_horas": 0.15,
+        "observacao": "Bloco encerrado após definição e aceite do contrato command gateway v0.1.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261221-004",
+        "id_origem": "TT-20261221-004",
+        "task_id": "20261221004",
+        "projeto": "asa_core_slim",
+        "tarefa": "Corrigir disponibilidade e diagnóstico do componente Saúde do ASA na API de governança 8787",
+        "data": "21/12/2026",
+        "inicio": "21/12/2026 13:58",
+        "fim": "21/12/2026 14:11",
+        "status": "PAUSADO",
+        "duracao_horas": 0.22,
+        "observacao": "Bloco encerrado após correção operacional e aceite visual do componente Saúde do ASA.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261221-003",
+        "id_origem": "TT-20261221-003",
+        "task_id": "20261218001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Reconciliação controlada do domínio de tasks no ASA Core Slim — classificar divergências e preparar piloto read-only",
+        "data": "21/12/2026",
+        "inicio": "21/12/2026 11:20",
+        "fim": "21/12/2026 11:59",
+        "status": "CONCLUIDO",
+        "duracao_horas": 0.65,
+        "observacao": "Encerramento após aceite visual formal, persistência controlada no Slim e gate de projeções APPROVED. Evidências: projects/asa_core_slim/1-Documentacao/Aceites/aceite-visual-retomada-wbs-documentos-2026-12-21.md; reports/projections-integration-gate-20261201.json; reports/persist-session-state.json; reports/persist-tasks-import.json; reports/persist-time-blocks-import.json. Nenhuma pendência operacional remanescente nesta task.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261221-002",
+        "id_origem": "TT-20261221-002",
+        "task_id": "20261221002",
+        "projeto": "core_governance",
+        "tarefa": "Executar testes isolados de resiliência do governance:retomar: lock ocupado, acesso negado, timeout de writer, interrupção pós-escrita e reconciliação.",
+        "data": "21/12/2026",
+        "inicio": "21/12/2026 09:07",
+        "fim": "21/12/2026 10:28",
+        "status": "PAUSADO",
+        "duracao_horas": 1.35,
+        "observacao": "Bloco encerrado após bateria final de cinco cenários aprovada com TEST_EXIT=0.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261221-001",
+        "id_origem": "TT-20261221-001",
+        "task_id": "20261221001",
+        "projeto": "core_governance",
+        "tarefa": "Corrigir o fluxo de governance:retomar para diferenciar acesso negado de lock concorrente, evitar commit parcial sem journal recuperável e separar writer, servidor e sync federado.",
+        "data": "21/12/2026",
+        "inicio": "21/12/2026 08:36",
+        "fim": "21/12/2026 08:48",
+        "status": "PAUSADO",
+        "duracao_horas": 0.2,
+        "observacao": "Bloco encerrado após implementação da correção, persistência da salvaguarda e validações determinísticas.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261218-004",
+        "id_origem": "TT-20261218-004",
+        "task_id": "20261218002",
+        "projeto": "asa_core_slim",
+        "tarefa": "Desenho e implementação do visualizador WBS read-only no dashboard do ASA Core Slim",
+        "data": "18/12/2026",
+        "inicio": "18/12/2026 17:04",
+        "fim": "18/12/2026 17:23",
+        "status": "PAUSADO",
+        "duracao_horas": 0.32,
+        "observacao": "Visualizador WBS read-only concluído: contrato, resolvedor, endpoint, painel visual, detecção de WBS duplicada e diagnósticos implementados; smoke tests e validações visuais aprovados. Task encerrada sem alteração dos dados operacionais do Slim.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261218-003",
+        "id_origem": "TT-20261218-003",
+        "task_id": "20261218001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Reconciliação controlada do domínio de tasks no ASA Core Slim — classificar divergências e preparar piloto read-only",
+        "data": "18/12/2026",
+        "inicio": "18/12/2026 16:04",
+        "fim": "18/12/2026 17:01",
+        "status": "PAUSADO",
+        "duracao_horas": 0.95,
+        "observacao": "Reconciliação de tasks concluída; aceite técnico e visual registrados; divergências preservadas e gate encerrado. Transição para o visualizador WBS.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261218-002",
+        "id_origem": "TT-20261218-002",
+        "task_id": "20261110001",
+        "projeto": "api_reversa_correios",
+        "tarefa": "Revisão complementar da análise da API de Logística Reversa dos Correios com analista de negócios",
+        "data": "18/12/2026",
+        "inicio": "18/12/2026 13:42",
+        "fim": "18/12/2026 15:56",
+        "status": "PAUSADO",
+        "duracao_horas": 2.23,
+        "observacao": "Bloco encerrado após publicação da prévia técnica e da prévia de apresentação; documentação repassada ao arquiteto e reunião adiada para segunda-feira, aguardando confirmação.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261218-001",
+        "id_origem": "TT-20261218-001",
+        "task_id": "20261110001",
+        "projeto": "api_reversa_correios",
+        "tarefa": "Revisão complementar da análise da API de Logística Reversa dos Correios com analista de negócios",
+        "data": "18/12/2026",
+        "inicio": "18/12/2026 08:40",
+        "fim": "18/12/2026 13:31",
+        "status": "PAUSADO",
+        "duracao_horas": 4.85,
+        "observacao": "Bloco pausado a pedido do operador após atualização da análise revisada da integração AX, Simfrete e Correios.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261217-003",
+        "id_origem": "TT-20261217-003",
+        "task_id": "20261110001",
+        "projeto": "api_reversa_correios",
+        "tarefa": "Revisão complementar da análise da API de Logística Reversa dos Correios com analista de negócios",
+        "data": "17/12/2026",
+        "inicio": "17/12/2026 14:17",
+        "fim": "17/12/2026 17:57",
+        "status": "PAUSADO",
+        "duracao_horas": 3.67,
+        "observacao": "Bloco encerrado automaticamente pelo fechamento diario.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261217-002",
+        "id_origem": "TT-20261217-002",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "17/12/2026",
+        "inicio": "17/12/2026 13:34",
+        "fim": "17/12/2026 14:14",
+        "status": "PAUSADO",
+        "duracao_horas": 0.67,
+        "observacao": "Conclusão da task: validação final do resume:salvage no asa-slim; salvaguarda completa exibida no painel, seções vazias omitidas e sem pendências operacionais registradas.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261217-001",
+        "id_origem": "TT-20261217-001",
+        "task_id": "20261110001",
+        "projeto": "api_reversa_correios",
+        "tarefa": "Revisão complementar da análise da API de Logística Reversa dos Correios com analista de negócios",
+        "data": "17/12/2026",
+        "inicio": "17/12/2026 09:00",
+        "fim": "17/12/2026 12:01",
+        "status": "PAUSADO",
+        "duracao_horas": 3.02,
+        "observacao": "Analise da branch staging de CalculadoraPrazoMs concluida; prevea e salvaguarda atualizadas. Confirmado que o servico calcula prazo interno via CrudAdapter e nao consome CalcPrecoPrazo/preco/prazo dos Correios.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261216-006",
+        "id_origem": "TT-20261216-006",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "16/12/2026",
+        "inicio": "16/12/2026 13:46",
+        "fim": "16/12/2026 14:21",
+        "status": "PAUSADO",
+        "duracao_horas": 0.58,
+        "observacao": "Escopo concluido nesta rodada: correcao e promocao operacional do resume:salvage/retomar:task no painel; confirmacao explicita, guarda sem mutacao, refresh automatico, contexto da task ativa, retorno ampliado e pre-flight visual estrito aprovados. Regressao asa-core e smoke read-only asa-slim aprovados. Evolutivo de notificacoes de listener separado no TICKET-20261216-003.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261216-005",
+        "id_origem": "TT-20261216-005",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "16/12/2026",
+        "inicio": "16/12/2026 11:47",
+        "fim": "16/12/2026 11:53",
+        "status": "PAUSADO",
+        "duracao_horas": 0.1,
+        "observacao": "Validação concluída: confirmação explícita, guarda sem mutação e atualização automática do painel aprovadas; regressão asa-core e smoke read-only asa-slim executados.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261216-004",
+        "id_origem": "TT-20261216-004",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "16/12/2026",
+        "inicio": "16/12/2026 11:35",
+        "fim": "16/12/2026 11:45",
+        "status": "PAUSADO",
+        "duracao_horas": 0.17,
+        "observacao": "Bloco encerrado para repetir o teste visual de atualização automática após a confirmação de retomar:task.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261216-003",
+        "id_origem": "TT-20261216-003",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "16/12/2026",
+        "inicio": "16/12/2026 11:23",
+        "fim": "16/12/2026 11:28",
+        "status": "PAUSADO",
+        "duracao_horas": 0.08,
+        "observacao": "Bloco encerrado para validar a guarda de confirmação explícita do retomar:task.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261216-002",
+        "id_origem": "TT-20261216-002",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "16/12/2026",
+        "inicio": "16/12/2026 10:02",
+        "fim": "16/12/2026 11:18",
+        "status": "PAUSADO",
+        "duracao_horas": 1.27,
+        "observacao": "Bloco encerrado para repetir o teste completo de resume:salvage e retomar:task pela mesma task no painel.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261216-001",
+        "id_origem": "TT-20261216-001",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "16/12/2026",
+        "inicio": "16/12/2026 08:18",
+        "fim": "16/12/2026 09:44",
+        "status": "PAUSADO",
+        "duracao_horas": 1.43,
+        "observacao": "Bloco encerrado para validação controlada do executor nativo retomar:task com task fixture.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261215-003",
+        "id_origem": "TT-20261215-003",
+        "task_id": "20261110001",
+        "projeto": "api_reversa_correios",
+        "tarefa": "Revisão complementar da análise da API de Logística Reversa dos Correios com analista de negócios",
+        "data": "15/12/2026",
+        "inicio": "15/12/2026 15:30",
+        "fim": "15/12/2026 17:42",
+        "status": "CONCLUIDO",
+        "duracao_horas": 2.2,
+        "observacao": "Reunião com a Frigelar, inicialmente prevista para definições do projeto. A reunião foi adiada; o período foi aproveitado com os integrantes do suporte para revisar as pendências e detalhar os requisitos ajustados para a comunicação Simfrete/CWS (Correios), incluindo os contratos webhook/API necessários aos processos de autorização de postagem, coleta e consulta de rastreio do objeto.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261215-002",
+        "id_origem": "TT-20261215-002",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "15/12/2026",
+        "inicio": "15/12/2026 13:39",
+        "fim": "15/12/2026 14:51",
+        "status": "PAUSADO",
+        "duracao_horas": 1.2,
+        "observacao": "Retomada operacional da task 20261201001 após seleção pelo painel. Fechamento automÃ¡tico por governance:pause.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261215-001",
+        "id_origem": "TT-20261215-001",
+        "task_id": "20261110001",
+        "projeto": "api_reversa_correios",
+        "tarefa": "Revisão complementar da análise da API de Logística Reversa dos Correios com analista de negócios",
+        "data": "15/12/2026",
+        "inicio": "15/12/2026 09:03",
+        "fim": "15/12/2026 11:56",
+        "status": "PAUSADO",
+        "duracao_horas": 2.88,
+        "observacao": "Retomada operacional da task 20261110001 após seleção pelo painel. Fechamento automÃ¡tico por governance:pause.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261214-004",
+        "id_origem": "TT-20261214-004",
+        "task_id": "20261110001",
+        "projeto": "api_reversa_correios",
+        "tarefa": "Revisão complementar da análise da API de Logística Reversa dos Correios com analista de negócios",
+        "data": "14/12/2026",
+        "inicio": "14/12/2026 15:30",
+        "fim": "14/12/2026 17:55",
+        "status": "PAUSADO",
+        "duracao_horas": 2.42,
+        "observacao": "Bloco encerrado automaticamente pelo fechamento diario.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261214-003",
+        "id_origem": "TT-20261214-003",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "14/12/2026",
+        "inicio": "14/12/2026 13:37",
+        "fim": "14/12/2026 14:52",
+        "status": "PAUSADO",
+        "duracao_horas": 1.25,
+        "observacao": "Entrega concluída: resume:salvage promovido no asa-core e integrado visualmente no asa-slim em modo read-only; testes, regressão, paridade e aceites concluídos. Próxima evolução, se necessária: promoção mutável em WBS própria.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261214-002",
+        "id_origem": "TT-20261214-002",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "14/12/2026",
+        "inicio": "14/12/2026 09:35",
+        "fim": "14/12/2026 11:55",
+        "status": "PAUSADO",
+        "duracao_horas": 2.33,
+        "observacao": "Pausa solicitada por governance:pause. Concluido: implementacao e integracao read-only do resume:salvage, registro do bug TICKET-20261214-003 e abertura do evolutivo TICKET-20261214-004 para command gateway. Pendente: QA F7 e tratamento posterior do bug da API 8787.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261214-001",
+        "id_origem": "TT-20261214-001",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "14/12/2026",
+        "inicio": "14/12/2026 08:43",
+        "fim": "14/12/2026 09:12",
+        "status": "PAUSADO",
+        "duracao_horas": 0.48,
+        "observacao": "Bloco concluído e task pausada para registrar o ticket evolutivo do comando resume:salvage.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261211-004",
+        "id_origem": "TT-20261211-004",
+        "task_id": "20261110001",
+        "projeto": "api_reversa_correios",
+        "tarefa": "Revisão complementar da análise da API de Logística Reversa dos Correios com analista de negócios",
+        "data": "11/12/2026",
+        "inicio": "11/12/2026 16:11",
+        "fim": "11/12/2026 17:48",
+        "status": "PAUSADO",
+        "duracao_horas": 1.62,
+        "observacao": "Pausa retroativa solicitada pelo operador às 17:48 de 11/12/2026.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261211-003",
+        "id_origem": "TT-20261211-003",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "11/12/2026",
+        "inicio": "11/12/2026 13:57",
+        "fim": "11/12/2026 16:10",
+        "status": "PAUSADO",
+        "duracao_horas": 2.22,
+        "observacao": "Retomada operacional da task 20261201001 após seleção pelo painel. Fechamento automÃ¡tico por governance:pause.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261211-002",
+        "id_origem": "TT-20261211-002",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "11/12/2026",
+        "inicio": "11/12/2026 11:00",
+        "fim": "11/12/2026 11:35",
+        "status": "PAUSADO",
+        "duracao_horas": 0.58,
+        "observacao": "Retomada operacional da task 20261201001 após seleção pelo painel. Fechamento automÃ¡tico por governance:pause.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261211-001",
+        "id_origem": "TT-20261211-001",
+        "task_id": "20261110001",
+        "projeto": "api_reversa_correios",
+        "tarefa": "Revisão complementar da análise da API de Logística Reversa dos Correios com analista de negócios",
+        "data": "11/12/2026",
+        "inicio": "11/12/2026 10:05",
+        "fim": "11/12/2026 10:59",
+        "status": "PAUSADO",
+        "duracao_horas": 0.9,
+        "observacao": "Bloco pausado após análise das respostas da Frigelar e persistência da salvaguarda; aguardando retorno da equipe para a definição do contrato da API Reversa.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261210-009",
+        "id_origem": "TT-20261210-009",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "10/12/2026",
+        "inicio": "10/12/2026 14:07",
+        "fim": "10/12/2026 14:15",
+        "status": "PAUSADO",
+        "duracao_horas": 0.13,
+        "observacao": "Nova intervenção explícita da task 20261201001 após governance:retomar. Fechamento automÃ¡tico por governance:pause.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261210-008",
+        "id_origem": "TT-20261210-008",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "10/12/2026",
+        "inicio": "10/12/2026 14:02",
+        "fim": "10/12/2026 14:04",
+        "status": "PAUSADO",
+        "duracao_horas": 0.03,
+        "observacao": "Bloco encerrado automaticamente pelo fechamento diario.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261210-007",
+        "id_origem": "TT-20261210-007",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "10/12/2026",
+        "inicio": "10/12/2026 13:54",
+        "fim": "10/12/2026 13:59",
+        "status": "PAUSADO",
+        "duracao_horas": 0.08,
+        "observacao": "Nova intervenção journal-aware após governance:resume. Fechamento automÃ¡tico por governance:pause.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261210-006",
+        "id_origem": "TT-20261210-006",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "10/12/2026",
+        "inicio": "10/12/2026 13:42",
+        "fim": "10/12/2026 13:49",
+        "status": "PAUSADO",
+        "duracao_horas": 0.12,
+        "observacao": "Retomada operacional da task 20261201001 após seleção pelo painel. Fechamento automÃ¡tico por governance:pause.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261210-005",
+        "id_origem": "TT-20261210-005",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "10/12/2026",
+        "inicio": "10/12/2026 13:37",
+        "fim": "10/12/2026 13:39",
+        "status": "PAUSADO",
+        "duracao_horas": 0.03,
+        "observacao": "Bloco pausado pelo painel.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261210-004",
+        "id_origem": "TT-20261210-004",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "10/12/2026",
+        "inicio": "10/12/2026 11:54",
+        "fim": "10/12/2026 11:58",
+        "status": "PAUSADO",
+        "duracao_horas": 0.07,
+        "observacao": "Nova intervencao apos governance:resume, conforme contrato de blocos independentes. Fechamento automÃ¡tico por governance:pause.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261210-003",
+        "id_origem": "TT-20261210-003",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "10/12/2026",
+        "inicio": "10/12/2026 11:05",
+        "fim": "10/12/2026 11:42",
+        "status": "PAUSADO",
+        "duracao_horas": 0.62,
+        "observacao": "Retomada operacional da task 20261201001 após seleção pelo painel. Fechamento automÃ¡tico por governance:pause.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261210-002",
+        "id_origem": "TT-20261210-002",
+        "task_id": "20261210001",
+        "projeto": "core_governance",
+        "tarefa": "Corrigir o fluxo drift:resolve do Kanban com backup, hash, journal, idempotência e sincronização federada segura",
+        "data": "10/12/2026",
+        "inicio": "10/12/2026 10:08",
+        "fim": "10/12/2026 10:43",
+        "status": "PAUSADO",
+        "duracao_horas": 0.58,
+        "observacao": "Salvaguarda após correção do drift; pronto para validação visual do fluxo Slim.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
+    {
+      "status": "READY",
+      "record": {
+        "id": "TT-20261210-001",
+        "id_origem": "TT-20261210-001",
+        "task_id": "20261201001",
+        "projeto": "asa_core_slim",
+        "tarefa": "Inicialização e estruturação do projeto asa_core_slim — ASA Core Slim",
+        "data": "10/12/2026",
+        "inicio": "10/12/2026 09:49",
+        "fim": "10/12/2026 10:05",
+        "status": "PAUSADO",
+        "duracao_horas": 0.27,
+        "observacao": "Salvaguarda antes da correção do drift do Kanban e validação visual do fluxo Slim.",
+        "origem": "asa-core.registry.time_tracking"
+      },
+      "findings": []
+    },
     {
       "status": "READY",
       "record": {
