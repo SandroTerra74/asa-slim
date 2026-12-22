@@ -5,7 +5,7 @@
   "target": "asa-slim",
   "writes_to_asa_core": false,
   "writes_to_slim_storage": false,
-  "generated_at": "2026-12-01T13:23:29.122Z",
+  "generated_at": "2026-12-22T13:26:45.619Z",
   "summary": {
     "source_count": 4,
     "ready_count": 4,
@@ -24,7 +24,7 @@
           "20261130001"
         ],
         "titulo": "Apontamento fixture controlado",
-        "conteudo": "Valida��o de cria��o do writer.",
+        "conteudo": "Validação de criação do writer.",
         "prioridade": "P1",
         "data_fim": null,
         "status": "ABERTA",
@@ -53,7 +53,7 @@
           "20261130001"
         ],
         "titulo": "Apontamento fixture controlado",
-        "conteudo": "Valida��o de cria��o do writer.",
+        "conteudo": "Validação de criação do writer.",
         "prioridade": "P1",
         "data_fim": null,
         "status": "ABERTA",
@@ -82,7 +82,7 @@
           "20261130001"
         ],
         "titulo": "Apontamento fixture controlado",
-        "conteudo": "Valida��o de cria��o do writer.",
+        "conteudo": "Validação de criação do writer.",
         "prioridade": "P1",
         "data_fim": null,
         "status": "ABERTA",
@@ -111,7 +111,7 @@
           "20261130001"
         ],
         "titulo": "Apontamento fixture controlado",
-        "conteudo": "Valida��o de cria��o do writer.",
+        "conteudo": "Validação de criação do writer.",
         "prioridade": "P1",
         "data_fim": null,
         "status": "ABERTA",

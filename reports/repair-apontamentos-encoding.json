@@ -1,0 +1,30 @@
+{
+  "schema": "asa-slim.repair-apontamentos-encoding.v1",
+  "operation_id": "repair-apontamentos-encoding-20261222-001",
+  "status": "COMMITTED",
+  "target": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\data\\asa-slim.sqlite",
+  "backup": "C:\\Users\\sandro.terra\\Documents\\Notes\\Notes\\SIMFRETE_2026\\repos_git\\asa-slim\\data\\backups\\repair-apontamentos-encoding-20261222-001.sqlite",
+  "repaired": [
+    {
+      "id": "NOTE-20261130-004",
+      "old": "Valida��o de cria��o do writer.",
+      "new": "Validação de criação do writer."
+    },
+    {
+      "id": "NOTE-20261130-003",
+      "old": "Valida��o de cria��o do writer.",
+      "new": "Validação de criação do writer."
+    },
+    {
+      "id": "NOTE-20261130-002",
+      "old": "Valida��o de cria��o do writer.",
+      "new": "Validação de criação do writer."
+    },
+    {
+      "id": "NOTE-20261130-001",
+      "old": "Valida��o de cria��o do writer.",
+      "new": "Validação de criação do writer."
+    }
+  ],
+  "generated_at": "2026-12-22T13:26:48.604Z"
+}
