@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ASA Core Slim - Diagnostico do listener</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0e1a2b; --panel:#172941; --line:#2d4666; --text:#e9f1fb; --muted:#aebed2; --accent:#70c9f4; }
+    * { box-sizing:border-box } body { margin:0; font:14px system-ui,sans-serif; background:var(--bg); color:var(--text) } main { max-width:900px; margin:0 auto; padding:24px } h1 { margin:0 0 6px; font-size:22px } p { color:var(--muted) } article { margin-top:18px; padding:18px; background:var(--panel); border:1px solid var(--line); border-radius:8px } .status { font-size:28px; font-weight:700; color:var(--accent) } .meta { color:var(--muted); line-height:1.7 } .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-top:16px } .cell { padding:12px; background:#102139; border:1px solid var(--line); border-radius:6px } .label { color:var(--muted); font-size:12px } .value { margin-top:4px; font-weight:600 } .ok { color:#75e0a0 } .warn { color:#ffd166 } .error { color:#ff8b8b } .notice { margin-top:16px; padding:10px; border-left:3px solid var(--accent); background:#102139; color:var(--muted) } a { color:var(--accent) }
+  </style>
+</head>
+<body><main>
+  <h1>ASA Core Slim - Diagnostico do listener</h1>
+  <p>Projecao read-only produzida pelo Core. O Slim nao executa sondagem e nao persiste o historico.</p>
+  <p><a href="/">Voltar ao Kanban</a></p>
+  <article id="panel">Carregando...</article>
+</main><script>
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  const tone = status => status === 'LISTENING' ? 'ok' : (status === 'UNAVAILABLE' ? 'error' : 'warn');
+  async function load() { const panel = document.getElementById('panel'); try { const response = await fetch('/api/projections/listener-diagnostic', { cache:'no-store' }); const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Falha na projecao.'); const item = data.item; panel.innerHTML = `<div class="status ${tone(item.status)}">${esc(item.status)}</div><div class="meta">${esc(item.diagnostic.message)}<br>Atualizado em: ${esc(item.observed_at)}<br>Fonte: ${esc(item.source.authority)} · Contrato: ${esc(item.contract)}</div><div class="grid"><div class="cell"><div class="label">Severidade</div><div class="value">${esc(item.severity)}</div></div><div class="cell"><div class="label">Codigo</div><div class="value">${esc(item.diagnostic.code)}</div></div><div class="cell"><div class="label">Servico</div><div class="value">${esc(item.target.service)}</div></div><div class="cell"><div class="label">Endpoint</div><div class="value">${esc(item.target.endpoint_ref)}</div></div><div class="cell"><div class="label">Frescor</div><div class="value ${data.freshness.fresh ? 'ok' : 'warn'}">${data.freshness.fresh ? 'FRESCO' : 'DESATUALIZADO'} · ${esc(data.freshness.age_seconds)}s</div></div><div class="cell"><div class="label">Escritas</div><div class="value">${esc(data.writes.length)}</div></div></div><div class="notice">Somente leitura: o estado foi sondado pelo Core. O Slim apenas exibe a ultima projecao.</div>`; } catch (error) { panel.innerHTML = `<div class="error">${esc(error.message)}</div>`; } }
+  load();
+</script></body></html>

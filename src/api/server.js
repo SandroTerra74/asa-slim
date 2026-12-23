@@ -47,6 +47,7 @@ const webWbs = path.resolve(__dirname, '../web/wbs.html');
 const webDocuments = path.resolve(__dirname, '../web/documents.html');
 const webProjectStatus = path.resolve(__dirname, '../web/project-status.html');
 const webGovernance = path.resolve(__dirname, '../web/governance.html');
+const webListener = path.resolve(__dirname, '../web/listener.html');
 const webApontamentos = path.resolve(__dirname, '../web/apontamentos.html');
 const webApontamentoEditar = path.resolve(__dirname, '../web/apontamentos-editar.html');
 const webApontamentoInativar = path.resolve(__dirname, '../web/apontamentos-inativar.html');
@@ -166,6 +167,12 @@ async function handler(request, response) {
       response.end(page);
       return;
     }
+    if (request.method === 'GET' && url.pathname === '/listener') {
+      const page = fs.readFileSync(webListener, 'utf8');
+      response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': Buffer.byteLength(page) });
+      response.end(page);
+      return;
+    }
     if (request.method === 'GET' && url.pathname === '/apontamentos') {
       const page = fs.readFileSync(webApontamentos, 'utf8');
       response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': Buffer.byteLength(page) });
@@ -239,6 +246,9 @@ async function handler(request, response) {
       const limitParam = url.searchParams.get('limit');
       const query = { projeto: url.searchParams.get('projeto') || null, status: url.searchParams.get('status') || null, limit: limitParam ? Number(limitParam) : 100 };
       return sendJson(response, 200, projectionQuery.query('apontamentos-inbox', query));
+    }
+    if (request.method === 'GET' && url.pathname === '/api/projections/listener-diagnostic') {
+      return sendJson(response, 200, projectionQuery.query('listener'));
     }
     if (request.method === 'GET' && url.pathname.startsWith('/api/projects/') && url.pathname.endsWith('/wbs')) {
       const projectId = decodeURIComponent(url.pathname.slice('/api/projects/'.length, -'/wbs'.length));

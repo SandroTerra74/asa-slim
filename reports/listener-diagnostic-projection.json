@@ -1,0 +1,15 @@
+{
+  "contract": "listener-diagnostic/v1",
+  "kind": "listener_diagnostic",
+  "status": "LISTENING",
+  "severity": "INFO",
+  "source": { "system": "asa-core", "component": "listener-diagnostic", "authority": "asa-core" },
+  "target": { "service": "asa-api", "endpoint_ref": "api-health", "host": "127.0.0.1", "port": 8787 },
+  "observed_at": "2026-12-23T14:39:45.670Z",
+  "request_id": "listener-projection-fixture-20261223",
+  "probe": { "connectivity": "CONFIRMED", "detail_read": "CONFIRMED", "method": "TCP_AND_HEALTH_ENDPOINT", "duration_ms": 258 },
+  "diagnostic": { "code": "LISTENER_CONFIRMED", "message": "Listener respondeu ao teste autorizado.", "recommendation": null },
+  "evidence": { "endpoint_status": 200, "source_refs": ["/health"], "fingerprint": "sha256:79a2a2a46eddb69b518cfb3e5513fbb8b953feb82380bb5d8b988effb4d3f27b" },
+  "read_only": true,
+  "writes": []
+}
