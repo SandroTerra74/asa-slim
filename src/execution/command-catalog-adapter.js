@@ -6,6 +6,7 @@ const DEFAULT_SOURCE = path.resolve(__dirname, '../../../../asa-core/governance/
 const GATEWAY_POLICY = Object.freeze({
   'resume:salvage': Object.freeze({ supported_modes: ['READ_ONLY', 'DRY_RUN'], executor: 'resume-salvage', authority: 'asa-core', writes_allowed: false })
 });
+const COMMAND_ALIASES = Object.freeze({ 'salvage:resume': 'resume:salvage' });
 
 function aliasesOf(record) {
   if (Array.isArray(record.aliases)) return record.aliases.map(String).filter(Boolean);
@@ -28,11 +29,12 @@ class CommandCatalogAdapter {
     return this.readSnapshot().catalog;
   }
   resolve(requested) {
+    const normalizedRequested = COMMAND_ALIASES[requested] || requested;
     let snapshot;
     try { snapshot = this.readSnapshot(); } catch (error) { return { error_code: 'SOURCE_UNAVAILABLE', detail: error.message }; }
     const catalog = snapshot.catalog;
     const records = Array.isArray(catalog.commands) ? catalog.commands : Array.isArray(catalog.verbs) ? catalog.verbs : [];
-    const record = records.find((item) => item.par_canonico === requested || aliasesOf(item).includes(requested));
+    const record = records.find((item) => item.par_canonico === normalizedRequested || aliasesOf(item).includes(normalizedRequested));
     if (!record) return { error_code: 'COMMAND_NOT_FOUND' };
     const command = String(record.par_canonico || '');
     const policy = GATEWAY_POLICY[command];

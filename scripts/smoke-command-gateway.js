@@ -13,6 +13,8 @@ const catalog = new CommandCatalogAdapter({ catalog: { commands: [
 const gateway = new CommandGateway({ catalog, executors: { 'resume-salvage': new ResumeSalvageExecutor({ sessions, tasks, blocks }) } });
 const canonical = catalog.resolve('resume:salvage');
 assert.equal(canonical.definition.command, 'resume:salvage'); assert.deepEqual(canonical.definition.supported_modes, ['READ_ONLY', 'DRY_RUN']);
+const alias = catalog.resolve('salvage:resume');
+assert.equal(alias.definition.command, 'resume:salvage');
 const diagnosis = catalog.diagnose();
 assert.equal(diagnosis.status, 'READY'); assert.equal(diagnosis.code, 'CATALOG_READY'); assert.equal(diagnosis.execution_authorized, false); assert.deepEqual(diagnosis.writes, []);
 const disabledAlias = catalog.resolve('task:retomar');

@@ -6,6 +6,8 @@ class ResumeSalvageExecutor {
   }
 
   resolve(command = {}) {
+    const requestedCommand = command.command;
+    const normalizedCommand = requestedCommand === 'salvage:resume' ? 'resume:salvage' : requestedCommand;
     const mode = command.mode || 'READ_ONLY_DRY_RUN';
     const requestedTaskId = command.task_id ? String(command.task_id) : null;
     const session = this.sessions.getCurrent();
@@ -13,11 +15,11 @@ class ResumeSalvageExecutor {
     const taskId = requestedTaskId || sessionTaskId;
     const resolutionScope = requestedTaskId ? 'EXPLICIT_TASK' : 'ACTIVE_SESSION_TASK';
     const base = {
-      command: 'resume:salvage', mode, read_only: true, execution_authorized: false,
+      command: 'resume:salvage', requested_command: requestedCommand || 'resume:salvage', mode, read_only: true, execution_authorized: false,
       resolution_scope: resolutionScope, task_id: taskId, session_task_id: sessionTaskId,
       writes: [], source_refs: ['sessions', 'tasks', 'time_blocks', 'operation_journal']
     };
-    if (command.command && command.command !== 'resume:salvage') return { ...base, status: 'BLOCKED', classification: 'COMMAND_INVALID', code: 'COMMAND_INVALID' };
+    if (normalizedCommand && normalizedCommand !== 'resume:salvage') return { ...base, status: 'BLOCKED', classification: 'COMMAND_INVALID', code: 'COMMAND_INVALID' };
     if (mode !== 'READ_ONLY_DRY_RUN') return { ...base, status: 'BLOCKED', classification: 'READ_ONLY_MODE_REQUIRED', code: 'READ_ONLY_MODE_REQUIRED' };
     if (!taskId) return { ...base, status: 'BLOCKED', classification: 'TASK_SELECTION_REQUIRED', code: 'TASK_SELECTION_REQUIRED', next_action: 'TASK_SELECTION_REQUIRED' };
     const task = this.tasks.get(taskId);
